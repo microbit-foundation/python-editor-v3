@@ -245,6 +245,9 @@
   "files-tab": {
     "defaultMessage": "Bestanden"
   },
+  "files-tab-description": {
+    "defaultMessage": "Het \"main.py\" bestand is waar je programma start. Voeg Python modules toe om micro:bit-accessoires te ondersteunen of grotere projecten te organiseren."
+  },
   "firmware-update-link": {
     "defaultMessage": "Je moet <link>firmware updaten</link> voordat je verbinding kan maken met deze micro:bit."
   },
@@ -383,6 +386,12 @@
   "insert-code-action": {
     "defaultMessage": "Code invoegen"
   },
+  "introducing-python-course-resource-description": {
+    "defaultMessage": "Stelt onze Python Bewerker voor die leerlingen helpt om code te schrijven voor de BBC micro:bit. We zullen alle geweldige functies in onze editor benadrukken die jou en je leerlingen ondersteunen om de micro:bit te programmeren met behulp van Python"
+  },
+  "introducing-python-course-resource-title": {
+    "defaultMessage": "Inleiding van Python & de micro:bit (15 min)"
+  },
   "language": {
     "defaultMessage": "Taal"
   },
@@ -407,6 +416,9 @@
   "load-error-makecode-link": {
     "defaultMessage": "Bezoek <link>https://makecode.microbit.org/</link> om dit hex-bestand te gebruiken."
   },
+  "load-error-mixed": {
+    "defaultMessage": "Een hex-bestand kan alleen op zichzelf worden geïmporteerd."
+  },
   "load-error-mpy": {
     "defaultMessage": "Deze versie van de Python Editor ondersteunt momenteel geen .mpy bestanden."
   },
@@ -418,6 +430,9 @@
   },
   "loading": {
     "defaultMessage": "Laden…"
+  },
+  "manage-project-files-action": {
+    "defaultMessage": "Beheer projectbestanden"
   },
   "mici-project-hot-potato-game-description": {
     "defaultMessage": "Speel 'hete aardappel' met de micro:bit!"
@@ -461,6 +476,12 @@
   "mici-project-treasure-hunt-title": {
     "defaultMessage": "Schattenjacht"
   },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "Snelle Python projecten om je te helpen alles uit de eigenschappen van de micro:bit te halen en plezier te beleven!"
+  },
+  "mici-projects-row-title": {
+    "defaultMessage": "Maak het: codeer het projecten"
+  },
   "microbit-classroom-resource-description": {
     "defaultMessage": "Voer klassikale sessies uit, deel eenvoudig code met leerlingen en sla de voortgang op"
   },
@@ -469,6 +490,12 @@
   },
   "microbit-hearts-alt": {
     "defaultMessage": "micro:bit bord met het 5 bij 5 LED raster dat een hart toont"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "Label de eigenschappen van de micro:bit op dit werkblad"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "micro:bit labels werkblad"
   },
   "micropython-documentation": {
     "defaultMessage": "MicroPython documentatie"
@@ -590,6 +617,15 @@
   "project-actions": {
     "defaultMessage": "Project acties"
   },
+  "project-deleted-elsewhere-description": {
+    "defaultMessage": "Het project dat je open had staan, is verwijderd in een ander tabblad of venster."
+  },
+  "project-deleted-elsewhere-title": {
+    "defaultMessage": "Project verwijderd"
+  },
+  "project-files-heading": {
+    "defaultMessage": "Project bestanden"
+  },
   "project-header": {
     "defaultMessage": "Project koptekst"
   },
@@ -598,6 +634,18 @@
   },
   "project-storage-tooltip": {
     "defaultMessage": "Jouw gegevens worden opgeslagen in deze browser op dit apparaat. Het wissen van je browsercookies of sitegegevens zal deze verwijderen. Het kan ook automatisch worden verwijderd door je browser als jouw apparaat weinig opslagruimte heeft."
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "Gebruik ideeën, referentiecode en de simulator om creatief te worden"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Python creativiteit poster"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "Vind fouten en voorkom typefouten terwijl je codeert"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Python debugging poster"
   },
   "python-powered": {
     "defaultMessage": "Python actief"
@@ -622,6 +670,15 @@
   },
   "replace-action-label": {
     "defaultMessage": "Vervangen"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "Klaslokaal bron"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "Professionele ontwikkeling"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "Onderwijs hulpmiddelen"
   },
   "resource-type-unit-of-work": {
     "defaultMessage": "Eenheid van het werk"
@@ -1063,6 +1120,24 @@
   },
   "welcome-video-alt": {
     "defaultMessage": "video die de Python Editor introduceert"
+  },
+  "whats-new-copy": {
+    "defaultMessage": "Een HEX-bestand opslaan op je computer is de meest betrouwbare manier om een kopie van je project te behouden."
+  },
+  "whats-new-copy-heading": {
+    "defaultMessage": "Behoud een kopie"
+  },
+  "whats-new-home": {
+    "defaultMessage": "Je projecten, ideeën en hulp, allemaal op één plek."
+  },
+  "whats-new-home-heading": {
+    "defaultMessage": "Een nieuwe startpagina"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "Je projecten blijven nu in deze browser tussen bezoeken. Selecteer \"{viewAll}\" om ze te vinden, hernoemen en verwijderen."
+  },
+  "whats-new-title": {
+    "defaultMessage": "Wat is er nieuw in de Python Bewerker"
   },
   "zoom-in-action": {
     "defaultMessage": "Inzoomen"
