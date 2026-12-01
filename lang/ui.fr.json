@@ -212,6 +212,9 @@
   "files-tab": {
     "defaultMessage": "Fichiers"
   },
+  "files-tab-description": {
+    "defaultMessage": "Le fichier main.py est l'endroit où commence votre programme. Ajoutez des modules Python pour prendre en charge les accessoires micro:bit ou organiser des projets plus grands."
+  },
   "firmware-update-link": {
     "defaultMessage": "Vous devez <link>mettre à jour le micrologiciel</link> avant de pouvoir vous connecter à ce micro:bit."
   },
