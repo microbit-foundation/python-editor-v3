@@ -6,6 +6,7 @@
 import { ToastOptions, useToast } from "@microbit/ui";
 import { useCallback, useEffect } from "react";
 import { useIntl } from "react-intl";
+import { DatabaseClosedError } from "../fs/projects-db";
 import { useProjectsIfAvailable } from "./projects-hooks";
 import { ProjectSaveErrorEvent } from "./projects";
 
@@ -34,6 +35,13 @@ export const useShowStorageError = (): ((error: unknown) => void) => {
                 id: "storage-error-quota-description",
               }),
             }
+          : error instanceof DatabaseClosedError
+          ? {
+              title: intl.formatMessage({ id: "storage-error-other" }),
+              description: intl.formatMessage({
+                id: "content-load-error",
+              }),
+            }
           : { title: intl.formatMessage({ id: "storage-error-other" }) }),
       };
       if (toast.isActive(toastId)) {
@@ -48,19 +56,27 @@ export const useShowStorageError = (): ((error: unknown) => void) => {
 
 /**
  * Tells the user when the open project stops saving to the projects
- * database. Nothing to do in iframe mode, where the host owns the project.
+ * database, and takes the toast down once a save succeeds again. Nothing to
+ * do in iframe mode, where the host owns the project.
  */
 const StorageErrorToast = () => {
   const projects = useProjectsIfAvailable();
   const showStorageError = useShowStorageError();
+  const toast = useToast();
   useEffect(() => {
     if (!projects) {
       return;
     }
-    const listener = (e: ProjectSaveErrorEvent) => showStorageError(e.error);
-    projects.addEventListener("saveerror", listener);
-    return () => projects.removeEventListener("saveerror", listener);
-  }, [projects, showStorageError]);
+    const errorListener = (e: ProjectSaveErrorEvent) =>
+      showStorageError(e.error);
+    const savedListener = () => toast.close(toastId);
+    projects.addEventListener("saveerror", errorListener);
+    projects.addEventListener("saved", savedListener);
+    return () => {
+      projects.removeEventListener("saveerror", errorListener);
+      projects.removeEventListener("saved", savedListener);
+    };
+  }, [projects, showStorageError, toast]);
   return null;
 };
 

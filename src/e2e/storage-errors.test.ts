@@ -97,6 +97,9 @@ const injectWriteError = async (
   await app.page.evaluate(
     ({ errorName, every }) => {
       const original = IDBObjectStore.prototype.put;
+      (window as { restorePut?: () => void }).restorePut = () => {
+        IDBObjectStore.prototype.put = original;
+      };
       IDBObjectStore.prototype.put = function () {
         if (!every) {
           IDBObjectStore.prototype.put = original;
@@ -108,13 +111,20 @@ const injectWriteError = async (
   );
 };
 
+/** Undoes injectWriteError. */
+const restoreWrites = (app: App) =>
+  app.page.evaluate(() =>
+    (window as { restorePut?: () => void }).restorePut?.()
+  );
+
 /**
  * A failed write to the projects database keeps the edit in the editor and
  * shows a persistent toast, as ml-trainer does.
  */
 test.describe("storage write errors", () => {
+  // Every write fails in these: a later save that succeeds closes the toast.
   test("shows the storage full toast on a quota error", async ({ app }) => {
-    await injectWriteError(app, "QuotaExceededError");
+    await injectWriteError(app, "QuotaExceededError", { every: true });
     await app.typeInEditor("A change!");
 
     await expect(app.page.getByText("Browser storage full")).toBeVisible();
@@ -128,7 +138,7 @@ test.describe("storage write errors", () => {
   });
 
   test("shows a generic toast on another write error", async ({ app }) => {
-    await injectWriteError(app, "UnknownError");
+    await injectWriteError(app, "UnknownError", { every: true });
     await app.typeInEditor("A change!");
 
     await expect(
@@ -149,17 +159,20 @@ test.describe("storage write errors", () => {
     await app.closeAndExpectBeforeUnloadPrompt();
   });
 
-  test("does not warn once a later save has succeeded", async ({ app }) => {
-    // Only the first save fails. typeInEditor's last keys are typed slowly
-    // enough to be saved again, successfully, after it.
-    await injectWriteError(app, "UnknownError");
+  test("closes the toast and does not warn once a later save has succeeded", async ({
+    app,
+  }) => {
+    await injectWriteError(app, "UnknownError", { every: true });
     await app.typeInEditor("A change!");
-    await expect(
-      app.page.getByText("Failed to save your project to browser storage")
-    ).toBeVisible();
-    // Past the storage's flush delay, so the last save has finished.
-    await app.page.waitForTimeout(600);
+    const toast = app.page.getByText(
+      "Failed to save your project to browser storage"
+    );
+    await expect(toast).toBeVisible();
 
+    await restoreWrites(app);
+    await app.typeInEditor(" Another!");
+
+    await expect(toast).toBeHidden();
     await app.closeWithoutBeforeUnloadPrompt();
   });
 });

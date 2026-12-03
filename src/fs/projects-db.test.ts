@@ -4,8 +4,12 @@
  * SPDX-License-Identifier: MIT
  */
 import "fake-indexeddb/auto";
-import { openDB } from "idb";
+import { forceCloseDatabase } from "fake-indexeddb";
+import { IDBPDatabase, openDB, unwrap } from "idb";
+import { vi } from "vitest";
 import {
+  DatabaseClosedError,
+  DatabaseReopenEvent,
   databaseName,
   NoSuchProjectError,
   ProjectMeta,
@@ -46,7 +50,7 @@ describe("databaseName", () => {
 describe("ProjectsDatabase", () => {
   let db: ProjectsDatabase;
   beforeEach(async () => {
-    db = await ProjectsDatabase.open(uniqueName());
+    db = await ProjectsDatabase.open(uniqueName(), [0, 0]);
   });
   afterEach(() => db.close());
 
@@ -123,6 +127,105 @@ describe("ProjectsDatabase", () => {
     );
     expect(await db.get("a")).toEqual(meta("a", 5));
     expect(contents(await db.files("a"))).toEqual({ "main.py": [2] });
+  });
+
+  it("save with recreate writes back a project the database no longer has", async () => {
+    await db.save(
+      meta("gone", 3),
+      { writes: { "main.py": bytes(1) }, deletes: [] },
+      { recreate: true }
+    );
+    expect(await db.get("gone")).toEqual(meta("gone", 3));
+    expect(contents(await db.files("gone"))).toEqual({ "main.py": [1] });
+  });
+
+  describe("when the browser closes the connection", () => {
+    const forceClose = (database: ProjectsDatabase) =>
+      forceCloseDatabase(
+        unwrap((database as unknown as { db: IDBPDatabase }).db) as never
+      );
+    const nextReopen = (database: ProjectsDatabase) =>
+      new Promise<DatabaseReopenEvent>((resolve) =>
+        database.addEventListener("reopen", resolve, { once: true })
+      );
+
+    it("reopens it", async () => {
+      await db.create(meta("a", 1), { "main.py": bytes(1) });
+      const reopen = nextReopen(db);
+      forceClose(db);
+      expect((await reopen).reopened).toEqual(true);
+
+      await db.save(meta("a", 2), {
+        writes: { "main.py": bytes(2) },
+        deletes: [],
+      });
+      expect(contents(await db.files("a"))).toEqual({ "main.py": [2] });
+    });
+
+    it("tries again, and a save made meanwhile waits for it", async () => {
+      await db.create(meta("a", 1), {});
+      const open = vi.spyOn(indexedDB, "open").mockImplementationOnce(() => {
+        throw new DOMException("Simulated", "AbortError");
+      });
+      const reopen = nextReopen(db);
+      forceClose(db);
+
+      const saved = db.save(meta("a", 2), {
+        writes: { "main.py": bytes(1) },
+        deletes: [],
+      });
+
+      expect((await reopen).reopened).toEqual(true);
+      await saved;
+      open.mockRestore();
+      expect(contents(await db.files("a"))).toEqual({ "main.py": [1] });
+    });
+
+    it("a save that waited writes back a project the database no longer has", async () => {
+      // Never created, as if site data was cleared before the close.
+      forceClose(db);
+      await db.save(meta("a", 2), {
+        writes: { "main.py": bytes(1) },
+        deletes: [],
+      });
+      expect(await db.get("a")).toEqual(meta("a", 2));
+    });
+
+    it("other operations made meanwhile wait for it", async () => {
+      await db.create(meta("a", 1), { "main.py": bytes(1) });
+      const open = vi.spyOn(indexedDB, "open").mockImplementationOnce(() => {
+        throw new DOMException("Simulated", "AbortError");
+      });
+      forceClose(db);
+
+      const listed = db.list();
+      const updated = db.update("a", { name: "Renamed" });
+
+      expect(await listed).toEqual([meta("a", 1)]);
+      await updated;
+      open.mockRestore();
+      expect((await db.get("a"))?.name).toEqual("Renamed");
+    });
+
+    it("rejects everything with DatabaseClosedError if it cannot reopen", async () => {
+      const open = vi.spyOn(indexedDB, "open").mockImplementation(() => {
+        throw new DOMException("Simulated", "UnknownError");
+      });
+      const reopen = nextReopen(db);
+      forceClose(db);
+      const { reopened, error } = await reopen;
+      open.mockRestore();
+
+      expect(reopened).toEqual(false);
+      expect((error as DOMException).name).toEqual("UnknownError");
+      await expect(
+        db.save(meta("a", 1), { writes: {}, deletes: [] })
+      ).rejects.toBeInstanceOf(DatabaseClosedError);
+      await expect(db.list()).rejects.toBeInstanceOf(DatabaseClosedError);
+      await expect(db.create(meta("b", 1), {})).rejects.toBeInstanceOf(
+        DatabaseClosedError
+      );
+    });
   });
 
   it("leaves no unhandled rejection when a request in a transaction fails", async () => {
