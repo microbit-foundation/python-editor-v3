@@ -197,7 +197,7 @@
   },
   "content-load-error": {
     "defaultMessage": "Something went wrong. Download your hex file for safe keeping, then refresh the page to reload.",
-    "description": "Text displayed when content fails to load"
+    "description": "Text displayed when content fails to load, and in the toast shown when the editor can no longer save the project to browser storage"
   },
   "cookies-action": {
     "defaultMessage": "Cookies",

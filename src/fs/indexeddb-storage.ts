@@ -52,6 +52,8 @@ export class IndexedDBFSStorage implements FSStorage {
   private flushing: Promise<void> = Promise.resolve();
   private abandoned = false;
   private lastFlushFailed = false;
+  // Flushes write the project back if the database has lost it; see saveAll.
+  private recreate = false;
   private readonly handleVisibilityChange = () => {
     if (document.visibilityState === "hidden") {
       void this.flush({ urgent: true });
@@ -74,6 +76,7 @@ export class IndexedDBFSStorage implements FSStorage {
   ) {
     this.projectId = project.id;
     this.name = project.name;
+    this.lastChange = project.timestamp;
     if (typeof document !== "undefined") {
       document.addEventListener(
         "visibilitychange",
@@ -126,6 +129,29 @@ export class IndexedDBFSStorage implements FSStorage {
     if (!this.nameUnsaved) {
       this.name = name;
     }
+  }
+
+  /**
+   * Saves every file, not just the changes, writing the project back if the
+   * database no longer has it. For after the browser closed the connection,
+   * which may mean the user cleared site data: a normal flush would take the
+   * missing project as deleted in another tab and drop this tab's copy.
+   *
+   * @param files Every file the project has now.
+   */
+  saveAll(files: Record<string, Uint8Array>): Promise<void> {
+    if (this.abandoned) {
+      return this.flushing;
+    }
+    for (const [name, data] of Object.entries(files)) {
+      // A queued change is at least as new.
+      if (!this.pendingWrites.has(name)) {
+        this.pendingWrites.set(name, data);
+      }
+    }
+    this.recreate = true;
+    this.needsFlush = true;
+    return this.flush();
   }
 
   private stopListening(): void {
@@ -243,7 +269,7 @@ export class IndexedDBFSStorage implements FSStorage {
     }
     this.needsFlush = false;
     const saved = this.db
-      .save(project, files, { urgent })
+      .save(project, files, { urgent, recreate: this.recreate })
       .then(
         () => {
           for (const [name, data] of sent) {
@@ -256,6 +282,7 @@ export class IndexedDBFSStorage implements FSStorage {
             this.nameUnsaved = false;
           }
           this.lastFlushFailed = false;
+          this.recreate = false;
         },
         (e) => {
           if (e instanceof NoSuchProjectError) {

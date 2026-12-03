@@ -6,7 +6,9 @@
  * SPDX-License-Identifier: MIT
  */
 import "fake-indexeddb/auto";
+import { forceCloseDatabase } from "fake-indexeddb";
 import * as nodeFs from "fs";
+import { IDBPDatabase, unwrap } from "idb";
 import { vi } from "vitest";
 import { deferred } from "../common/deferred";
 import { ConsoleLogging } from "../deployment/default/logging";
@@ -14,7 +16,7 @@ import { FileSystem, MAIN_FILE, VersionAction } from "../fs/fs";
 import { DefaultHost } from "../fs/host";
 import { PendingProjectLink } from "../fs/project-link";
 import { testProjectLink } from "../fs/project-link-test-data";
-import { ProjectsDatabase } from "../fs/projects-db";
+import { DatabaseClosedError, ProjectsDatabase } from "../fs/projects-db";
 import { FSStorage } from "../fs/storage";
 import { MicroPythonSource } from "../micropython/micropython";
 import { Projects, ProjectSaveErrorEvent } from "./projects";
@@ -54,7 +56,10 @@ const openTab = (db: ProjectsDatabase | undefined) => {
 const setup = async (dbAvailable = true) =>
   openTab(
     dbAvailable
-      ? await ProjectsDatabase.open(`projects-${Date.now()}-${counter++}`)
+      ? await ProjectsDatabase.open(
+          `projects-${Date.now()}-${counter++}`,
+          [0, 0]
+        )
       : undefined
   );
 
@@ -308,6 +313,84 @@ describe("Projects", () => {
     expect((await fs.read(MAIN_FILE)).data).toEqual(
       new TextEncoder().encode("# two")
     );
+  });
+
+  it("raises saved when a save succeeds after one failed", async () => {
+    const { db, fs, projects } = await setup();
+    await projects.openCurrent();
+    await fs.initialize();
+    vi.spyOn(db!, "save").mockRejectedValueOnce(new Error("Simulated"));
+    vi.spyOn(logging, "error").mockImplementation(() => undefined);
+    const events: string[] = [];
+    projects.addEventListener("saveerror", () => {
+      events.push("saveerror");
+    });
+    projects.addEventListener("saved", () => {
+      events.push("saved");
+    });
+
+    await fs.write(MAIN_FILE, "# one", VersionAction.MAINTAIN);
+    await vi.waitFor(() => expect(events).toEqual(["saveerror"]));
+    await fs.write(MAIN_FILE, "# two", VersionAction.MAINTAIN);
+    await vi.waitFor(() => expect(events).toEqual(["saveerror", "saved"]));
+  });
+
+  describe("when the browser closes the database connection", () => {
+    const forceClose = (database: ProjectsDatabase) =>
+      forceCloseDatabase(
+        unwrap((database as unknown as { db: IDBPDatabase }).db) as never
+      );
+
+    it("saves the whole open project again once reopened", async () => {
+      const { db, fs, projects } = await setup();
+      await projects.openCurrent();
+      await fs.initialize();
+      const id = projects.currentId!;
+      await fs.write(MAIN_FILE, "# edited", VersionAction.MAINTAIN);
+      await projects.rename(id, "Named");
+      const logged = vi
+        .spyOn(logging, "error")
+        .mockImplementation(() => undefined);
+      // As if the user cleared site data.
+      await db!.delete(id);
+
+      forceClose(db!);
+
+      // Reads fail until it has reopened.
+      await vi.waitFor(async () => expect(await db!.get(id)).toBeDefined());
+      await vi.waitFor(() =>
+        expect(projects.projects.map((p) => p.id)).toEqual([id])
+      );
+      expect(decode((await db!.file(id, MAIN_FILE))!)).toEqual("# edited");
+      expect((await db!.get(id))?.name).toEqual("Named");
+      expect(projects.currentId).toEqual(id);
+      expect(projects.hasUnsavedChanges).toEqual(false);
+      expect(logged).toHaveBeenCalledWith(
+        "The browser closed the projects database connection",
+        expect.any(DatabaseClosedError),
+        { reopened: true, visibilityState: undefined }
+      );
+    });
+
+    it("says every save will now fail if it cannot reopen", async () => {
+      const { db, fs, projects } = await setup();
+      await projects.openCurrent();
+      await fs.initialize();
+      vi.spyOn(logging, "error").mockImplementation(() => undefined);
+      const errors: unknown[] = [];
+      projects.addEventListener("saveerror", (e: ProjectSaveErrorEvent) => {
+        errors.push(e.error);
+      });
+      const open = vi.spyOn(indexedDB, "open").mockImplementation(() => {
+        throw new DOMException("Simulated", "UnknownError");
+      });
+
+      forceClose(db!);
+
+      await vi.waitFor(() => expect(errors).toHaveLength(1));
+      open.mockRestore();
+      expect(errors[0]).toBeInstanceOf(DatabaseClosedError);
+    });
   });
 
   describe("with the same project open in another tab", () => {

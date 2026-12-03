@@ -112,7 +112,7 @@ describe("IndexedDBFSStorage", () => {
     expect(save).toHaveBeenCalledWith(
       { id: projectId, name: "Renamed", timestamp: expect.any(Number) },
       { writes: { "main.py": new Uint8Array([1]) }, deletes: ["old.py"] },
-      { urgent: true }
+      { urgent: true, recreate: false }
     );
 
     await storage.flush();
@@ -230,6 +230,43 @@ describe("IndexedDBFSStorage", () => {
     expect(await db.get(projectId)).toBeUndefined();
     expect(contents(await db.files(projectId))).toEqual({});
     expect(storage.hasUnsavedChanges).toEqual(false);
+  });
+
+  describe("saveAll, after the database may have been cleared", () => {
+    it("writes the whole project back, keeping queued changes", async () => {
+      await storage.write("main.py", new Uint8Array([1]));
+      await storage.flush();
+      await db.delete(projectId);
+      await storage.write("main.py", new Uint8Array([2]));
+
+      await storage.saveAll({
+        "main.py": new Uint8Array([1]),
+        "other.py": new Uint8Array([3]),
+      });
+
+      expect(errors).toEqual([]);
+      expect(await db.get(projectId)).toBeDefined();
+      expect(contents(await db.files(projectId))).toEqual({
+        "main.py": [2],
+        "other.py": [3],
+      });
+    });
+
+    it("keeps writing the project back until a save succeeds", async () => {
+      await db.delete(projectId);
+      vi.spyOn(db, "save").mockRejectedValueOnce(new Error("Simulated"));
+      await storage.saveAll({ "main.py": new Uint8Array([1]) });
+      expect(errors).toHaveLength(1);
+
+      await storage.write("other.py", new Uint8Array([2]));
+      await storage.flush();
+
+      expect(errors).toHaveLength(1);
+      expect(contents(await db.files(projectId))).toEqual({
+        "main.py": [1],
+        "other.py": [2],
+      });
+    });
   });
 
   it("stamps the project with its latest edit, even after failed flushes", async () => {

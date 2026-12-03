@@ -20,6 +20,8 @@ import { generateId } from "../fs/fs-util";
 import { IndexedDBFSStorage } from "../fs/indexeddb-storage";
 import { PendingProjectLink } from "../fs/project-link";
 import {
+  DatabaseClosedError,
+  DatabaseReopenEvent,
   NoSuchProjectError,
   ProjectContent,
   ProjectListEntry,
@@ -51,6 +53,16 @@ export class ProjectSaveErrorEvent extends Event {
 }
 
 /**
+ * A write to the open project's storage succeeded, so anything an earlier
+ * failure left unsaved has now been saved.
+ */
+export class ProjectSavedEvent extends Event {
+  constructor() {
+    super("saved");
+  }
+}
+
+/**
  * The project open in this tab was deleted in another. The editor has
  * nothing to save to any more, so whatever is showing it should leave.
  */
@@ -63,6 +75,7 @@ export class OpenProjectDeletedEvent extends Event {
 interface EventMap {
   change: ProjectsChangedEvent;
   saveerror: ProjectSaveErrorEvent;
+  saved: ProjectSavedEvent;
   openprojectdeleted: OpenProjectDeletedEvent;
 }
 
@@ -93,6 +106,8 @@ export class Projects extends TypedEventTarget<EventMap> {
   private firstStorageResolved = false;
   private openId: string | undefined;
   private openStorage: IndexedDBFSStorage | undefined;
+  // The open project's files as the editor has them, saved or not.
+  private openFiles: InMemoryFSStorage | undefined;
   private opening: Promise<boolean> | undefined;
   private openFailure: unknown;
   private cachedList: ProjectListEntry[] = [];
@@ -117,6 +132,7 @@ export class Projects extends TypedEventTarget<EventMap> {
     this.ready = db.then(async (resolved) => {
       this.db = resolved;
       if (resolved) {
+        resolved.addEventListener("reopen", this.handleReopen);
         await this.migrateSessionProject(resolved);
       }
     });
@@ -393,13 +409,17 @@ export class Projects extends TypedEventTarget<EventMap> {
       db,
       content.meta,
       (e) => this.handleSaveError(e),
-      () => this.channel?.postMessage({ type: "changed", projectIds: [id] })
+      () => {
+        this.channel?.postMessage({ type: "changed", projectIds: [id] });
+        this.dispatchTypedEvent("saved", new ProjectSavedEvent());
+      }
     );
     const storage = new SplitStrategyStorage(primary, indexed, this.logging, {
       preloaded: true,
     });
     this.openId = id;
     this.openStorage = indexed;
+    this.openFiles = primary;
     setCurrentProjectId(this.session, id);
     if (reloading) {
       await this.fs.reloadStorage(storage);
@@ -419,6 +439,7 @@ export class Projects extends TypedEventTarget<EventMap> {
     this.openStorage?.abandon();
     this.openId = undefined;
     this.openStorage = undefined;
+    this.openFiles = undefined;
     if (getCurrentProjectId(this.session)) {
       setCurrentProjectId(this.session, undefined);
     }
@@ -435,6 +456,47 @@ export class Projects extends TypedEventTarget<EventMap> {
     }
     this.dispatchTypedEvent("saveerror", new ProjectSaveErrorEvent(error));
   }
+
+  /**
+   * The browser closed the database connection and it has been reopened, or
+   * not. The database may have been cleared since, so the open project is
+   * saved whole and the list refreshed.
+   */
+  private handleReopen = (event: DatabaseReopenEvent) => {
+    const { reopened, error, visibilityState } = event;
+    this.logging.error(
+      "The browser closed the projects database connection",
+      reopened ? new DatabaseClosedError() : error,
+      { reopened, visibilityState }
+    );
+    const storage = this.openStorage;
+    const files = this.openFiles;
+    if (!reopened) {
+      if (storage) {
+        // Every save will now fail, so say so before the next edit.
+        this.dispatchTypedEvent(
+          "saveerror",
+          new ProjectSaveErrorEvent(new DatabaseClosedError())
+        );
+      }
+      return;
+    }
+    void (async () => {
+      if (storage && files) {
+        const all: Record<string, Uint8Array> = {};
+        for (const name of await files.ls()) {
+          all[name] = await files.read(name);
+        }
+        // Failures are reported through handleSaveError.
+        await storage.saveAll(all);
+      }
+      try {
+        await this.refresh();
+      } catch (e) {
+        this.logging.error("Failed to refresh the project list", e);
+      }
+    })();
+  };
 
   private async changed(ids: string[]): Promise<void> {
     await this.refresh();
