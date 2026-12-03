@@ -58,8 +58,8 @@ export class NoSuchProjectError extends Error {
 }
 
 /**
- * The browser closed the connection. Saves reject with this once reopening
- * has failed.
+ * The browser closed the connection. Every operation rejects with this once
+ * reopening has failed.
  */
 export class DatabaseClosedError extends Error {
   constructor() {
@@ -231,9 +231,23 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
     this.db.close();
   }
 
+  /**
+   * The connection, once any reopen has finished. For everything but save,
+   * which has to issue its requests at once when urgent.
+   *
+   * @throws DatabaseClosedError if it could not be reopened.
+   */
+  private async connection(): Promise<IDBPDatabase<Schema>> {
+    await this.reopening;
+    if (this.lost) {
+      throw new DatabaseClosedError();
+    }
+    return this.db;
+  }
+
   /** All projects, most recent first. */
   async list(): Promise<ProjectMeta[]> {
-    const all = await this.db.getAll(PROJECTS);
+    const all = await (await this.connection()).getAll(PROJECTS);
     return all.sort((a, b) => b.timestamp - a.timestamp);
   }
 
@@ -243,7 +257,7 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
    * per project.
    */
   async listWithFileNames(): Promise<ProjectListEntry[]> {
-    const tx = this.db.transaction(stores, "readonly");
+    const tx = (await this.connection()).transaction(stores, "readonly");
     const [projects, fileKeys] = await Promise.all([
       tx.objectStore(PROJECTS).getAll(),
       tx.objectStore(FILES).getAllKeys(),
@@ -261,7 +275,7 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
   }
 
   async get(id: string): Promise<ProjectMeta | undefined> {
-    return this.db.get(PROJECTS, id);
+    return (await this.connection()).get(PROJECTS, id);
   }
 
   async mostRecent(): Promise<ProjectMeta | undefined> {
@@ -270,7 +284,7 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
 
   /** A project and its files, in one transaction so they match. */
   async load(id: string): Promise<ProjectContent | undefined> {
-    const tx = this.db.transaction(stores, "readonly");
+    const tx = (await this.connection()).transaction(stores, "readonly");
     const [meta, records] = await Promise.all([
       tx.objectStore(PROJECTS).get(id),
       tx.objectStore(FILES).index("projectId").getAll(id),
@@ -285,17 +299,21 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
   }
 
   async files(id: string): Promise<Record<string, Uint8Array>> {
-    const records = await this.db.getAllFromIndex(FILES, "projectId", id);
+    const records = await (
+      await this.connection()
+    ).getAllFromIndex(FILES, "projectId", id);
     return Object.fromEntries(records.map((r) => [r.name, r.data]));
   }
 
   async fileNames(id: string): Promise<string[]> {
-    const keys = await this.db.getAllKeysFromIndex(FILES, "projectId", id);
+    const keys = await (
+      await this.connection()
+    ).getAllKeysFromIndex(FILES, "projectId", id);
     return keys.map(([, name]) => name);
   }
 
   async file(id: string, name: string): Promise<Uint8Array | undefined> {
-    return (await this.db.get(FILES, [id, name]))?.data;
+    return (await (await this.connection()).get(FILES, [id, name]))?.data;
   }
 
   /** Creates a project and its files atomically. */
@@ -303,7 +321,9 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
     meta: ProjectMeta,
     files: Record<string, Uint8Array>
   ): Promise<void> {
-    const tx = handled(this.db.transaction(stores, "readwrite"));
+    const tx = handled(
+      (await this.connection()).transaction(stores, "readwrite")
+    );
     await tx.objectStore(PROJECTS).put(meta);
     const fileStore = tx.objectStore(FILES);
     for (const [name, data] of Object.entries(files)) {
@@ -320,7 +340,9 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
     id: string,
     changes: Partial<Omit<ProjectMeta, "id">>
   ): Promise<void> {
-    const tx = handled(this.db.transaction(PROJECTS, "readwrite"));
+    const tx = handled(
+      (await this.connection()).transaction(PROJECTS, "readwrite")
+    );
     const existing = await tx.store.get(id);
     if (!existing) {
       throw new NoSuchProjectError(id);
@@ -347,7 +369,7 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
    * urgent or recreate), leaving nothing written.
    * @throws DatabaseClosedError if the browser closed the connection and it
    * could not be reopened. While it is being reopened a save waits, unless
-   * urgent.
+   * urgent, then recreates.
    */
   save(
     project: ProjectMeta,
@@ -355,7 +377,12 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
     options: { urgent?: boolean; recreate?: boolean } = {}
   ): Promise<void> {
     if (this.reopening && !options.urgent) {
-      return this.reopening.then(() => this.save(project, changes, options));
+      // The database may have been cleared meanwhile. Without recreate this
+      // save would find the project missing and the editor would stop saving
+      // it, before the reopen's own save of the whole project could run.
+      return this.reopening.then(() =>
+        this.save(project, changes, { ...options, recreate: true })
+      );
     }
     const { writes, deletes } = changes;
     const { urgent = false, recreate = false } = options;
@@ -420,7 +447,9 @@ export class ProjectsDatabase extends TypedEventTarget<DatabaseEventMap> {
   }
 
   async delete(id: string): Promise<void> {
-    const tx = handled(this.db.transaction(stores, "readwrite"));
+    const tx = handled(
+      (await this.connection()).transaction(stores, "readwrite")
+    );
     await tx.objectStore(PROJECTS).delete(id);
     const fileStore = tx.objectStore(FILES);
     for (const key of await fileStore.index("projectId").getAllKeys(id)) {

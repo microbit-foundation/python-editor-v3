@@ -53,12 +53,12 @@ const openTab = (db: ProjectsDatabase | undefined) => {
   return { db, fs, projects };
 };
 
-const setup = async (dbAvailable = true) =>
+const setup = async (dbAvailable = true, reopenDelaysMs = [0, 0]) =>
   openTab(
     dbAvailable
       ? await ProjectsDatabase.open(
           `projects-${Date.now()}-${counter++}`,
-          [0, 0]
+          reopenDelaysMs
         )
       : undefined
   );
@@ -356,7 +356,6 @@ describe("Projects", () => {
 
       forceClose(db!);
 
-      // Reads fail until it has reopened.
       await vi.waitFor(async () => expect(await db!.get(id)).toBeDefined());
       await vi.waitFor(() =>
         expect(projects.projects.map((p) => p.id)).toEqual([id])
@@ -370,6 +369,35 @@ describe("Projects", () => {
         expect.any(DatabaseClosedError),
         { reopened: true, visibilityState: undefined }
       );
+    });
+
+    it("keeps saving after an edit made while it reopens", async () => {
+      // Longer than the flush delay, so the edit's save waits for the reopen.
+      const { db, fs, projects } = await setup(true, [500]);
+      await projects.openCurrent();
+      await fs.initialize();
+      const id = projects.currentId!;
+      // More files than one, so the reopen's whole-project save is slower.
+      await fs.write("other.py", "# other", VersionAction.MAINTAIN);
+      await vi.waitFor(async () =>
+        expect(await db!.file(id, "other.py")).toBeDefined()
+      );
+      vi.spyOn(logging, "error").mockImplementation(() => undefined);
+      await db!.delete(id);
+
+      forceClose(db!);
+      await fs.write(MAIN_FILE, "# during", VersionAction.MAINTAIN);
+      await vi.waitFor(async () => expect(await db!.get(id)).toBeDefined(), {
+        timeout: 3000,
+      });
+      await fs.write(MAIN_FILE, "# after", VersionAction.MAINTAIN);
+
+      await vi.waitFor(
+        async () =>
+          expect(decode((await db!.file(id, MAIN_FILE))!)).toEqual("# after"),
+        { timeout: 3000 }
+      );
+      expect(decode((await db!.file(id, "other.py"))!)).toEqual("# other");
     });
 
     it("says every save will now fail if it cannot reopen", async () => {

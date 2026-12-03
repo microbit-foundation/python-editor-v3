@@ -181,7 +181,33 @@ describe("ProjectsDatabase", () => {
       expect(contents(await db.files("a"))).toEqual({ "main.py": [1] });
     });
 
-    it("rejects saves with DatabaseClosedError if it cannot reopen", async () => {
+    it("a save that waited writes back a project the database no longer has", async () => {
+      // Never created, as if site data was cleared before the close.
+      forceClose(db);
+      await db.save(meta("a", 2), {
+        writes: { "main.py": bytes(1) },
+        deletes: [],
+      });
+      expect(await db.get("a")).toEqual(meta("a", 2));
+    });
+
+    it("other operations made meanwhile wait for it", async () => {
+      await db.create(meta("a", 1), { "main.py": bytes(1) });
+      const open = vi.spyOn(indexedDB, "open").mockImplementationOnce(() => {
+        throw new DOMException("Simulated", "AbortError");
+      });
+      forceClose(db);
+
+      const listed = db.list();
+      const updated = db.update("a", { name: "Renamed" });
+
+      expect(await listed).toEqual([meta("a", 1)]);
+      await updated;
+      open.mockRestore();
+      expect((await db.get("a"))?.name).toEqual("Renamed");
+    });
+
+    it("rejects everything with DatabaseClosedError if it cannot reopen", async () => {
       const open = vi.spyOn(indexedDB, "open").mockImplementation(() => {
         throw new DOMException("Simulated", "UnknownError");
       });
@@ -195,6 +221,10 @@ describe("ProjectsDatabase", () => {
       await expect(
         db.save(meta("a", 1), { writes: {}, deletes: [] })
       ).rejects.toBeInstanceOf(DatabaseClosedError);
+      await expect(db.list()).rejects.toBeInstanceOf(DatabaseClosedError);
+      await expect(db.create(meta("b", 1), {})).rejects.toBeInstanceOf(
+        DatabaseClosedError
+      );
     });
   });
 
