@@ -106,18 +106,16 @@ describe("ViewErrorReporting", () => {
     view.contentDOM.dispatchEvent(
       new Event("compositionstart", { bubbles: true })
     );
-    view.contentDOM.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "a", bubbles: true })
-    );
-    view.contentDOM.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Backspace", bubbles: true })
-    );
-    view.contentDOM.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "\u{1F600}", bubbles: true })
-    );
-    view.contentDOM.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "A", bubbles: true })
-    );
+    // CodeMirror ends a composition on a keydown without isComposing. jsdom
+    // looks like Safari to CodeMirror, so it would then swallow the next key.
+    const keydown = (key: string) =>
+      view.contentDOM.dispatchEvent(
+        new KeyboardEvent("keydown", { key, isComposing: true, bubbles: true })
+      );
+    keydown("a");
+    keydown("Backspace");
+    keydown("\u{1F600}");
+    keydown("A");
     failPlugin = new Error("plugin crashed");
     view.dispatch({ selection: { anchor: 1 } });
 
