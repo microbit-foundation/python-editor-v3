@@ -22,7 +22,7 @@ export const themeExtensions = (fontSize: string) => {
       fontFamily,
       paddingRight: "1rem",
       border: "unset",
-      color: "var(--colors-gray-350)",
+      color: "var(--colors-gray-600)",
     },
     // Widths to accomodate two gutters (lint and line numbers).
     ".cm-gutter.cm-gutter-lint": {
