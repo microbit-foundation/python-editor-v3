@@ -38,16 +38,11 @@ const knownViolations: KnownViolation[] = [
     rule: "color-contrast",
     level: "AA",
     criterion: "1.4.3 Contrast (Minimum)",
-    selector: ".cm-gutterElement",
-    reason: "Editor line numbers are 2.02:1 against the gutter.",
-  },
-  {
-    rule: "color-contrast",
-    level: "AA",
-    criterion: "1.4.3 Contrast (Minimum)",
     selector: ".sidebar-tab p",
     reason:
-      "Unselected sidebar tab labels are 4.3:1 against the tab bar at 13px.",
+      "The selected sidebar tab's label is 4.3:1 against the tab at 13px. " +
+      "Fixed by sidebarTabSelectedText in the theme package; remove this " +
+      "when the app takes a theme release with that change.",
   },
   {
     rule: "label-title-only",
