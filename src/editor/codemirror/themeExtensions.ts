@@ -44,6 +44,7 @@ export const themeExtensions = (fontSize: string) => {
     ".cm-activeLineGutter": {
       backgroundColor: "unset",
       color: "var(--colors-gray-800)",
+      fontWeight: "bold",
     },
     // $wrap can't be styled here, see App.css.
 
