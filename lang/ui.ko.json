@@ -23,8 +23,20 @@
   "accessibility-resource-title": {
     "defaultMessage": "접근성"
   },
+  "add-files-action": {
+    "defaultMessage": "파일 추가..."
+  },
+  "add-files-hover": {
+    "defaultMessage": "프로젝트에 Python 또는 기타 파일을 추가합니다. hex 파일은 새 프로젝트로 열립니다."
+  },
+  "add-files-hover-replace": {
+    "defaultMessage": "Python 또는 기타 파일을 프로젝트에 추가합니다. hex 파일은 모든 프로젝트 파일을 대체합니다."
+  },
   "added-change": {
     "defaultMessage": "{changeName} 파일 추가됨"
+  },
+  "all-projects-action": {
+    "defaultMessage": "모든 프로젝트"
   },
   "api-description": {
     "defaultMessage": "사용법과 예시는 <link>Reference</link>를 확인하세요"
@@ -47,6 +59,9 @@
   "apidocs-methods": {
     "defaultMessage": "메소드"
   },
+  "app-title": {
+    "defaultMessage": "micro:bit Python 편집기"
+  },
   "back-action": {
     "defaultMessage": "뒤로"
   },
@@ -55,6 +70,12 @@
   },
   "cancel-action": {
     "defaultMessage": "취소"
+  },
+  "choose-file-menu": {
+    "defaultMessage": "{filename}, 파일 선택"
+  },
+  "choose-file-tooltip": {
+    "defaultMessage": "파일 선택"
   },
   "clear": {
     "defaultMessage": "지우기"
@@ -76,6 +97,12 @@
   },
   "confirm-replace-body": {
     "defaultMessage": "모든 파일을 hex 내 파일로 교체하시겠습니까?"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, one {{names}이(가) 이미 프로젝트에 있으므로 대체될 것입니다.} other {다음 파일들이 이미 이 프로젝트에 있으므로 대체될 것입니다 - {names}}}"
+  },
+  "confirm-replace-files-title": {
+    "defaultMessage": "기존 파일을 바꾸시겠습니까?"
   },
   "confirm-replace-title": {
     "defaultMessage": "프로젝트 교체 확인"
@@ -134,6 +161,9 @@
   "copy-code-action": {
     "defaultMessage": "코드 복사"
   },
+  "copy-snippet-advice": {
+    "defaultMessage": "코드가 복사되었습니다. 붙여넣기하여 삽입하세요."
+  },
   "create-action": {
     "defaultMessage": "생성"
   },
@@ -176,6 +206,12 @@
   "edit-name-project-hover": {
     "defaultMessage": "프로젝트의 이름을 편집합니다"
   },
+  "edit-project-name-crumb": {
+    "defaultMessage": "{name}, 프로젝트 이름 편집"
+  },
+  "editor-title": {
+    "defaultMessage": "{projectName} – micro:bit Python 편집기"
+  },
   "failed-to-build-hex": {
     "defaultMessage": "hex 파일 빌딩 실패"
   },
@@ -209,6 +245,9 @@
   "files-tab": {
     "defaultMessage": "파일"
   },
+  "files-tab-description": {
+    "defaultMessage": "main.py 파일에서 프로그램이 시작됩니다. micro:bit 액세서리를 지원하거나 더 큰 프로젝트를 구성하려면 Python 모듈을 추가하세요."
+  },
   "firmware-update-link": {
     "defaultMessage": "이 micro:bit에 연결하기 전에 <link>펌웨어를 업데이트</link>해야 합니다."
   },
@@ -217,6 +256,12 @@
   },
   "firmware-update-title": {
     "defaultMessage": "펌웨어 업데이트 필요"
+  },
+  "first-lessons-with-python-resource-description": {
+    "defaultMessage": "익숙한 6가지 프로젝트로 블록에서 텍스트 기반 코딩으로 전환하기"
+  },
+  "first-lessons-with-python-resource-title": {
+    "defaultMessage": "Python과 micro:bit으로 하는 첫 수업"
   },
   "flash-action": {
     "defaultMessage": "프로그램 업로드"
@@ -235,6 +280,9 @@
   },
   "font-size": {
     "defaultMessage": "폰트 크기"
+  },
+  "get-started-action": {
+    "defaultMessage": "시작하기"
   },
   "guide-link": {
     "defaultMessage": "지원 항목은 <link>Python 편집기 가이드</link>를 확인하세요"
@@ -263,6 +311,15 @@
   "home-action": {
     "defaultMessage": "처음으로"
   },
+  "home-page-tooltip": {
+    "defaultMessage": "홈페이지로 이동"
+  },
+  "homepage-banner-heading": {
+    "defaultMessage": "BBC micro:bit을 위한 Python"
+  },
+  "homepage-banner-subtitle": {
+    "defaultMessage": "micro:bit을 위한 공식 텍스트 기반 코딩 도구"
+  },
   "idea-activity-picker-title": {
     "defaultMessage": "활동 선택기"
   },
@@ -284,6 +341,33 @@
   "idea-step-counter-title": {
     "defaultMessage": "만보기"
   },
+  "ideas-moving-notice": {
+    "defaultMessage": "아이디어 탭이 홈페이지로 이동됩니다. <link>자세히 알아보기</link>"
+  },
+  "ideas-moving-questions": {
+    "defaultMessage": "<link>지원 사이트</link>를 통해 문의해 주세요."
+  },
+  "ideas-moving-questions-heading": {
+    "defaultMessage": "질문이 더 있으신가요?"
+  },
+  "ideas-moving-title": {
+    "defaultMessage": "아이디어 탭이 홈페이지로 이동됩니다"
+  },
+  "ideas-moving-what": {
+    "defaultMessage": "아이디어를 홈페이지에서도 이용할 수 있습니다. 아이디어로 프로젝트를 만들면 편집기가 열릴 때 사이드바에 그 아이디어가 표시됩니다. 사이드바에서 아이디어를 찾아보는 기능은 추후 제거될 예정입니다."
+  },
+  "ideas-moving-what-heading": {
+    "defaultMessage": "변경되는 부분은?"
+  },
+  "ideas-moving-when": {
+    "defaultMessage": "2027년 중반에는 사이드바에서 아이디어를 찾아보는 기능이 제거될 예정입니다."
+  },
+  "ideas-moving-when-heading": {
+    "defaultMessage": "언제입니까?"
+  },
+  "ideas-moving-why": {
+    "defaultMessage": "아이디어는 홈페이지에서 찾는 게 더 쉽습니다. 아이디어를 선택하여 시작하기 전에 미리 보기를 확인할 수도 있고, 홈페이지에는 다른 리소스와 활동 또한 마련되어 있습니다."
+  },
   "ideas-moving-why-heading": {
     "defaultMessage": "그 이유는 무엇인가요?"
   },
@@ -301,6 +385,12 @@
   },
   "insert-code-action": {
     "defaultMessage": "코드 삽입"
+  },
+  "introducing-python-course-resource-description": {
+    "defaultMessage": "학습자의 BBC micro:bit용 코드 작성 학습을 도와줄 Python 편집기를 소개합니다. 교육자와 학습자가 Python으로 micro:bit의 코딩을 진행하는 데 도움이 될 유용한 편집기 기능들을 살펴보겠습니다."
+  },
+  "introducing-python-course-resource-title": {
+    "defaultMessage": "Python 및 micro:bit 소개(15분)"
   },
   "language": {
     "defaultMessage": "언어 선택"
@@ -326,6 +416,9 @@
   "load-error-makecode-link": {
     "defaultMessage": "hex 파일을 사용하려면 <link>https://makecode.microbit.org/</link>를 방문하세요."
   },
+  "load-error-mixed": {
+    "defaultMessage": "hex 파일은 단독으로만 가져올 수 있습니다."
+  },
   "load-error-mpy": {
     "defaultMessage": "이 버전에서는 .mpy 파일 추가를 지원하지 않습니다."
   },
@@ -337,6 +430,9 @@
   },
   "loading": {
     "defaultMessage": "불러오는 중..."
+  },
+  "manage-project-files-action": {
+    "defaultMessage": "프로젝트 파일 관리"
   },
   "mici-project-hot-potato-game-description": {
     "defaultMessage": "micro:bit 를 이용해 '뜨거운 감자' 게임을 해보세요!"
@@ -380,6 +476,12 @@
   "mici-project-treasure-hunt-title": {
     "defaultMessage": "보물찾기"
   },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "micro:bit 기능들을 최대한 활용하면서 재미있게 즐겨볼 수 있는 간단한 Python 프로젝트입니다!"
+  },
+  "mici-projects-row-title": {
+    "defaultMessage": "Make it: code it 프로젝트"
+  },
   "microbit-classroom-resource-description": {
     "defaultMessage": "전체 수업 세션을 실행하고, 학생들과 코드를 쉽게 공유하고 진행 상황을 저장합니다."
   },
@@ -388,6 +490,12 @@
   },
   "microbit-hearts-alt": {
     "defaultMessage": "5x5 LED 그리드로 하트를 표시하는 micro:bit"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "micro:bit의 기능들을 이 활동지에 표시하세요"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "micro:bit 기능 표시 활동지"
   },
   "micropython-documentation": {
     "defaultMessage": "MicroPython 문서"
@@ -479,6 +587,12 @@
   "parameter-help-manual": {
     "defaultMessage": "수동({shortcut})"
   },
+  "parameter-help-shortcut": {
+    "defaultMessage": "Ctrl+Shift+Space"
+  },
+  "parameter-help-shortcut-mac": {
+    "defaultMessage": "Cmd+Shift+Space"
+  },
   "permanently-delete": {
     "defaultMessage": "{filename}(을)를 영구 삭제하시겠습니까?"
   },
@@ -503,6 +617,15 @@
   "project-actions": {
     "defaultMessage": "프로젝트 동작"
   },
+  "project-deleted-elsewhere-description": {
+    "defaultMessage": "열어두었던 프로젝트가 다른 탭 또는 창에서 삭제되었습니다."
+  },
+  "project-deleted-elsewhere-title": {
+    "defaultMessage": "프로젝트 삭제됨"
+  },
+  "project-files-heading": {
+    "defaultMessage": "프로젝트 파일"
+  },
   "project-header": {
     "defaultMessage": "프로젝트 머리글"
   },
@@ -511,6 +634,18 @@
   },
   "project-storage-tooltip": {
     "defaultMessage": "사용자의 데이터는 이 기기의 이 브라우저에 저장됩니다. 브라우저의 쿠키나 사이트 데이터를 삭제하면 해당 데이터도 함께 삭제됩니다. 기기의 저장 공간이 부족할 경우 브라우저에서 데이터가 자동으로 삭제될 수도 있습니다."
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "아이디어, 참조 코드, 시뮬레이터를 활용해 창의력을 발휘하세요"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Python 창의성 포스터"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "코드를 작성하면서 오류를 발견하고 오타를 방지하세요"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Python 디버깅 포스터"
   },
   "python-powered": {
     "defaultMessage": "Python powered"
@@ -535,6 +670,15 @@
   },
   "replace-action-label": {
     "defaultMessage": "교체"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "수업 자료"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "전문성 개발"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "교구"
   },
   "resource-type-unit-of-work": {
     "defaultMessage": "차시 수업자료"
@@ -611,6 +755,9 @@
   "serial-terminal": {
     "defaultMessage": "시리얼 터미널"
   },
+  "serial-terminal-resize": {
+    "defaultMessage": "시리얼 터미널 크기 조정"
+  },
   "setting-allow-editing-third-party": {
     "defaultMessage": "서드파티 모듈 편집 허용"
   },
@@ -649,6 +796,9 @@
   },
   "sidebar-expand": {
     "defaultMessage": "사이드바 펼치기"
+  },
+  "sidebar-resize": {
+    "defaultMessage": "사이드바 크기 조정"
   },
   "simulator-accelerometer": {
     "defaultMessage": "가속도 센서"
@@ -812,6 +962,9 @@
   "simulator-reset": {
     "defaultMessage": "재설정"
   },
+  "simulator-resize": {
+    "defaultMessage": "시뮬레이터 크기 조정"
+  },
   "simulator-serial-terminal": {
     "defaultMessage": "시뮬레이터 시리얼 터미널"
   },
@@ -833,11 +986,17 @@
   "simulator-touch-logo": {
     "defaultMessage": "터치 로고"
   },
+  "simulator-unit-celsius": {
+    "defaultMessage": "도(°C)"
+  },
   "simulator-unit-degrees": {
     "defaultMessage": "도"
   },
   "simulator-unit-milli-g": {
     "defaultMessage": "밀리지(milli-g)"
+  },
+  "simulator-unit-nanotesla": {
+    "defaultMessage": "나노테슬라"
   },
   "simulator-unmute": {
     "defaultMessage": "음소거 해제"
@@ -847,6 +1006,15 @@
   },
   "start-coding-action": {
     "defaultMessage": "코딩 시작"
+  },
+  "storage-error-other": {
+    "defaultMessage": "브라우저 저장 공간에 프로젝트를 저장하지 못했습니다"
+  },
+  "storage-error-quota-description": {
+    "defaultMessage": "프로젝트 편집 내용이 저장되지 않을 수 있습니다."
+  },
+  "storage-error-quota-title": {
+    "defaultMessage": "브라우저 저장 공간 부족"
   },
   "support": {
     "defaultMessage": "지원"
@@ -895,6 +1063,9 @@
   },
   "unexpected-error-description": {
     "defaultMessage": "다시 시도하거나 <link>지원 요청을 접수하세요</link>"
+  },
+  "unexpected-error-title": {
+    "defaultMessage": "예상치 못한 오류가 발생했습니다"
   },
   "untitled-project": {
     "defaultMessage": "이름 없는 프로젝트"
@@ -949,6 +1120,24 @@
   },
   "welcome-video-alt": {
     "defaultMessage": "Python 편집기를 소개하는 비디오"
+  },
+  "whats-new-copy": {
+    "defaultMessage": "HEX 파일을 컴퓨터에 저장하는 것이 프로젝트 사본을 보관하는 가장 확실한 방법입니다."
+  },
+  "whats-new-copy-heading": {
+    "defaultMessage": "사본 보관하기"
+  },
+  "whats-new-home": {
+    "defaultMessage": "프로젝트와 아이디어, 도움을 한 곳에서."
+  },
+  "whats-new-home-heading": {
+    "defaultMessage": "새로운 홈페이지"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "이제 나갔다 다시 들어와도 프로젝트가 이 브라우저에 유지됩니다. 프로젝트를 찾거나 이름을 바꾸고 삭제하려면 \"{viewAll}\"을 선택하세요."
+  },
+  "whats-new-title": {
+    "defaultMessage": "Python 편집기의 새로운 기능"
   },
   "zoom-in-action": {
     "defaultMessage": "글꼴 크게"

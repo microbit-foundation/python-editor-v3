@@ -23,8 +23,20 @@
   "accessibility-resource-title": {
     "defaultMessage": "Accessibilitat"
   },
+  "add-files-action": {
+    "defaultMessage": "Afegiu fitxers…"
+  },
+  "add-files-hover": {
+    "defaultMessage": "Afegiu fitxers Python o altres al projecte. Un fitxer .hex s'obre com un nou projecte."
+  },
+  "add-files-hover-replace": {
+    "defaultMessage": "Afegiu fitxers Python o altres al projecte. Un fitxer .hex substitueix tots els fitxers del projecte."
+  },
   "added-change": {
     "defaultMessage": "S'ha afegit el fitxer {changeName}"
+  },
+  "all-projects-action": {
+    "defaultMessage": "Tots els projectes"
   },
   "api-description": {
     "defaultMessage": "Per a l'ús i els exemples, consulta <link>Referència</link>"
@@ -47,6 +59,9 @@
   "apidocs-methods": {
     "defaultMessage": "Mètodes"
   },
+  "app-title": {
+    "defaultMessage": "Editor de Python de micro:bit"
+  },
   "back-action": {
     "defaultMessage": "Enrera"
   },
@@ -55,6 +70,12 @@
   },
   "cancel-action": {
     "defaultMessage": "Cancel·lar"
+  },
+  "choose-file-menu": {
+    "defaultMessage": "{filename}, trieu un fitxer"
+  },
+  "choose-file-tooltip": {
+    "defaultMessage": "Trieu un fitxer"
   },
   "clear": {
     "defaultMessage": "Esborra"
@@ -76,6 +97,12 @@
   },
   "confirm-replace-body": {
     "defaultMessage": "Substitueix tots els fitxers amb els de l'hexadecimal?"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, one {{names} ja és en aquest projecte i se substituirà.} other {Aquests fitxers ja són en aquest projecte i se substituiran: {names}}}"
+  },
+  "confirm-replace-files-title": {
+    "defaultMessage": "Voleu substituir els fitxers existents?"
   },
   "confirm-replace-title": {
     "defaultMessage": "Confirma la substitució del projecte"
@@ -179,6 +206,12 @@
   "edit-name-project-hover": {
     "defaultMessage": "Edita el nom del teu projecte"
   },
+  "edit-project-name-crumb": {
+    "defaultMessage": "{name}, editeu el nom del projecte"
+  },
+  "editor-title": {
+    "defaultMessage": "{projectName} – Editor de Python de micro:bit"
+  },
   "failed-to-build-hex": {
     "defaultMessage": "No s'ha pogut crear el fitxer hexadecimal"
   },
@@ -209,6 +242,12 @@
   "file-name-whitespace": {
     "defaultMessage": "El nom no pot contenir espais"
   },
+  "files-tab": {
+    "defaultMessage": "Fitxers"
+  },
+  "files-tab-description": {
+    "defaultMessage": "El fitxer principal main.py és on el programa comença. Afegiu mòduls de Python per donar suport als accessoris del micro:bit o organitzar projectes més grans."
+  },
   "firmware-update-link": {
     "defaultMessage": "Has d''<link>actualitzar el teu microprogramari</link> abans de poder connectar amb aquesta micro:bit."
   },
@@ -217,6 +256,12 @@
   },
   "firmware-update-title": {
     "defaultMessage": "Cal actualitzar el firmware"
+  },
+  "first-lessons-with-python-resource-description": {
+    "defaultMessage": "Passeu dels blocs a la programació textual amb sis projectes familiars"
+  },
+  "first-lessons-with-python-resource-title": {
+    "defaultMessage": "Primeres lliçons amb Python i micro:bit"
   },
   "flash-action": {
     "defaultMessage": "Transferir"
@@ -266,6 +311,15 @@
   "home-action": {
     "defaultMessage": "Inici"
   },
+  "home-page-tooltip": {
+    "defaultMessage": "Ves a la pàgina d'inici"
+  },
+  "homepage-banner-heading": {
+    "defaultMessage": "Python per a la BBC micro:bit"
+  },
+  "homepage-banner-subtitle": {
+    "defaultMessage": "L'eina oficial de programació textual per a micro:bit"
+  },
   "idea-activity-picker-title": {
     "defaultMessage": "Selector d'activitat"
   },
@@ -287,6 +341,33 @@
   "idea-step-counter-title": {
     "defaultMessage": "Comptador de passes"
   },
+  "ideas-moving-notice": {
+    "defaultMessage": "Les idees es mouen a la pàgina d'inici. <link>Més informació</link>"
+  },
+  "ideas-moving-questions": {
+    "defaultMessage": "Poseu-vos en contacte a través del <link>lloc d'assistència</link>."
+  },
+  "ideas-moving-questions-heading": {
+    "defaultMessage": "Teniu encara més preguntes?"
+  },
+  "ideas-moving-title": {
+    "defaultMessage": "Les idees es mouen a la pàgina d'inici"
+  },
+  "ideas-moving-what": {
+    "defaultMessage": "Les idees ara també estan a la pàgina d'inici. Quan creeu un projecte a partir d'una idea allà, l'editor s'obrirà amb aquesta idea a la barra lateral. Més endavant, suprimirem l'opció de navegar per les idees des de la barra lateral."
+  },
+  "ideas-moving-what-heading": {
+    "defaultMessage": "Què canvia?"
+  },
+  "ideas-moving-when": {
+    "defaultMessage": "Eliminarem l'opció de navegar per les idees des de la barra lateral a mitjans del 2027."
+  },
+  "ideas-moving-when-heading": {
+    "defaultMessage": "Quan?"
+  },
+  "ideas-moving-why": {
+    "defaultMessage": "Les idees són més fàcils de veure a la pàgina d'inici. Seleccionar una idea mostra una vista prèvia abans de començar, i la pàgina d'inici també ofereix altres recursos i activitats."
+  },
   "ideas-moving-why-heading": {
     "defaultMessage": "Per què?"
   },
@@ -304,6 +385,12 @@
   },
   "insert-code-action": {
     "defaultMessage": "Insereix codi"
+  },
+  "introducing-python-course-resource-description": {
+    "defaultMessage": "Presentem l'editor de Python que ajuda als alumnes a escriure codi per al BBC micro:bit. Destaquem les característiques de l'editor que us ajuden ajuden a vosaltres i als vostres alumnes a programar el micro:bit amb èxit utilitzant Python"
+  },
+  "introducing-python-course-resource-title": {
+    "defaultMessage": "Introducció a Python i la micro:bit (15 min)"
   },
   "language": {
     "defaultMessage": "Idioma"
@@ -329,6 +416,9 @@
   "load-error-makecode-link": {
     "defaultMessage": "Visita <link>https://makecode.microbit.org/</link> per utilitzar aquest fitxer hexadecimal."
   },
+  "load-error-mixed": {
+    "defaultMessage": "Un fitxer .hex només es pot importar sol."
+  },
   "load-error-mpy": {
     "defaultMessage": "Aquesta versió de l'Editor de Python actualment no admet l'addició de fitxers .mpy."
   },
@@ -340,6 +430,9 @@
   },
   "loading": {
     "defaultMessage": "S'està carregant…"
+  },
+  "manage-project-files-action": {
+    "defaultMessage": "Gestiona els fitxers del projecte"
   },
   "mici-project-hot-potato-game-description": {
     "defaultMessage": "Juga a 'la patata calenta' amb una micro:bit!"
@@ -383,6 +476,12 @@
   "mici-project-treasure-hunt-title": {
     "defaultMessage": "Caça del tresor"
   },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "Projectes ràpids amb Python per ajudar-te a aprofitar al màxim les característiques de la micro:bit - i també per a divertir-te!"
+  },
+  "mici-projects-row-title": {
+    "defaultMessage": "Projectes de: Fes-ho: codifica-ho"
+  },
   "microbit-classroom-resource-description": {
     "defaultMessage": "Executa sessions de classe sencera, comparteix programes fàcilment amb els estudiants i desa el progrés"
   },
@@ -391,6 +490,12 @@
   },
   "microbit-hearts-alt": {
     "defaultMessage": "placa micro:bit amb la graella LED de 5 per 5 que mostra un cor"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "Etiqueteu les característiques de la micro:bit en aquesta fitxa de treball"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "full de treball d'etiquetatge de micro:bit"
   },
   "micropython-documentation": {
     "defaultMessage": "Documentació de MicroPython"
@@ -512,6 +617,15 @@
   "project-actions": {
     "defaultMessage": "Accions del projecte"
   },
+  "project-deleted-elsewhere-description": {
+    "defaultMessage": "El projecte que teníeu obert s'ha suprimit en una altra pestanya o finestra."
+  },
+  "project-deleted-elsewhere-title": {
+    "defaultMessage": "Projecte suprimit"
+  },
+  "project-files-heading": {
+    "defaultMessage": "Fitxers del projecte"
+  },
   "project-header": {
     "defaultMessage": "Capçalera del projecte"
   },
@@ -520,6 +634,18 @@
   },
   "project-storage-tooltip": {
     "defaultMessage": "Les teves dades es guarden en aquest navegador en aquest dispositiu. Si esborres les galetes del teu navegador o les dades del lloc, s'eliminarà. El teu navegador també pot eliminar-lo automàticament si el teu dispositiu té poc emmagatzematge."
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "Utilitza idees, referència de codi i el simulador per ser creatiu"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Cartell de creativitat de Python"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "Detecta errors i evita errors de tecleig mentre escriviu codi"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Cartell de depuració de Python"
   },
   "python-powered": {
     "defaultMessage": "Fet amb Python"
@@ -544,6 +670,15 @@
   },
   "replace-action-label": {
     "defaultMessage": "Substitueix"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "Recursos per a l'aula"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "Desenvolupament professional"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "Eina d'ensenyament"
   },
   "resource-type-unit-of-work": {
     "defaultMessage": "Unitat de treball"
@@ -985,6 +1120,24 @@
   },
   "welcome-video-alt": {
     "defaultMessage": "vídeo de presentació de l'editor Python"
+  },
+  "whats-new-copy": {
+    "defaultMessage": "Desar un fitxer .hex a l'ordinador és la manera més fiable de conservar una còpia del projecte."
+  },
+  "whats-new-copy-heading": {
+    "defaultMessage": "Conserva una còpia"
+  },
+  "whats-new-home": {
+    "defaultMessage": "Els projectes, les idees i l'ajuda, tot en un mateix lloc."
+  },
+  "whats-new-home-heading": {
+    "defaultMessage": "Una nova Pàgina d'inici"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "Els projectes ara es mantenen en aquest navegador entre visites. Seleccioneu \"{viewAll}\" per trobar-los, canviar-los el nom i suprimir-los."
+  },
+  "whats-new-title": {
+    "defaultMessage": "Novetats a l'editor de Python"
   },
   "zoom-in-action": {
     "defaultMessage": "Amplia"
