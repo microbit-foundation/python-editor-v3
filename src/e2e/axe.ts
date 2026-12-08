@@ -42,14 +42,6 @@ const knownViolations: KnownViolation[] = [
     reason: "Editor line numbers are 2.02:1 against the gutter.",
   },
   {
-    rule: "color-contrast",
-    level: "AA",
-    criterion: "1.4.3 Contrast (Minimum)",
-    selector: ".sidebar-tab p",
-    reason:
-      "Unselected sidebar tab labels are 4.3:1 against the tab bar at 13px.",
-  },
-  {
     rule: "label-title-only",
     level: "best-practice",
     selector: 'input[type="range"][aria-describedby]',
