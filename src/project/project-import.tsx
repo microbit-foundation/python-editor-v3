@@ -212,8 +212,12 @@ export class ProjectImporter {
         body={
           <Stack gap="2">
             <Text>
-              {customPrompt ??
-                this.intl.formatMessage({ id: "confirm-replace-body" })}
+              {/* One string, so a page translator's copy of the text node
+                  is updated in place rather than removed. */}
+              {`${
+                customPrompt ??
+                this.intl.formatMessage({ id: "confirm-replace-body" })
+              }`}
             </Text>
             <Text>{this.intl.formatMessage({ id: "confirm-save-hint" })}</Text>
           </Stack>

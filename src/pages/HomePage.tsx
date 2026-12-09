@@ -8,6 +8,7 @@ import {
   Icon,
   IconButton,
   Text,
+  TextWrap,
   TooltipButton,
   useBreakpointValue,
   VisuallyHidden,
@@ -158,7 +159,7 @@ const ProjectsRow = () => {
   ];
   return (
     <>
-      {actions.dialogs}
+      <TextWrap>{actions.dialogs}</TextWrap>
       <CarouselRow
         carouselItems={cards}
         className={projectsRowClassName}
