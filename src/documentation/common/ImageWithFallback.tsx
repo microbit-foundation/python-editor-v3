@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Image } from "@microbit/ui";
+import { Image, TextWrap } from "@microbit/ui";
 import { ComponentProps, ReactElement, useState } from "react";
 
 interface ImageWithFallbackProps extends ComponentProps<typeof Image> {
@@ -30,7 +30,7 @@ const ImageWithFallback = ({
   }
   return (
     <>
-      {status !== "loaded" && fallback}
+      {status !== "loaded" && <TextWrap as="div">{fallback}</TextWrap>}
       {status !== "error" && (
         <Image
           {...props}

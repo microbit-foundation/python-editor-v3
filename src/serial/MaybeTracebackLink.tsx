@@ -31,7 +31,7 @@ const MaybeTracebackLink = ({ traceback }: MaybeTracebackLinkProps) => {
     return (
       <TracebackLink traceback={traceback}>
         <Text as="span" textDecoration="underline">
-          {file} line {line}
+          {`${file} line ${line}`}
         </Text>{" "}
         {traceback.error}
       </TracebackLink>

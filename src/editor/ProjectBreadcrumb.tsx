@@ -12,6 +12,7 @@ import {
   MenuList,
   MenuOptionGroup,
   MenuTrigger,
+  TextWrap,
   Tooltip,
 } from "@microbit/ui";
 import {
@@ -258,7 +259,11 @@ const HomeCrumb = ({ showLabel }: { showLabel: boolean }) => {
           )}
         >
           <RiHome2Line aria-hidden className={crumbIconClass} />
-          {showLabel && <FormattedMessage id="home-action" />}
+          {showLabel && (
+            <TextWrap>
+              <FormattedMessage id="home-action" />
+            </TextWrap>
+          )}
         </RouterLink>
       </Focusable>
     </Tooltip>

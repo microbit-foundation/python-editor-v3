@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Divider } from "@microbit/ui";
+import { Divider, TextWrap } from "@microbit/ui";
 import { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { Box, VStack, styled } from "styled-system/jsx";
@@ -60,7 +60,7 @@ const HeadedScrollablePanel = ({
           <Divider thickness="thick" />
         </Box>
       ) : null}
-      {children}
+      <TextWrap as="div">{children}</TextWrap>
     </VStack>
   </ScrollablePanel>
 );
