@@ -9,7 +9,7 @@
     "defaultMessage": "<link>Micro:bit Educational Foundation 및 기여자</link>의 사랑을 담아 개발했습니다"
   },
   "about-micropython": {
-    "defaultMessage": "이 편집기는 <link>MicroPython</link>을 기반으로 Damien George와 전 세계 개발자 커뮤니티가 제작했습니다."
+    "defaultMessage": "이 편집기는 Damien George와 전 세계 개발자 커뮤니티가 만든 <link>MicroPython</link>을 기반으로 합니다."
   },
   "about-read-less-micropython": {
     "defaultMessage": "MicroPython 세부 정보 숨기기"
@@ -39,7 +39,7 @@
     "defaultMessage": "모든 프로젝트"
   },
   "api-description": {
-    "defaultMessage": "사용법과 예시는 <link>Reference</link>를 확인하세요"
+    "defaultMessage": "사용법과 예시는 <link>참조</link>를 확인하세요"
   },
   "api-tab": {
     "defaultMessage": "API"
@@ -99,7 +99,7 @@
     "defaultMessage": "모든 파일을 hex 내 파일로 교체하시겠습니까?"
   },
   "confirm-replace-files-body": {
-    "defaultMessage": "{count, plural, one {{names}이(가) 이미 프로젝트에 있으므로 대체될 것입니다.} other {다음 파일들이 이미 이 프로젝트에 있으므로 대체될 것입니다 - {names}}}"
+    "defaultMessage": "{count, plural, other {다음 파일들이 이미 이 프로젝트에 있으므로 대체될 것입니다 - {names}}}"
   },
   "confirm-replace-files-title": {
     "defaultMessage": "기존 파일을 바꾸시겠습니까?"
@@ -120,7 +120,7 @@
     "defaultMessage": "연결"
   },
   "connect-cable-title": {
-    "defaultMessage": "연결 케이블"
+    "defaultMessage": "케이블 연결"
   },
   "connect-help-alt": {
     "defaultMessage": "BBC micro:bit entry 레이블 1 및 연결 버튼 레이블 2의 WebUSB 연결 대화 상자 "
@@ -234,7 +234,7 @@
     "defaultMessage": "이름은 모두 소문자여야 합니다"
   },
   "file-name-not-empty": {
-    "defaultMessage": "이름에 공백을 포함할 수 없습니다"
+    "defaultMessage": "이름은 비워 둘 수 없습니다"
   },
   "file-name-start-number": {
     "defaultMessage": "이름은 숫자로 시작할 수 없습니다"
@@ -435,7 +435,7 @@
     "defaultMessage": "프로젝트 파일 관리"
   },
   "mici-project-hot-potato-game-description": {
-    "defaultMessage": "micro:bit 를 이용해 '뜨거운 감자' 게임을 해보세요!"
+    "defaultMessage": "micro:bit를 이용해 '뜨거운 감자' 게임을 해보세요!"
   },
   "mici-project-hot-potato-game-title": {
     "defaultMessage": "뜨거운 감자 게임"
@@ -486,7 +486,7 @@
     "defaultMessage": "전체 수업 세션을 실행하고, 학생들과 코드를 쉽게 공유하고 진행 상황을 저장합니다."
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "micro:bit 클래스룸"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "5x5 LED 그리드로 하트를 표시하는 micro:bit"
@@ -522,7 +522,7 @@
     "defaultMessage": "이 프로젝트는 {fileCount, plural, other {{fileCount}개의 파일}}을 포함하지만 지금까지 <strong>main.py</strong>만 다운로드되었습니다."
   },
   "multiple-files-message-two": {
-    "defaultMessage": "전체 프로젝트를 hex 파일로 다운로드하려면 <strong>저장</strong> 버튼을 사용하세요. <strong>열기</strong> 버튼 hex 파일을 열고 프로젝트를 복구할 수 있습니다. 개별 Python 파일을 다운로드할며ㅕㄴ <strong>프로젝트</strong> 탭을 사용하세요."
+    "defaultMessage": "전체 프로젝트를 hex 파일로 다운로드하려면 <strong>저장</strong> 버튼을 사용하세요. <strong>열기</strong> 버튼으로 hex 파일을 열고 프로젝트를 복구할 수 있습니다. 개별 Python 파일을 다운로드하려면 <strong>프로젝트</strong> 탭을 사용하세요."
   },
   "multiple-files-title": {
     "defaultMessage": "경고: main.py만 다운로드됨"
@@ -714,7 +714,7 @@
     "defaultMessage": "시리얼 숨기기"
   },
   "serial-ctrl-c-action": {
-    "defaultMessage": "Ctrl+C를 전송해 REPL"
+    "defaultMessage": "REPL용 Ctrl+C 전송"
   },
   "serial-ctrl-d-action": {
     "defaultMessage": "Ctrl+D를 전송해 초기화"
@@ -870,10 +870,10 @@
     "defaultMessage": "로고 아래"
   },
   "simulator-gesture-face-down": {
-    "defaultMessage": "얼굴 아래"
+    "defaultMessage": "앞면 아래"
   },
   "simulator-gesture-face-up": {
-    "defaultMessage": "얼굴 위"
+    "defaultMessage": "앞면 위"
   },
   "simulator-gesture-freefall": {
     "defaultMessage": "자유낙하"
@@ -933,7 +933,7 @@
     "defaultMessage": "라디오"
   },
   "simulator-radio-code": {
-    "defaultMessage": "micro:bit 전송된:"
+    "defaultMessage": "micro:bit에서 보냄:"
   },
   "simulator-radio-group-notice": {
     "defaultMessage": "라디오 그룹이 {groupNumber}(으)로 설정됨"
@@ -954,7 +954,7 @@
     "defaultMessage": "메시지 전송"
   },
   "simulator-radio-user": {
-    "defaultMessage": "너가 보냈다:"
+    "defaultMessage": "내가 보냄:"
   },
   "simulator-reference-link": {
     "defaultMessage": "레퍼런스 섹션에 링크하기"

@@ -99,7 +99,7 @@
     "defaultMessage": "是否要用 hex 取代所有檔案？"
   },
   "confirm-replace-files-body": {
-    "defaultMessage": "{count, plural, one {{names} 已存在於此專案中，將予以取代。} other {下列檔案已存在於此專案中，將予以取代：{names}}}"
+    "defaultMessage": "{count, plural, other {下列檔案已存在於此專案中，將予以取代：{names}}}"
   },
   "confirm-replace-files-title": {
     "defaultMessage": "要取代現有檔案嗎？"
@@ -150,7 +150,7 @@
     "defaultMessage": "發生錯誤。下載您的 HEX 檔案以便安全儲存，然後重新整理頁面來重新載入。"
   },
   "cookies-action": {
-    "defaultMessage": "餅乾"
+    "defaultMessage": "Cookie"
   },
   "copied": {
     "defaultMessage": "複製的"
@@ -486,7 +486,7 @@
     "defaultMessage": "進行全班教學、輕鬆與學生共用程式碼，並儲存進度"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "micro:bit 教室"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "用 5 x 5 LED 網格的 micro:bit 開發板顯示一個心形"
@@ -768,7 +768,7 @@
     "defaultMessage": "顯示僅 V2 功能的警告"
   },
   "setting-warn-on-v2-only-features-info": {
-    "defaultMessage": "連線micro:bit V1 時，編輯程式器中會顯示警告"
+    "defaultMessage": "連線 micro:bit V1 時，編輯程式中會顯示警告"
   },
   "settings": {
     "defaultMessage": "設置"
@@ -993,7 +993,7 @@
     "defaultMessage": "度"
   },
   "simulator-unit-milli-g": {
-    "defaultMessage": "毫克"
+    "defaultMessage": "milli-g"
   },
   "simulator-unit-nanotesla": {
     "defaultMessage": "奈特斯拉"
@@ -1119,7 +1119,7 @@
     "defaultMessage": "歡迎使用 micro:bit Python 編輯器"
   },
   "welcome-video-alt": {
-    "defaultMessage": "介紹 Python 編輯程式器的視頻"
+    "defaultMessage": "介紹 Python 編輯程式的影片"
   },
   "whats-new-copy": {
     "defaultMessage": "將十六進位檔案儲存至電腦，是保留專案副本最可靠的方法。"

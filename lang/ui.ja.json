@@ -45,7 +45,7 @@
     "defaultMessage": "API"
   },
   "apidocs-baseclass": {
-    "defaultMessage": "{baseClassCount, plural, other {base classes: }}"
+    "defaultMessage": "{baseClassCount, plural, other {基底クラス: }}"
   },
   "apidocs-classes": {
     "defaultMessage": "クラス"
@@ -477,7 +477,7 @@
     "defaultMessage": "宝探し"
   },
   "mici-projects-row-subtitle": {
-    "defaultMessage": "micro:bitの機能を最大限に活用できるQuick Pythonのプロジェクト。お楽しみに！"
+    "defaultMessage": "micro:bitの機能を最大限に活用できる、手軽なPythonプロジェクトです。楽しみながら挑戦しましょう！"
   },
   "mici-projects-row-title": {
     "defaultMessage": "Make it: code it プロジェクト"
@@ -486,7 +486,7 @@
     "defaultMessage": "クラス全体のセッションを実行し、生徒とプログラムを簡単に共有したり、進捗状況を保存したりできます。"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "micro:bitクラスルーム"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "5×5のLEDグリッドにハートを表示するmicro:bitボード"
@@ -621,7 +621,7 @@
     "defaultMessage": "開いていたプロジェクトは、別のタブまたはウィンドウで削除されました。"
   },
   "project-deleted-elsewhere-title": {
-    "defaultMessage": "プロジェクトの削除"
+    "defaultMessage": "プロジェクトが削除されました"
   },
   "project-files-heading": {
     "defaultMessage": "プロジェクトファイル"
@@ -663,7 +663,7 @@
     "defaultMessage": "もっと読む"
   },
   "redo": {
-    "defaultMessage": "繰り返し"
+    "defaultMessage": "やり直し"
   },
   "reference-tab": {
     "defaultMessage": "リファレンス"
@@ -993,7 +993,7 @@
     "defaultMessage": "゜(度)"
   },
   "simulator-unit-milli-g": {
-    "defaultMessage": "ミリ秒"
+    "defaultMessage": "ミリグラム"
   },
   "simulator-unit-nanotesla": {
     "defaultMessage": "ナノT（テスラ）"
@@ -1011,7 +1011,7 @@
     "defaultMessage": "ブラウザーのストレージにプロジェクトを保存できませんでした"
   },
   "storage-error-quota-description": {
-    "defaultMessage": "プロジェクトの編集内容を保存できません。"
+    "defaultMessage": "プロジェクトの編集内容が保存されない可能性があります。"
   },
   "storage-error-quota-title": {
     "defaultMessage": "ブラウザのストレージがいっぱいです"
@@ -1134,7 +1134,7 @@
     "defaultMessage": "新しいホームページ"
   },
   "whats-new-projects": {
-    "defaultMessage": "今後、このブラウザでは、次回のアクセスまでプロジェクトが保存されるようになります「{viewAll}」を選択すると、検索、名前の変更および削除を行えます。"
+    "defaultMessage": "今後、このブラウザでは、次回のアクセスまでプロジェクトが保存されるようになります。「{viewAll}」を選択すると、検索、名前の変更および削除を行えます。"
   },
   "whats-new-title": {
     "defaultMessage": "Pythonエディターの新機能"

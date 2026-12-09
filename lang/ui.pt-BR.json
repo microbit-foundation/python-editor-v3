@@ -24,7 +24,7 @@
     "defaultMessage": "Acessibilidade"
   },
   "add-files-action": {
-    "defaultMessage": "Adicionar ficheiros"
+    "defaultMessage": "Adicionar arquivos…"
   },
   "add-files-hover": {
     "defaultMessage": "Adicione o Python ou outros arquivos ao seu projeto. Um arquivo hexadecimal abre como um novo projeto."
@@ -417,7 +417,7 @@
     "defaultMessage": "Visite <link>https://makecode.microbit.org/</link> para usar este arquivo hexadecimal."
   },
   "load-error-mixed": {
-    "defaultMessage": "Um arquivo hexadecimal só pode ser importado por conta própria."
+    "defaultMessage": "Um arquivo hexadecimal só pode ser importado sozinho."
   },
   "load-error-mpy": {
     "defaultMessage": "Esta versão do Editor Python não suporta a adição de arquivos .mpy no momento."
@@ -480,13 +480,13 @@
     "defaultMessage": "Projetos rápidos em Python para ajudá-lo a tirar o máximo proveito das funcionalidades do micro:bit — e se divertir!"
   },
   "mici-projects-row-title": {
-    "defaultMessage": "Make it: code it projetos"
+    "defaultMessage": "Projetos Make it: code it"
   },
   "microbit-classroom-resource-description": {
     "defaultMessage": "Execute sessões com a turma toda, compartilhe códigos com estudantes facilmente e salve o progresso"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "sala de aula micro:bit"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "placa micro:bit com a matriz de LEDs 5 por 5 exibindo um coração"

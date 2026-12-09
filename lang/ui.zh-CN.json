@@ -30,7 +30,7 @@
     "defaultMessage": "将 Python 或其他文件添加到您的项目。HEX 文件将作为一个新项目打开。"
   },
   "add-files-hover-replace": {
-    "defaultMessage": "将 Python 或其他文件添加到您的项目。HEX 文件将将取代所有项目文件。"
+    "defaultMessage": "将 Python 或其他文件添加到您的项目。HEX 文件将取代所有项目文件。"
   },
   "added-change": {
     "defaultMessage": "已添加文件 {changeName}"
@@ -97,6 +97,9 @@
   },
   "confirm-replace-body": {
     "defaultMessage": "将所有文件替换成 hex 文件？"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, other {以下文件已在此项目中，将被替换：{names}}}"
   },
   "confirm-replace-files-title": {
     "defaultMessage": "替换现有文件？"
@@ -480,7 +483,7 @@
     "defaultMessage": "Make it: code it 项目"
   },
   "microbit-classroom-resource-description": {
-    "defaultMessage": "运行完整的教室会话，轻松与您的学生分享代码以及保存进度"
+    "defaultMessage": "开展全班课堂活动，轻松与学生分享代码并保存进度"
   },
   "microbit-classroom-resource-title": {
     "defaultMessage": "micro:bit classroom"
@@ -567,7 +570,7 @@
     "defaultMessage": "您必须 <link>update your firmware before</link> 才能连接到此 micro:bit。"
   },
   "offline-image-alt": {
-    "defaultMessage": "图片无法离线使用图像"
+    "defaultMessage": "图像在离线时无法使用"
   },
   "open-action": {
     "defaultMessage": "打开"
@@ -1092,7 +1095,7 @@
     "defaultMessage": "关闭任何其他可能正在使用 WebUSB 的标签页(如 MakeCode、Python 编辑器)，或者在重试之前拔下并重新插入 micro:bit。"
   },
   "webusb-error-clear-connect-title": {
-    "defaultMessage": "另一个页面或浏览 tab 选项卡已连接到此 micro:bit"
+    "defaultMessage": "另一个页面或浏览器标签页已连接到此 micro:bit"
   },
   "webusb-error-default-title": {
     "defaultMessage": "WebUSB 错误"
