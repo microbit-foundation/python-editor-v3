@@ -30,7 +30,7 @@
     "defaultMessage": "Python of andere bestanden toevoegen aan je project. Een hex bestand opent als een nieuw project."
   },
   "add-files-hover-replace": {
-    "defaultMessage": "Voeg Python of andere bestanden toe aan je project. Een hex-bestand vervangt alle projectbestanden."
+    "defaultMessage": "Voeg Python of andere bestanden toe aan je project. Een hex bestand vervangt alle projectbestanden."
   },
   "added-change": {
     "defaultMessage": "Toegevoegd bestand {changeName}"

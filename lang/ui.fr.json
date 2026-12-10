@@ -23,8 +23,20 @@
   "accessibility-resource-title": {
     "defaultMessage": "Accessibilité"
   },
+  "add-files-action": {
+    "defaultMessage": "Ajouter des fichiers…"
+  },
+  "add-files-hover": {
+    "defaultMessage": "Ajouter des fichiers Python ou d'autres fichiers à votre projet. Un fichier hex s'ouvre comme un nouveau projet."
+  },
+  "add-files-hover-replace": {
+    "defaultMessage": "Ajouter des fichiers Python ou d'autres types de fichiers à votre projet. Un fichier hex remplace tous les fichiers du projet."
+  },
   "added-change": {
     "defaultMessage": "Fichier ajouté {changeName}"
+  },
+  "all-projects-action": {
+    "defaultMessage": "Tous les projets "
   },
   "api-description": {
     "defaultMessage": "Pour l'utilisation et les exemples, consultez la <link>Référence</link>"
@@ -47,6 +59,9 @@
   "apidocs-methods": {
     "defaultMessage": "Méthodes"
   },
+  "app-title": {
+    "defaultMessage": "Éditeur Python micro:bit"
+  },
   "back-action": {
     "defaultMessage": "Précédent"
   },
@@ -55,6 +70,12 @@
   },
   "cancel-action": {
     "defaultMessage": "Annuler"
+  },
+  "choose-file-menu": {
+    "defaultMessage": "{filename}, choisissez un fichier"
+  },
+  "choose-file-tooltip": {
+    "defaultMessage": "Choisir un fichier"
   },
   "clear": {
     "defaultMessage": "Effacer"
@@ -76,6 +97,12 @@
   },
   "confirm-replace-body": {
     "defaultMessage": "Remplacer tous les fichiers par ceux de l’hex ?"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, one {{names} se trouve déjà dans ce projet et sera remplacé.} other {Ces fichiers se trouvent déjà dans ce projet et seront remplacés : {names}}}"
+  },
+  "confirm-replace-files-title": {
+    "defaultMessage": "Remplacer les fichiers existants ?"
   },
   "confirm-replace-title": {
     "defaultMessage": "Confirmer le remplacement du projet"
@@ -179,6 +206,12 @@
   "edit-name-project-hover": {
     "defaultMessage": "Modifier le nom de votre projet"
   },
+  "edit-project-name-crumb": {
+    "defaultMessage": "{name}, modifier le nom du projet"
+  },
+  "editor-title": {
+    "defaultMessage": "{projectName} – Éditeur Python micro:bit"
+  },
   "failed-to-build-hex": {
     "defaultMessage": "Impossible de créer le fichier hex"
   },
@@ -223,6 +256,12 @@
   },
   "firmware-update-title": {
     "defaultMessage": "Mise à jour du micrologiciel requise"
+  },
+  "first-lessons-with-python-resource-description": {
+    "defaultMessage": "Passez du codage par blocs au codage textuel grâce à six projets familiers"
+  },
+  "first-lessons-with-python-resource-title": {
+    "defaultMessage": "Premières leçons avec Python et le micro:bit"
   },
   "flash-action": {
     "defaultMessage": "Flasher"
@@ -272,6 +311,15 @@
   "home-action": {
     "defaultMessage": "Accueil"
   },
+  "home-page-tooltip": {
+    "defaultMessage": "Aller à la page d'accueil"
+  },
+  "homepage-banner-heading": {
+    "defaultMessage": "Python pour le BBC micro:bit"
+  },
+  "homepage-banner-subtitle": {
+    "defaultMessage": "L'outil officiel de codage textuel pour micro:bit"
+  },
   "idea-activity-picker-title": {
     "defaultMessage": "Sélecteur d'activité"
   },
@@ -293,6 +341,33 @@
   "idea-step-counter-title": {
     "defaultMessage": "Compteur de pas"
   },
+  "ideas-moving-notice": {
+    "defaultMessage": "Les idées vont être déplacées vers la page d’accueil. <link>En savoir plus</link>"
+  },
+  "ideas-moving-questions": {
+    "defaultMessage": "Contactez-nous via notre <link>site d’assistance</link>."
+  },
+  "ideas-moving-questions-heading": {
+    "defaultMessage": "Vous avez d'autres questions ?"
+  },
+  "ideas-moving-title": {
+    "defaultMessage": "Les idées vont être déplacées vers la page d’accueil"
+  },
+  "ideas-moving-what": {
+    "defaultMessage": "Les idées sont désormais accessibles depuis la page d’accueil. Lorsque vous créez un projet à partir d’une idée depuis cette page, l’éditeur s’ouvre et affiche cette idée dans la barre latérale. L’option permettant de parcourir les idées depuis le panneau latéral sera supprimée ultérieurement."
+  },
+  "ideas-moving-what-heading": {
+    "defaultMessage": "Qu'est-ce qui change ?"
+  },
+  "ideas-moving-when": {
+    "defaultMessage": "Nous supprimerons l’option permettant de parcourir les idées depuis la barre latérale à la mi-2027."
+  },
+  "ideas-moving-when-heading": {
+    "defaultMessage": "Quand ?"
+  },
+  "ideas-moving-why": {
+    "defaultMessage": "Il est plus facile de parcourir les idées sur la page d’accueil. Lorsque vous sélectionnez une idée, vous pouvez en voir un aperçu avant de commencer. La page d’accueil propose également d’autres ressources et activités."
+  },
   "ideas-moving-why-heading": {
     "defaultMessage": "Pourquoi ?"
   },
@@ -310,6 +385,12 @@
   },
   "insert-code-action": {
     "defaultMessage": "Insérer le code"
+  },
+  "introducing-python-course-resource-description": {
+    "defaultMessage": "Découvrez notre éditeur Python, conçu pour aider les élèves à écrire du code pour le BBC micro:bit. Nous vous présenterons les nombreuses fonctionnalités de l’éditeur qui vous aideront, vous et vos élèves, à programmer le micro:bit en Python"
+  },
+  "introducing-python-course-resource-title": {
+    "defaultMessage": "Introduction à Python et au micro:bit (15 minutes)"
   },
   "language": {
     "defaultMessage": "Langue"
@@ -335,6 +416,9 @@
   "load-error-makecode-link": {
     "defaultMessage": "Veuillez visiter <link>https://makecode.microbit.org/</link> pour utiliser ce fichier hex."
   },
+  "load-error-mixed": {
+    "defaultMessage": "Un fichier HEX doit être importé individuellement."
+  },
   "load-error-mpy": {
     "defaultMessage": "Cette version de l’éditeur Python ne prend actuellement pas en charge l’ajout de fichiers .mpy."
   },
@@ -346,6 +430,9 @@
   },
   "loading": {
     "defaultMessage": "Chargement…"
+  },
+  "manage-project-files-action": {
+    "defaultMessage": "Gérer les fichiers du projet"
   },
   "mici-project-hot-potato-game-description": {
     "defaultMessage": "Jouez à « la patate chaude » en utilisant un micro:bit !"
@@ -389,14 +476,26 @@
   "mici-project-treasure-hunt-title": {
     "defaultMessage": "Chasse au trésor"
   },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "Des projets Python rapides pour vous aider à tirer le meilleur parti des fonctionnalités du micro:bit, tout en vous amusant !"
+  },
+  "mici-projects-row-title": {
+    "defaultMessage": "Projets « Make it: code it »"
+  },
   "microbit-classroom-resource-description": {
     "defaultMessage": "Exécutez des sessions de classe entières, partagez facilement du code avec les élèves et enregistrez la progression"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "salle de classe micro:bit"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "Carte micro:bit avec la grille LED 5 par 5 montrant un cœur"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "Étiquetez les différentes caractéristiques du micro:bit sur cette fiche d’activité"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "Fiche d’étiquetage du micro:bit"
   },
   "micropython-documentation": {
     "defaultMessage": "Documentation de MicroPython"
@@ -489,7 +588,7 @@
     "defaultMessage": "Manuel ({shortcut})"
   },
   "parameter-help-shortcut": {
-    "defaultMessage": "Contrôle+Maj+Espace"
+    "defaultMessage": "Ctrl+Maj+Espace"
   },
   "parameter-help-shortcut-mac": {
     "defaultMessage": "Cmd+Maj+Espace"
@@ -518,6 +617,15 @@
   "project-actions": {
     "defaultMessage": "Actions du projet"
   },
+  "project-deleted-elsewhere-description": {
+    "defaultMessage": "Le projet que vous avez ouvert a été supprimé dans un autre onglet ou une autre fenêtre."
+  },
+  "project-deleted-elsewhere-title": {
+    "defaultMessage": "Projet supprimé"
+  },
+  "project-files-heading": {
+    "defaultMessage": "Fichiers du projet"
+  },
   "project-header": {
     "defaultMessage": "En-tête de projet"
   },
@@ -526,6 +634,18 @@
   },
   "project-storage-tooltip": {
     "defaultMessage": "Vos données sont enregistrées dans ce navigateur sur cet appareil. Si vous supprimez les cookies ou les données du site, elles seront effacées. Votre navigateur peut également les supprimer automatiquement si votre appareil manque d’espace de stockage."
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "Utilisez les idées, le code de référence et le simulateur pour faire preuve de créativité\n"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Affiche sur la créativité en Python"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "Repérez les erreurs et évitez les fautes de frappe lorsque vous codez"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Affiche sur le débogage en Python"
   },
   "python-powered": {
     "defaultMessage": "Fonctionne avec Python"
@@ -550,6 +670,15 @@
   },
   "replace-action-label": {
     "defaultMessage": "Remplacer"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "Ressource pédagogique"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "Développement professionnel"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "Outil pédagogique"
   },
   "resource-type-unit-of-work": {
     "defaultMessage": "Unité de travail"
@@ -991,6 +1120,24 @@
   },
   "welcome-video-alt": {
     "defaultMessage": "vidéo explicative de l'éditeur Python"
+  },
+  "whats-new-copy": {
+    "defaultMessage": "L'enregistrement d'un fichier HEX sur votre ordinateur est le moyen le plus fiable de conserver une copie de votre projet."
+  },
+  "whats-new-copy-heading": {
+    "defaultMessage": "Conserver une copie"
+  },
+  "whats-new-home": {
+    "defaultMessage": "Tous vos projets, vos idées et l’aide dont vous avez besoin, au même endroit."
+  },
+  "whats-new-home-heading": {
+    "defaultMessage": "Une nouvelle page d'accueil"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "Vos projets sont désormais enregistrés dans ce navigateur entre vos visites. Sélectionnez «{viewAll}» pour les trouver, les renommer et les supprimer."
+  },
+  "whats-new-title": {
+    "defaultMessage": "Nouveautés de l’éditeur Python"
   },
   "zoom-in-action": {
     "defaultMessage": "Zoom avant"

@@ -45,7 +45,7 @@
     "defaultMessage": "API"
   },
   "apidocs-baseclass": {
-    "defaultMessage": "{baseClassCount, plural, other {base classes: }}"
+    "defaultMessage": "{baseClassCount, plural, other {基底クラス: }}"
   },
   "apidocs-classes": {
     "defaultMessage": "クラス"
@@ -97,6 +97,9 @@
   },
   "confirm-replace-body": {
     "defaultMessage": "すべてのファイルを hex に置き換えますか？"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, other {これらのファイルはすでにこのプロジェクトに存在しており、置き換えられます: {names}}}"
   },
   "confirm-replace-files-title": {
     "defaultMessage": "既存のファイルを置き換えますか？"
@@ -242,6 +245,9 @@
   "files-tab": {
     "defaultMessage": "ファイル"
   },
+  "files-tab-description": {
+    "defaultMessage": "main.pyファイルはプログラムを開始する場所です。micro:bitアクセサリをサポートしたり、大きなプロジェクトを管理するためにPythonモジュールを追加します。"
+  },
   "firmware-update-link": {
     "defaultMessage": "このmicro:bitに接続するには、<link>ファームウェアを更新する</link>必要があります。"
   },
@@ -335,8 +341,32 @@
   "idea-step-counter-title": {
     "defaultMessage": "歩数計"
   },
+  "ideas-moving-notice": {
+    "defaultMessage": "アイデアはホームページに移動しています。 <link>詳細はこちら</link>"
+  },
+  "ideas-moving-questions": {
+    "defaultMessage": "<link>サポートサイト</link> からご連絡ください。"
+  },
+  "ideas-moving-questions-heading": {
+    "defaultMessage": "まだご質問がございますか？"
+  },
+  "ideas-moving-title": {
+    "defaultMessage": "アイデアはホームページに移動しています"
+  },
+  "ideas-moving-what": {
+    "defaultMessage": "アイデアはホームページでも確認できるようになりました。 そこからプロジェクトを作ると、エディターが開いて、そのアイデアがサイドバーに表示されます。 サイドバーでアイデアを閲覧できるオプションは今後、削除する予定です。"
+  },
   "ideas-moving-what-heading": {
     "defaultMessage": "何が変わったか?"
+  },
+  "ideas-moving-when": {
+    "defaultMessage": "2027年半ばに、サイドバーからアイデアを閲覧するオプションを削除する予定です。"
+  },
+  "ideas-moving-when-heading": {
+    "defaultMessage": "時期"
+  },
+  "ideas-moving-why": {
+    "defaultMessage": "アイデアをホームページで簡単に閲覧できるようになりました。 アイデアを選択すると、開始前にプレビューが表示され、 ホームページで他のリソースやアクティビティも確認できます。"
   },
   "ideas-moving-why-heading": {
     "defaultMessage": "その理由は？"
@@ -446,6 +476,9 @@
   "mici-project-treasure-hunt-title": {
     "defaultMessage": "宝探し"
   },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "micro:bitの機能を最大限に活用できる、手軽なPythonプロジェクトです。楽しみながら挑戦しましょう！"
+  },
   "mici-projects-row-title": {
     "defaultMessage": "Make it: code it プロジェクト"
   },
@@ -453,10 +486,16 @@
     "defaultMessage": "クラス全体のセッションを実行し、生徒とプログラムを簡単に共有したり、進捗状況を保存したりできます。"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "micro:bitクラスルーム"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "5×5のLEDグリッドにハートを表示するmicro:bitボード"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "このワークシートのmicro:bitの機能にラベルを付ける"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "micro:bitのラベリングワークシート"
   },
   "micropython-documentation": {
     "defaultMessage": "MicroPythonドキュメント"
@@ -548,6 +587,12 @@
   "parameter-help-manual": {
     "defaultMessage": "マニュアル（{shortcut}）"
   },
+  "parameter-help-shortcut": {
+    "defaultMessage": "Ctrl+Shift+Space"
+  },
+  "parameter-help-shortcut-mac": {
+    "defaultMessage": "Cmd+Shift+Space"
+  },
   "permanently-delete": {
     "defaultMessage": "{filename} を完全に削除しますか？"
   },
@@ -576,7 +621,7 @@
     "defaultMessage": "開いていたプロジェクトは、別のタブまたはウィンドウで削除されました。"
   },
   "project-deleted-elsewhere-title": {
-    "defaultMessage": "プロジェクトの削除"
+    "defaultMessage": "プロジェクトが削除されました"
   },
   "project-files-heading": {
     "defaultMessage": "プロジェクトファイル"
@@ -589,6 +634,18 @@
   },
   "project-storage-tooltip": {
     "defaultMessage": "データはこのデバイスのこのブラウザに保存されます。ブラウザのCookieやサイトのデータを消去すると、データも削除されます。デバイスのストレージ容量が少ない場合も、ブラウザによって自動的に削除される場合があります。"
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "アイデア、参照プログラム、シミュレーターを使用して工夫しよう"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Pythonクリエイティビティポスター"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "エラーを見つけてプログラム作成中の入力ミスを避ける"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Pythonデバッグポスター"
   },
   "python-powered": {
     "defaultMessage": "Python搭載"
@@ -606,13 +663,22 @@
     "defaultMessage": "もっと読む"
   },
   "redo": {
-    "defaultMessage": "繰り返し"
+    "defaultMessage": "やり直し"
   },
   "reference-tab": {
     "defaultMessage": "リファレンス"
   },
   "replace-action-label": {
     "defaultMessage": "置換"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "クラスルームリソース"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "専門能力開発"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "指導ツール"
   },
   "resource-type-unit-of-work": {
     "defaultMessage": "作業単位"
@@ -689,6 +755,9 @@
   "serial-terminal": {
     "defaultMessage": "シリアルターミナル"
   },
+  "serial-terminal-resize": {
+    "defaultMessage": "シリアルターミナルのサイズを変更"
+  },
   "setting-allow-editing-third-party": {
     "defaultMessage": "サードパーティ製モジュールの編集を許可"
   },
@@ -727,6 +796,9 @@
   },
   "sidebar-expand": {
     "defaultMessage": "サイドバーを表示"
+  },
+  "sidebar-resize": {
+    "defaultMessage": "サイドバーのサイズを変更"
   },
   "simulator-accelerometer": {
     "defaultMessage": "加速度センサー"
@@ -890,6 +962,9 @@
   "simulator-reset": {
     "defaultMessage": "リセット"
   },
+  "simulator-resize": {
+    "defaultMessage": "シミュレーターのサイズを変更"
+  },
   "simulator-serial-terminal": {
     "defaultMessage": "シミュレーターシリアルターミナル"
   },
@@ -918,7 +993,7 @@
     "defaultMessage": "゜(度)"
   },
   "simulator-unit-milli-g": {
-    "defaultMessage": "ミリ秒"
+    "defaultMessage": "ミリグラム"
   },
   "simulator-unit-nanotesla": {
     "defaultMessage": "ナノT（テスラ）"
@@ -931,6 +1006,12 @@
   },
   "start-coding-action": {
     "defaultMessage": "プログラミングを開始"
+  },
+  "storage-error-other": {
+    "defaultMessage": "ブラウザーのストレージにプロジェクトを保存できませんでした"
+  },
+  "storage-error-quota-description": {
+    "defaultMessage": "プロジェクトの編集内容が保存されない可能性があります。"
   },
   "storage-error-quota-title": {
     "defaultMessage": "ブラウザのストレージがいっぱいです"
@@ -982,6 +1063,9 @@
   },
   "unexpected-error-description": {
     "defaultMessage": "もう一度やり直すか、<link>サポートリクエストを提出</link>してください"
+  },
+  "unexpected-error-title": {
+    "defaultMessage": "予期しないエラーが発生しました"
   },
   "untitled-project": {
     "defaultMessage": "無題プロジェクト"
@@ -1037,11 +1121,20 @@
   "welcome-video-alt": {
     "defaultMessage": "Pythonエディターを紹介する動画"
   },
+  "whats-new-copy": {
+    "defaultMessage": "HEXファイルのコンピュータへの保存が、プロジェクトのコピーを保存する最も信頼性の高い方法です。"
+  },
   "whats-new-copy-heading": {
     "defaultMessage": "コピーの保持"
   },
+  "whats-new-home": {
+    "defaultMessage": "プロジェクト、アイデアとヘルプ、すべてを1か所で確認できます。"
+  },
   "whats-new-home-heading": {
     "defaultMessage": "新しいホームページ"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "今後、このブラウザでは、次回のアクセスまでプロジェクトが保存されるようになります。「{viewAll}」を選択すると、検索、名前の変更および削除を行えます。"
   },
   "whats-new-title": {
     "defaultMessage": "Pythonエディターの新機能"

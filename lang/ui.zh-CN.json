@@ -18,13 +18,25 @@
     "defaultMessage": "阅读更多有关 MicroPython 的信息"
   },
   "accessibility": {
-    "defaultMessage": "辅助功能"
+    "defaultMessage": "无障碍功能"
   },
   "accessibility-resource-title": {
-    "defaultMessage": "辅助功能"
+    "defaultMessage": "无障碍功能"
+  },
+  "add-files-action": {
+    "defaultMessage": "添加文件…"
+  },
+  "add-files-hover": {
+    "defaultMessage": "将 Python 或其他文件添加到您的项目。HEX 文件将作为一个新项目打开。"
+  },
+  "add-files-hover-replace": {
+    "defaultMessage": "将 Python 或其他文件添加到您的项目。HEX 文件将取代所有项目文件。"
   },
   "added-change": {
     "defaultMessage": "已添加文件 {changeName}"
+  },
+  "all-projects-action": {
+    "defaultMessage": "所有项目"
   },
   "api-description": {
     "defaultMessage": "关于用法和示例，请参阅 <link>参考</link>"
@@ -47,6 +59,9 @@
   "apidocs-methods": {
     "defaultMessage": "方法"
   },
+  "app-title": {
+    "defaultMessage": "micro:bit Python 编辑器"
+  },
   "back-action": {
     "defaultMessage": "返回"
   },
@@ -55,6 +70,12 @@
   },
   "cancel-action": {
     "defaultMessage": "取消"
+  },
+  "choose-file-menu": {
+    "defaultMessage": "{filename}，选择一个文件"
+  },
+  "choose-file-tooltip": {
+    "defaultMessage": "选择一个文件"
   },
   "clear": {
     "defaultMessage": "清除"
@@ -76,6 +97,12 @@
   },
   "confirm-replace-body": {
     "defaultMessage": "将所有文件替换成 hex 文件？"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, other {以下文件已在此项目中，将被替换：{names}}}"
+  },
+  "confirm-replace-files-title": {
+    "defaultMessage": "替换现有文件？"
   },
   "confirm-replace-title": {
     "defaultMessage": "确认替换项目"
@@ -123,7 +150,7 @@
     "defaultMessage": "出错了。下载您的 hex 文件以便安全保存，然后刷新页面来重新加载。"
   },
   "cookies-action": {
-    "defaultMessage": "Cookies"
+    "defaultMessage": "Cookie"
   },
   "copied": {
     "defaultMessage": "已复制"
@@ -179,6 +206,12 @@
   "edit-name-project-hover": {
     "defaultMessage": "编辑您项目的名称"
   },
+  "edit-project-name-crumb": {
+    "defaultMessage": "{name}，编辑项目名称"
+  },
+  "editor-title": {
+    "defaultMessage": "{projectName} – micro:bit Python 编辑器"
+  },
   "failed-to-build-hex": {
     "defaultMessage": "无法创建 hex 文件"
   },
@@ -212,6 +245,9 @@
   "files-tab": {
     "defaultMessage": "文件"
   },
+  "files-tab-description": {
+    "defaultMessage": "main.py 文件是您的程序的起始位置。添加 Python 模块来支持micro:bit 配件或组织更大的项目。"
+  },
   "firmware-update-link": {
     "defaultMessage": "在连接 micro:bit 之前，您必须 <link>update your firmware</link>。"
   },
@@ -220,6 +256,12 @@
   },
   "firmware-update-title": {
     "defaultMessage": "需要更新固件"
+  },
+  "first-lessons-with-python-resource-description": {
+    "defaultMessage": "通过六个熟悉的项目，从积木式编程过渡到基于文本的编程"
+  },
+  "first-lessons-with-python-resource-title": {
+    "defaultMessage": "Python 与 micro:bit 入门课程"
   },
   "flash-action": {
     "defaultMessage": "下载"
@@ -269,6 +311,15 @@
   "home-action": {
     "defaultMessage": "主页"
   },
+  "home-page-tooltip": {
+    "defaultMessage": "转到主页"
+  },
+  "homepage-banner-heading": {
+    "defaultMessage": "面向 BBC micro:bit 的 Python"
+  },
+  "homepage-banner-subtitle": {
+    "defaultMessage": "micro:bit 官方文本编程工具"
+  },
   "idea-activity-picker-title": {
     "defaultMessage": "活动选择器"
   },
@@ -290,6 +341,33 @@
   "idea-step-counter-title": {
     "defaultMessage": "计步器"
   },
+  "ideas-moving-notice": {
+    "defaultMessage": "“创意”板块正在移至主页。<link>了解更多</link>"
+  },
+  "ideas-moving-questions": {
+    "defaultMessage": "通过我们的<link>支持网站</link>与我们联系。"
+  },
+  "ideas-moving-questions-heading": {
+    "defaultMessage": "仍然有疑问？"
+  },
+  "ideas-moving-title": {
+    "defaultMessage": "“创意”板块正在移至主页。"
+  },
+  "ideas-moving-what": {
+    "defaultMessage": "“创意”板块现在也已在主页上线。当您在主页中基于某个创意创建项目时，编辑器打开后会在侧边栏中显示该创意。稍后，我们将移除从侧边栏浏览所有创意的选项。"
+  },
+  "ideas-moving-what-heading": {
+    "defaultMessage": "有什么变化？"
+  },
+  "ideas-moving-when": {
+    "defaultMessage": "我们将在 2027 年年中移除从侧边栏浏览创意的选项。"
+  },
+  "ideas-moving-when-heading": {
+    "defaultMessage": "什么时候？"
+  },
+  "ideas-moving-why": {
+    "defaultMessage": "在主页上浏览“创意”更加方便。在开始之前，选择某个创意即可查看预览，此外主页还提供了其他资源和活动。"
+  },
   "ideas-moving-why-heading": {
     "defaultMessage": "为什么？"
   },
@@ -302,8 +380,17 @@
   "ideas-tab-description": {
     "defaultMessage": "尝试这些项目，修改它们并获得灵感"
   },
+  "import-file-action": {
+    "defaultMessage": "导入"
+  },
   "insert-code-action": {
     "defaultMessage": "插入代码"
+  },
+  "introducing-python-course-resource-description": {
+    "defaultMessage": "介绍我们的 Python 编辑器，该工具旨在帮助学习者为 BBC micro:bit 编写代码。我们将重点展示编辑器中的各项强大功能，助您和您的学生顺利使用 Python 为 micro:bit 编程"
+  },
+  "introducing-python-course-resource-title": {
+    "defaultMessage": "Python 与 micro:bit 简介（15 分钟）"
   },
   "language": {
     "defaultMessage": "语言"
@@ -329,6 +416,9 @@
   "load-error-makecode-link": {
     "defaultMessage": "要使用该 hex 文件，请访问 <link>https://makecode.microbit.org/</link>。"
   },
+  "load-error-mixed": {
+    "defaultMessage": "一次只能单独导入一个 hex 文件。"
+  },
   "load-error-mpy": {
     "defaultMessage": "这个版本的 Python Editor 不支持添加 .mpy 文件。"
   },
@@ -340,6 +430,9 @@
   },
   "loading": {
     "defaultMessage": "正在加载…"
+  },
+  "manage-project-files-action": {
+    "defaultMessage": "管理项目文件"
   },
   "mici-project-hot-potato-game-description": {
     "defaultMessage": "用micro:bit玩“热土豆”！"
@@ -383,14 +476,26 @@
   "mici-project-treasure-hunt-title": {
     "defaultMessage": "寻宝游戏"
   },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "简单快捷的 Python 项目，助您充分发挥 micro:bit 的各项功能，尽享编程乐趣！"
+  },
+  "mici-projects-row-title": {
+    "defaultMessage": "Make it: code it 项目"
+  },
   "microbit-classroom-resource-description": {
-    "defaultMessage": "运行完整的教室会话，轻松与您的学生分享代码以及保存进度"
+    "defaultMessage": "开展全班课堂活动，轻松与学生分享代码并保存进度"
   },
   "microbit-classroom-resource-title": {
     "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "用 5 x 5 LED 网格显示一颗心的 micro:bit 主板"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "在此工作表上标注 micro:bit 的各项功能"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "micro:bit 标签工作表"
   },
   "micropython-documentation": {
     "defaultMessage": "MicroPython 文档"
@@ -422,6 +527,9 @@
   "multiple-files-title": {
     "defaultMessage": "警告：只下载了 main.py"
   },
+  "my-projects-row-title": {
+    "defaultMessage": "我的项目"
+  },
   "name-project": {
     "defaultMessage": "为您的项目命名"
   },
@@ -434,8 +542,14 @@
   "new-file-hint": {
     "defaultMessage": "我们将为您添加 <code>.py</code> 扩展名。"
   },
+  "new-project-action": {
+    "defaultMessage": "新建项目"
+  },
   "next-action": {
     "defaultMessage": "下一个"
+  },
+  "no-projects": {
+    "defaultMessage": "没有可显示的项目"
   },
   "not-found-checklist-one": {
     "defaultMessage": "您的 <strong>micro:bit 是否已插入</strong>？您是否 <link>follow these steps</link>？"
@@ -456,7 +570,7 @@
     "defaultMessage": "您必须 <link>update your firmware before</link> 才能连接到此 micro:bit。"
   },
   "offline-image-alt": {
-    "defaultMessage": "图片无法离线使用图像"
+    "defaultMessage": "图像在离线时无法使用"
   },
   "open-action": {
     "defaultMessage": "打开"
@@ -472,6 +586,12 @@
   },
   "parameter-help-manual": {
     "defaultMessage": "手动({shortcut})"
+  },
+  "parameter-help-shortcut": {
+    "defaultMessage": "Ctrl+Shift+空格"
+  },
+  "parameter-help-shortcut-mac": {
+    "defaultMessage": "Cmd+Shift+空格"
   },
   "permanently-delete": {
     "defaultMessage": "永久删除 {filename} 吗？"
@@ -497,11 +617,35 @@
   "project-actions": {
     "defaultMessage": "项目行动"
   },
+  "project-deleted-elsewhere-description": {
+    "defaultMessage": "您打开的项目已在另一个标签页或窗口中被删除。"
+  },
+  "project-deleted-elsewhere-title": {
+    "defaultMessage": "项目已删除"
+  },
+  "project-files-heading": {
+    "defaultMessage": "项目文件"
+  },
   "project-header": {
     "defaultMessage": "项目标题"
   },
   "project-name-not-empty": {
     "defaultMessage": "项目名称不能为空"
+  },
+  "project-storage-tooltip": {
+    "defaultMessage": "您的数据保存在此设备的当前浏览器中。清除浏览器的 Cookie 或网站数据将会删除这些内容。如果您的设备存储空间不足，浏览器也可能会自动清除这些数据。"
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "利用创意、参考代码和模拟器，尽情发挥创造力"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Python 创意海报"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "在编写代码时及时发现错误，避免拼写失误"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Python 调试海报"
   },
   "python-powered": {
     "defaultMessage": "Python 驱动"
@@ -526,6 +670,15 @@
   },
   "replace-action-label": {
     "defaultMessage": "替换"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "课堂资源"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "专业发展"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "教学工具"
   },
   "resource-type-unit-of-work": {
     "defaultMessage": "实操课"
@@ -602,6 +755,9 @@
   "serial-terminal": {
     "defaultMessage": "串行终端"
   },
+  "serial-terminal-resize": {
+    "defaultMessage": "调整串行终端大小"
+  },
   "setting-allow-editing-third-party": {
     "defaultMessage": "允许编辑第三方模块"
   },
@@ -640,6 +796,9 @@
   },
   "sidebar-expand": {
     "defaultMessage": "展开侧边栏"
+  },
+  "sidebar-resize": {
+    "defaultMessage": "调整侧边栏尺寸"
   },
   "simulator-accelerometer": {
     "defaultMessage": "加速度传感器"
@@ -803,6 +962,9 @@
   "simulator-reset": {
     "defaultMessage": "复位"
   },
+  "simulator-resize": {
+    "defaultMessage": "调整模拟器尺寸"
+  },
   "simulator-serial-terminal": {
     "defaultMessage": "模拟器串行终端"
   },
@@ -824,11 +986,17 @@
   "simulator-touch-logo": {
     "defaultMessage": "触摸标志"
   },
+  "simulator-unit-celsius": {
+    "defaultMessage": "摄氏度"
+  },
   "simulator-unit-degrees": {
     "defaultMessage": "度"
   },
   "simulator-unit-milli-g": {
     "defaultMessage": "毫克"
+  },
+  "simulator-unit-nanotesla": {
+    "defaultMessage": "纳特斯拉"
   },
   "simulator-unmute": {
     "defaultMessage": "取消静音"
@@ -838,6 +1006,15 @@
   },
   "start-coding-action": {
     "defaultMessage": "开始编程"
+  },
+  "storage-error-other": {
+    "defaultMessage": "无法将您的项目保存到浏览器存储空间"
+  },
+  "storage-error-quota-description": {
+    "defaultMessage": "您的项目编辑可能无法保存。"
+  },
+  "storage-error-quota-title": {
+    "defaultMessage": "浏览器存储空间已满"
   },
   "support": {
     "defaultMessage": "帮助"
@@ -887,6 +1064,9 @@
   "unexpected-error-description": {
     "defaultMessage": "请重试或 <link>raise a support request</link>"
   },
+  "unexpected-error-title": {
+    "defaultMessage": "发生意外错误"
+  },
   "untitled-project": {
     "defaultMessage": "未命名的项目"
   },
@@ -898,6 +1078,9 @@
   },
   "user-guide": {
     "defaultMessage": "用户指南"
+  },
+  "view-all-projects": {
+    "defaultMessage": "查看全部"
   },
   "visit-dot-org": {
     "defaultMessage": "访问 microbit.org (在新标签页中打开)"
@@ -912,7 +1095,7 @@
     "defaultMessage": "关闭任何其他可能正在使用 WebUSB 的标签页(如 MakeCode、Python 编辑器)，或者在重试之前拔下并重新插入 micro:bit。"
   },
   "webusb-error-clear-connect-title": {
-    "defaultMessage": "另一个页面或浏览 tab 选项卡已连接到此 micro:bit"
+    "defaultMessage": "另一个页面或浏览器标签页已连接到此 micro:bit"
   },
   "webusb-error-default-title": {
     "defaultMessage": "WebUSB 错误"
@@ -937,6 +1120,24 @@
   },
   "welcome-video-alt": {
     "defaultMessage": "介绍 Python 编辑器的视频"
+  },
+  "whats-new-copy": {
+    "defaultMessage": "将 HEX 文件保存到您的计算机是保留项目副本最可靠的方法。"
+  },
+  "whats-new-copy-heading": {
+    "defaultMessage": "保留一份副本"
+  },
+  "whats-new-home": {
+    "defaultMessage": "您的项目、创意与帮助资源，尽在一处。"
+  },
+  "whats-new-home-heading": {
+    "defaultMessage": "全新主页"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "您的项目现在会在多次访问期间保留在此浏览器中。选择“{viewAll}”即可查找、重命名和删除这些项目。"
+  },
+  "whats-new-title": {
+    "defaultMessage": "Python 编辑器的新功能"
   },
   "zoom-in-action": {
     "defaultMessage": "放大"
