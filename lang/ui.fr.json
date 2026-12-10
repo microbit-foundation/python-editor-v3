@@ -342,7 +342,7 @@
     "defaultMessage": "Compteur de pas"
   },
   "ideas-moving-notice": {
-    "defaultMessage": "Les idées sont désormais accessibles depuis la page d’accueil. <link>En savoir plus</link>"
+    "defaultMessage": "Les idées vont être déplacées vers la page d’accueil. <link>En savoir plus</link>"
   },
   "ideas-moving-questions": {
     "defaultMessage": "Contactez-nous via notre <link>site d’assistance</link>."
@@ -351,7 +351,7 @@
     "defaultMessage": "Vous avez d'autres questions ?"
   },
   "ideas-moving-title": {
-    "defaultMessage": "Les idées sont désormais accessibles depuis la page d’accueil."
+    "defaultMessage": "Les idées vont être déplacées vers la page d’accueil"
   },
   "ideas-moving-what": {
     "defaultMessage": "Les idées sont désormais accessibles depuis la page d’accueil. Lorsque vous créez un projet à partir d’une idée depuis cette page, l’éditeur s’ouvre et affiche cette idée dans la barre latérale. L’option permettant de parcourir les idées depuis le panneau latéral sera supprimée ultérieurement."
@@ -417,7 +417,7 @@
     "defaultMessage": "Veuillez visiter <link>https://makecode.microbit.org/</link> pour utiliser ce fichier hex."
   },
   "load-error-mixed": {
-    "defaultMessage": "Un fichier HEX doit être importé individuellement."
+    "defaultMessage": "Un fichier hex doit être importé individuellement."
   },
   "load-error-mpy": {
     "defaultMessage": "Cette version de l’éditeur Python ne prend actuellement pas en charge l’ajout de fichiers .mpy."
@@ -486,7 +486,7 @@
     "defaultMessage": "Exécutez des sessions de classe entières, partagez facilement du code avec les élèves et enregistrez la progression"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "salle de classe micro:bit"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "Carte micro:bit avec la grille LED 5 par 5 montrant un cœur"
@@ -588,7 +588,7 @@
     "defaultMessage": "Manuel ({shortcut})"
   },
   "parameter-help-shortcut": {
-    "defaultMessage": "Contrôle+Maj+Espace"
+    "defaultMessage": "Ctrl+Maj+Espace"
   },
   "parameter-help-shortcut-mac": {
     "defaultMessage": "Cmd+Maj+Espace"

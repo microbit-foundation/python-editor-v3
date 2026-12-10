@@ -30,7 +30,7 @@
     "defaultMessage": "Cuir comhaid Python nó comhaid eile le do thionscadal. Osclaítear comhad heics mar thionscadal nua."
   },
   "add-files-hover-replace": {
-    "defaultMessage": "Cuir comhaid Python nó comhaid eile le do thionscadal. Cuireann comhad heics in áit gach comhad sa tionscadal."
+    "defaultMessage": "Cuir comhaid Python nó comhaid eile le do thionscadal. Cuirfidh comhaid hex ionad gach comhaid sa tionscadal."
   },
   "added-change": {
     "defaultMessage": "Cuireadh comhad leis {changeName}"
@@ -99,7 +99,7 @@
     "defaultMessage": "Cuir iad siúd sa heics in ionad gach comhad?"
   },
   "confirm-replace-files-body": {
-    "defaultMessage": "{count, plural, one {{names} sa tionscadal seo cheana féin agus cuirfear ceann eile ina áit.} two {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}} few {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}} many {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}} other {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}}}"
+    "defaultMessage": "{count, plural, one {Tá {names} sa tionscadal seo cheana féin agus cuirfear ceann eile ina áit.} two {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}} few {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}} many {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}} other {Tá na comhaid seo sa tionscadal seo cheana féin agus cuirfear cinn eile ina n-áit: {names}}}"
   },
   "confirm-replace-files-title": {
     "defaultMessage": "Comhaid atá ann cheana a athsholáthar?"
@@ -486,7 +486,7 @@
     "defaultMessage": "Seisiúin ranga iomlána a reáchtáil, cód a roinnt go héasca leis na daltaí agus dul chun cinn a shábháil"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "seomra ranga micro:bit"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "micro:bit leis an eangach 5 faoi 5 LED ag taispeáint croí"
@@ -618,7 +618,7 @@
     "defaultMessage": "Gníomhartha tionscadail"
   },
   "project-deleted-elsewhere-description": {
-    "defaultMessage": "Scriosadh an tionscadal a raibh tú tar éis é a oscailt i gcluaisín nó i bhfuinneog eile."
+    "defaultMessage": "Scriosadh i gcluaisín nó i bhfuinneog eile an tionscadal a bhí ar oscailt agat."
   },
   "project-deleted-elsewhere-title": {
     "defaultMessage": "Tionscadal scriosta"
@@ -639,13 +639,13 @@
     "defaultMessage": "Bain úsáid as smaointe, cód tagartha agus an insamhlóir chun a bheith cruthaitheach"
   },
   "python-editor-poster-creativity-resource-title": {
-    "defaultMessage": "Póstaeir chruthaitheachta Python"
+    "defaultMessage": "Póstaer cruthaitheachta Python"
   },
   "python-editor-poster-debugging-resource-description": {
     "defaultMessage": "Aimsigh earráidí agus seachain botúin chlóscríofa agus tú ag códú"
   },
   "python-editor-poster-debugging-resource-title": {
-    "defaultMessage": "Póstaeir dífhabhtaithe Python"
+    "defaultMessage": "Póstaer dífhabhtaithe Python"
   },
   "python-powered": {
     "defaultMessage": "Python faoi thiomáint"

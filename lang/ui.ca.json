@@ -387,7 +387,7 @@
     "defaultMessage": "Insereix codi"
   },
   "introducing-python-course-resource-description": {
-    "defaultMessage": "Presentem l'editor de Python que ajuda als alumnes a escriure codi per al BBC micro:bit. Destaquem les característiques de l'editor que us ajuden ajuden a vosaltres i als vostres alumnes a programar el micro:bit amb èxit utilitzant Python"
+    "defaultMessage": "Presenta el nostre Editor de Python, que ajuda els alumnes a escriure codi per a la BBC micro:bit. Destacarem totes les grans funcions de l'editor que us ajuden a tu i als teus alumnes a programar la micro:bit amb èxit utilitzant Python"
   },
   "introducing-python-course-resource-title": {
     "defaultMessage": "Introducció a Python i la micro:bit (15 min)"
@@ -480,13 +480,13 @@
     "defaultMessage": "Projectes ràpids amb Python per ajudar-te a aprofitar al màxim les característiques de la micro:bit - i també per a divertir-te!"
   },
   "mici-projects-row-title": {
-    "defaultMessage": "Projectes de: Fes-ho: codifica-ho"
+    "defaultMessage": "Projectes de Make it: code it"
   },
   "microbit-classroom-resource-description": {
     "defaultMessage": "Executa sessions de classe sencera, comparteix programes fàcilment amb els estudiants i desa el progrés"
   },
   "microbit-classroom-resource-title": {
-    "defaultMessage": "aula de micro:bit"
+    "defaultMessage": "micro:bit classroom"
   },
   "microbit-hearts-alt": {
     "defaultMessage": "placa micro:bit amb la graella LED de 5 per 5 que mostra un cor"
@@ -642,7 +642,7 @@
     "defaultMessage": "Cartell de creativitat de Python"
   },
   "python-editor-poster-debugging-resource-description": {
-    "defaultMessage": "Detecta errors i evita errors de tecleig mentre escriviu codi"
+    "defaultMessage": "Detecta errors i evita errors d'escriptura mentre programes"
   },
   "python-editor-poster-debugging-resource-title": {
     "defaultMessage": "Cartell de depuració de Python"
