@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
+import { TextWrap } from "@microbit/ui";
 import React, { ReactNode, use, useMemo } from "react";
 import useRafState from "./use-raf-state";
 import ProgressDialog, { ProgressDialogParameters } from "./ProgressDialog";
@@ -31,7 +32,7 @@ export const DialogProvider = ({ children }: DialogProviderProps) => {
         {progressDialogState && (
           <ProgressDialog isOpen {...progressDialogState} />
         )}
-        {children}
+        <TextWrap as="div">{children}</TextWrap>
       </>
     </DialogContext>
   );

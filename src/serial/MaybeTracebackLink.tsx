@@ -17,11 +17,14 @@ interface MaybeTracebackLinkProps {
  */
 const MaybeTracebackLink = ({ traceback }: MaybeTracebackLinkProps) => {
   const { file, line } = traceback;
+  // Both branches render the same elements, so React patches one into the
+  // other. Each label is one string, so a page translator's copy of the
+  // text node is updated in place rather than removed.
   if (file === MAIN_FILE && line) {
     return (
       <TracebackLink traceback={traceback}>
         <Text as="span" textDecoration="underline">
-          line {line}
+          {`line ${line}`}
         </Text>{" "}
         {traceback.error}
       </TracebackLink>
@@ -31,7 +34,7 @@ const MaybeTracebackLink = ({ traceback }: MaybeTracebackLinkProps) => {
     return (
       <TracebackLink traceback={traceback}>
         <Text as="span" textDecoration="underline">
-          {file} line {line}
+          {`${file} line ${line}`}
         </Text>{" "}
         {traceback.error}
       </TracebackLink>

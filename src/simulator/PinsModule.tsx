@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Text } from "@microbit/ui";
+import { Text, TextWrap } from "@microbit/ui";
 import { ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { HStack, VStack } from "styled-system/jsx";
@@ -34,7 +34,7 @@ const PinsModule = ({
     <HStack gap="3">
       <VStack gap="3" alignItems="flex-start">
         {minimised ? (
-          icon
+          <TextWrap>{icon}</TextWrap>
         ) : (
           <>
             <Text height="8" fontSize="sm" alignItems="center" display="flex">

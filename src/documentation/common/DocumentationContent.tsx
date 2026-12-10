@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Collapse, Icon, Link, Text } from "@microbit/ui";
+import { Collapse, Icon, Link, Text, TextWrap } from "@microbit/ui";
 import BlockContent from "@sanity/block-content-to-react";
 import React, { ReactNode, use, useMemo } from "react";
 import { RiExternalLinkLine } from "react-icons/ri";
@@ -76,7 +76,7 @@ const DocumentationApiLinkMark = (
   const [, setState] = useRouterState();
   const editorLinks = useEditorLinks();
   if (!editorLinks) {
-    return <>{props.children}</>;
+    return <TextWrap>{props.children}</TextWrap>;
   }
   return (
     <Link
@@ -100,7 +100,7 @@ const DocumentationInternalLinkMark = (
   const [state, setState] = useRouterState();
   const editorLinks = useEditorLinks();
   if (!editorLinks) {
-    return <>{props.children}</>;
+    return <TextWrap>{props.children}</TextWrap>;
   }
   return (
     <Link

@@ -3,7 +3,13 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Divider, IconButton, ListItem, useMediaQuery } from "@microbit/ui";
+import {
+  Divider,
+  IconButton,
+  ListItem,
+  TextWrap,
+  useMediaQuery,
+} from "@microbit/ui";
 import { MouseEventHandler, ReactNode } from "react";
 import { RiArrowRightLine } from "react-icons/ri";
 import { useIntl } from "react-intl";
@@ -111,7 +117,7 @@ const DocumentationListItem = ({
         gap={reducedSpace ? "3" : "5"}
       >
         {showIcon && icon && <DocumentationIcon icon={icon} reduced={false} />}
-        {children}
+        <TextWrap as="div">{children}</TextWrap>
       </HStack>
       <Divider ml="3" thickness="thick" />
     </ListItem>

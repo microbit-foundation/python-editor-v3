@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
+import { TextWrap } from "@microbit/ui";
 import { ReactNode, useCallback, useState } from "react";
 import { RiFolderOpenLine } from "react-icons/ri";
 import { useIntl } from "react-intl";
@@ -84,7 +85,7 @@ const FileDropTarget = ({
           />
         </Center>
       )}
-      {children}
+      <TextWrap as="div">{children}</TextWrap>
     </Box>
   );
 };

@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Button, Text } from "@microbit/ui";
+import { Button, Text, TextWrap } from "@microbit/ui";
 import { ReactNode, useCallback } from "react";
 import { FormattedMessage } from "react-intl";
 import { HStack, VStack } from "styled-system/jsx";
@@ -54,7 +54,11 @@ const WebUSBErrorBody = ({ title, description }: WebUSBErrorBodyProps) => (
     alignItems="flex-start"
   >
     <DialogHeading>{title}</DialogHeading>
-    {typeof description === "string" ? <Text>{description}</Text> : description}
+    {typeof description === "string" ? (
+      <Text>{description}</Text>
+    ) : (
+      <TextWrap as="div">{description}</TextWrap>
+    )}
   </VStack>
 );
 
