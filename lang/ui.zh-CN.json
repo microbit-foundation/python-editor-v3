@@ -150,7 +150,7 @@
     "defaultMessage": "出错了。下载您的 hex 文件以便安全保存，然后刷新页面来重新加载。"
   },
   "cookies-action": {
-    "defaultMessage": "Cookie"
+    "defaultMessage": "Cookies"
   },
   "copied": {
     "defaultMessage": "已复制"
@@ -351,7 +351,7 @@
     "defaultMessage": "仍然有疑问？"
   },
   "ideas-moving-title": {
-    "defaultMessage": "“创意”板块正在移至主页。"
+    "defaultMessage": "“创意”板块正在移至主页"
   },
   "ideas-moving-what": {
     "defaultMessage": "“创意”板块现在也已在主页上线。当您在主页中基于某个创意创建项目时，编辑器打开后会在侧边栏中显示该创意。稍后，我们将移除从侧边栏浏览所有创意的选项。"

@@ -30,7 +30,7 @@
     "defaultMessage": "Cuir comhaid Python nó comhaid eile le do thionscadal. Osclaítear comhad heics mar thionscadal nua."
   },
   "add-files-hover-replace": {
-    "defaultMessage": "Cuir comhaid Python nó comhaid eile le do thionscadal. Téann comhad heics in áit gach comhaid sa tionscadal."
+    "defaultMessage": "Cuir comhaid Python nó comhaid eile le do thionscadal. Cuirfidh comhaid hex ionad gach comhaid sa tionscadal."
   },
   "added-change": {
     "defaultMessage": "Cuireadh comhad leis {changeName}"

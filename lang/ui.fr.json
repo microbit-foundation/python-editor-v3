@@ -417,7 +417,7 @@
     "defaultMessage": "Veuillez visiter <link>https://makecode.microbit.org/</link> pour utiliser ce fichier hex."
   },
   "load-error-mixed": {
-    "defaultMessage": "Un fichier HEX doit être importé individuellement."
+    "defaultMessage": "Un fichier hex doit être importé individuellement."
   },
   "load-error-mpy": {
     "defaultMessage": "Cette version de l’éditeur Python ne prend actuellement pas en charge l’ajout de fichiers .mpy."
