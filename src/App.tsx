@@ -3,7 +3,11 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { SharedUIProvider, ToastProvider } from "@microbit/ui";
+import {
+  installTranslationGuard,
+  SharedUIProvider,
+  ToastProvider,
+} from "@microbit/ui";
 import { polyfill } from "mobile-drag-drop";
 import { useEffect } from "react";
 import "./App.css";
@@ -53,6 +57,10 @@ const isMockDeviceMode = () =>
   );
 
 const logging = deployment.logging;
+
+installTranslationGuard((error) =>
+  logging.error("Page translator DOM conflict", error)
+);
 const device: MicrobitUSBConnection = isMockDeviceMode()
   ? new MockDeviceConnection()
   : createUSBConnection({ logging });
