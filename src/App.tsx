@@ -61,6 +61,7 @@ const logging = deployment.logging;
 installTranslationGuard((error) =>
   logging.error("Page translator DOM conflict", error)
 );
+
 const device: MicrobitUSBConnection = isMockDeviceMode()
   ? new MockDeviceConnection()
   : createUSBConnection({ logging });
