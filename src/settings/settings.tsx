@@ -43,11 +43,11 @@ const allLanguages: Language[] = [
   { id: "nl" },
   { id: "fr" },
   { id: "de", preview: true },
-  { id: "ga-IE", preview: true },
+  { id: "ga-IE" },
   { id: "ja" },
   { id: "ko" },
   { id: "pl" },
-  { id: "pt-BR", preview: true },
+  { id: "pt-BR" },
   { id: "es-ES" },
 ];
 export const supportedLanguages: Language[] = allLanguages.filter(
