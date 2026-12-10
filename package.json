@@ -59,7 +59,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@csstools/postcss-cascade-layers": "^6.0.0",
-    "@microbit/eslint-config": "^0.2.1",
+    "@microbit/eslint-config": "^0.3.0",
     "@microbit/i18n-tools": "^0.2.5",
     "@microbit/website-deploy-s3": "^1.2.0",
     "@pandacss/dev": "^2.4.0",
