@@ -27,10 +27,10 @@
     "defaultMessage": "Adicionar arquivos…"
   },
   "add-files-hover": {
-    "defaultMessage": "Adicione o Python ou outros arquivos ao seu projeto. Um arquivo hexadecimal abre como um novo projeto."
+    "defaultMessage": "Adicione Python ou outros arquivos ao seu projeto. Um arquivo hex abre como um novo projeto."
   },
   "add-files-hover-replace": {
-    "defaultMessage": "Adicione Python ou outros arquivos ao seu projeto. Um arquivo hexadecimal substitui todos os arquivos do projeto."
+    "defaultMessage": "Adicione Python ou outros arquivos ao seu projeto. Um arquivo hex substitui todos os arquivos do projeto."
   },
   "added-change": {
     "defaultMessage": "Arquivo {changeName} adicionado"
@@ -1122,7 +1122,7 @@
     "defaultMessage": "vídeo introduzindo o Editor de Python"
   },
   "whats-new-copy": {
-    "defaultMessage": "Salvar um arquivo hexadecimal no seu computador é a maneira mais confiável de manter uma cópia do seu projeto."
+    "defaultMessage": "Salvar um arquivo HEX no seu computador é a maneira mais confiável de manter uma cópia do seu projeto."
   },
   "whats-new-copy-heading": {
     "defaultMessage": "Manter uma cópia"

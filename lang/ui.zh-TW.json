@@ -30,7 +30,7 @@
     "defaultMessage": "將 Python 或其他檔案新增至您的專案。十六進位檔案會以新專案開啟。"
   },
   "add-files-hover-replace": {
-    "defaultMessage": "將 Python 或其他檔案新增至您的專案。十六進位檔案會取代專案中的所有檔案。"
+    "defaultMessage": "將 Python 或其他檔案新增至您的專案。hex 檔案會取代專案中的所有檔案。"
   },
   "added-change": {
     "defaultMessage": "已新增檔案 {changeName}"
@@ -150,7 +150,7 @@
     "defaultMessage": "發生錯誤。下載您的 HEX 檔案以便安全儲存，然後重新整理頁面來重新載入。"
   },
   "cookies-action": {
-    "defaultMessage": "Cookie"
+    "defaultMessage": "Cookies"
   },
   "copied": {
     "defaultMessage": "複製的"
@@ -993,7 +993,7 @@
     "defaultMessage": "度"
   },
   "simulator-unit-milli-g": {
-    "defaultMessage": "milli-g"
+    "defaultMessage": "毫 g"
   },
   "simulator-unit-nanotesla": {
     "defaultMessage": "奈特斯拉"
@@ -1122,7 +1122,7 @@
     "defaultMessage": "介紹 Python 編輯程式的影片"
   },
   "whats-new-copy": {
-    "defaultMessage": "將十六進位檔案儲存至電腦，是保留專案副本最可靠的方法。"
+    "defaultMessage": "將 hex 檔案儲存至電腦，是保留專案副本最可靠的方法。"
   },
   "whats-new-copy-heading": {
     "defaultMessage": "保留複本"
