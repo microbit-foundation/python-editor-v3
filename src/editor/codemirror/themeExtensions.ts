@@ -22,7 +22,7 @@ export const themeExtensions = (fontSize: string) => {
       fontFamily,
       paddingRight: "1rem",
       border: "unset",
-      color: "var(--colors-gray-350)",
+      color: "var(--colors-gray-600)",
     },
     // Widths to accomodate two gutters (lint and line numbers).
     ".cm-gutter.cm-gutter-lint": {
@@ -44,6 +44,7 @@ export const themeExtensions = (fontSize: string) => {
     ".cm-activeLineGutter": {
       backgroundColor: "unset",
       color: "var(--colors-gray-800)",
+      fontWeight: "bold",
     },
     // $wrap can't be styled here, see App.css.
 
