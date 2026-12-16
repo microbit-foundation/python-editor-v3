@@ -334,6 +334,12 @@ export class SimulatorDeviceConnection
     this.logSensor(kind);
   }
 
+  clap() {
+    const kind = "clap";
+    this.postMessage(kind, {});
+    this.logSensor(kind);
+  }
+
   setSimulatorValue = async (
     id: SensorStateKey,
     value: number | string
