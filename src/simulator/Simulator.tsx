@@ -43,13 +43,10 @@ const Simulator = ({
   const url = useMemo(() => {
     const production =
       "https://python-simulator.usermbit.org/v/0.2/simulator.html?flag=sw";
-    const staging =
-      "https://python-simulator.usermbit.org/staging/simulator.html?flag=sw";
-
-    // For testing with sim branches:
-    //const branch = "upgrade-mpy";
-    //const url = new URL(`https://review-python-simulator.usermbit.org/${branch}/simulator.html`);
-    const url = new URL(stage === "PRODUCTION" ? production : staging);
+    // Matches the beta MicroPython used outside production.
+    const branch = "micropython-beta";
+    const review = `https://review-python-simulator.usermbit.org/${branch}/simulator.html`;
+    const url = new URL(stage === "PRODUCTION" ? production : review);
     url.searchParams.append("color", brand500);
     if (flags.simDebugWasm) {
       url.searchParams.append("flag", "debugWasm");
