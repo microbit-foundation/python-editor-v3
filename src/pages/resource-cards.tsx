@@ -117,7 +117,7 @@ const miciProjects: MiciProject[] = [
   {
     titleId: "mici-project-sensitive-step-counter-title",
     descriptionId: "mici-project-sensitive-step-counter-description",
-    level: "beginner",
+    level: "intermediate",
     slug: "sensitive-step-counter",
     imgSrc: sensitiveStepCounter,
   },
