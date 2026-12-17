@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "開く"
   },
+  "open-file-action": {
+    "defaultMessage": "開く…"
+  },
   "open-file-dropped": {
     "defaultMessage": "ドロップ時にファイルを開く"
+  },
+  "open-hover": {
+    "defaultMessage": "hex ファイルまたは Python ファイルを開くか、他のファイルを追加する"
   },
   "parameter-help": {
     "defaultMessage": "パラメータのヘルプ"

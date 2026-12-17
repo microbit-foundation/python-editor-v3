@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "打开"
   },
+  "open-file-action": {
+    "defaultMessage": "打开…"
+  },
   "open-file-dropped": {
     "defaultMessage": "放下时打开文件"
+  },
+  "open-hover": {
+    "defaultMessage": "打开一 份 hex 或 Python 文件，或添加其他文件"
   },
   "parameter-help": {
     "defaultMessage": "参数帮助"

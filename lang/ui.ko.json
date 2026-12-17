@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "열기"
   },
+  "open-file-action": {
+    "defaultMessage": "열기…"
+  },
   "open-file-dropped": {
     "defaultMessage": "드롭될 때 파일 열기"
+  },
+  "open-hover": {
+    "defaultMessage": "Hex 또는 Python 파일을 열거나 다른 파일을 추가하세요"
   },
   "parameter-help": {
     "defaultMessage": "매개변수 도움말"

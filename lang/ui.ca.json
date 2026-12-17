@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "Obert"
   },
+  "open-file-action": {
+    "defaultMessage": "Obert"
+  },
   "open-file-dropped": {
     "defaultMessage": "Obre el fitxer quan es deixa anar"
+  },
+  "open-hover": {
+    "defaultMessage": "Obre un fitxer hexadecimal o Python o afegeix altres fitxers"
   },
   "parameter-help": {
     "defaultMessage": "Ajuda dels paràmetres"

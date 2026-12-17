@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "Abrir"
   },
+  "open-file-action": {
+    "defaultMessage": "Abrir…"
+  },
   "open-file-dropped": {
     "defaultMessage": "Abrir arquivo ao soltá-lo"
+  },
+  "open-hover": {
+    "defaultMessage": "Abra um arquivo hex ou Python ou adicione outros arquivos"
   },
   "parameter-help": {
     "defaultMessage": "Ajuda sobre parâmetros"

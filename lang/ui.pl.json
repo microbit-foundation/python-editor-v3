@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "Otwórz"
   },
+  "open-file-action": {
+    "defaultMessage": "Otwórz…"
+  },
   "open-file-dropped": {
     "defaultMessage": "Otwórz plik po upuszczeniu"
+  },
+  "open-hover": {
+    "defaultMessage": "Otwórz plik hex lub Pythona lub dodaj inne pliki"
   },
   "parameter-help": {
     "defaultMessage": "Pomoc dot. parametru"
