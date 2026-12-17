@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 import { expect, FrameLocator, Page } from "@playwright/test";
-import { editorUrl } from "./app.js";
+import { editorUrl, getAbsoluteFilePath } from "./app.js";
 import { test } from "./app-test-fixtures.js";
 
 interface EditorMessage {
@@ -126,6 +126,31 @@ test.describe("iframe controller mode", () => {
     });
 
     await expect(editorText(frame)).toContainText("imported");
+  });
+
+  test("opens a Python script as main.py, asking first", async ({ app }) => {
+    // Playwright's Chromium 159.0.8154.6 crashes if a confirmation dialog in an
+    // iframe animates as it is accepted. Chrome 159.0.8154.59 does not.
+    await app.page.emulateMedia({ reducedMotion: "reduce" });
+    const frame = await openEmbeddedEditor(app.page);
+    await expect(editorText(frame)).toContainText("from the host");
+
+    const openScript = async (answer: string) => {
+      const fileChooserPromise = app.page.waitForEvent("filechooser");
+      await frame.getByTestId("open").click();
+      const fileChooser = await fileChooserPromise;
+      await fileChooser.setFiles(getAbsoluteFilePath("testData/samplefile.py"));
+      const dialog = frame.getByRole("alertdialog");
+      await expect(dialog).toContainText("main.py is already in this project");
+      await dialog.getByRole("button", { name: answer }).click();
+    };
+
+    await openScript("Cancel");
+    await expect(editorText(frame)).toContainText("from the host");
+
+    await openScript("Replace");
+    await expect(editorText(frame)).toContainText("Hello, World!");
+    await expect.poll(() => lastSavedMain(app.page)).toContain("Hello, World!");
   });
 
   test("prompts on close if file edited, as the host may not have saved", async ({

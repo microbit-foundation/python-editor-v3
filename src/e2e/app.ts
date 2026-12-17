@@ -340,6 +340,17 @@ export class App {
   }
 
   /**
+   * Opens a file from the action bar, which only has an Open button without
+   * the projects database.
+   */
+  async openFile(filePathFromProjectRoot: string) {
+    const fileChooserPromise = this.page.waitForEvent("filechooser");
+    await this.page.getByTestId("open").click();
+    const fileChooser = await fileChooserPromise;
+    await fileChooser.setFiles(getAbsoluteFilePath(filePathFromProjectRoot));
+  }
+
+  /**
    * Drops a file on a drop target. The default is the editor's; the home and
    * projects pages have their own.
    */

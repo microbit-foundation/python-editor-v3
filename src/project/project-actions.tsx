@@ -251,6 +251,15 @@ export class ProjectActions {
     this.importer.importIntoEditor(files, source);
 
   /**
+   * Opens files where there is no projects database to make a new project in.
+   *
+   * A hex replaces the project and a lone Python script replaces main.py.
+   * Anything else is added, as for load.
+   */
+  open = (files: File[]): Promise<void> =>
+    this.importer.importIntoEditor(files, "file_picker", true);
+
+  /**
    * Opens an idea from the documentation as a new project.
    */
   openIdea = async (slug: string | undefined, code: string, title: string) => {

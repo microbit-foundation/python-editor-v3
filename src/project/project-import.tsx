@@ -62,6 +62,30 @@ const classify = (files: File[]): ImportKind => {
 };
 
 /**
+ * The file to use as main.py when none has that name: the only Python script.
+ * Marked modules don't count and we don't guess between several scripts.
+ */
+const findMainScript = (inputs: ImportedFile[]): ImportedFile | undefined => {
+  if (inputs.some((f) => f.name === MAIN_FILE)) {
+    return undefined;
+  }
+  const scripts = inputs.filter(
+    (f) =>
+      isPythonFile(f.name) &&
+      !isPythonMicrobitModule(new TextDecoder().decode(f.data))
+  );
+  return scripts.length === 1 ? scripts[0] : undefined;
+};
+
+/**
+ * Renames the script to main.py if it is clear which one that should be.
+ */
+export const scriptAsMain = (inputs: ImportedFile[]): ImportedFile[] => {
+  const script = findMainScript(inputs);
+  return inputs.map((f) => (f === script ? { ...f, name: MAIN_FILE } : f));
+};
+
+/**
  * Arranges files into a new project.
  *
  * A single Python script (not a marked module) becomes main.py and names the
@@ -74,13 +98,8 @@ export const filesForNewProject = (inputs: ImportedFile[]): NewProjectFiles => {
   );
   let name: string | undefined;
   if (!(MAIN_FILE in files)) {
-    const scripts = inputs.filter(
-      (f) =>
-        isPythonFile(f.name) &&
-        !isPythonMicrobitModule(new TextDecoder().decode(f.data))
-    );
-    if (scripts.length === 1) {
-      const [script] = scripts;
+    const script = findMainScript(inputs);
+    if (script) {
       delete files[script.name];
       files[MAIN_FILE] = script.data;
       name = script.name.replace(/\.py$/i, "");
@@ -112,10 +131,14 @@ export class ProjectImporter {
   /**
    * A hex becomes a new project; other files are added to the open project,
    * replacing any with the same names.
+   *
+   * @param scriptReplacesMain Whether a lone Python script replaces main.py
+   * rather than being added under its own name.
    */
   importIntoEditor = async (
     files: File[],
-    source: ImportSource
+    source: ImportSource,
+    scriptReplacesMain: boolean = false
   ): Promise<void> => {
     const kind = this.begin(files, source, "editor");
     switch (kind.kind) {
@@ -124,8 +147,12 @@ export class ProjectImporter {
       case "hex":
         await this.newProjectFromHex(kind.file);
         return;
-      case "files":
-        return this.addToProject(await this.readAll(files));
+      case "files": {
+        const inputs = await this.readAll(files);
+        return this.addToProject(
+          scriptReplacesMain ? scriptAsMain(inputs) : inputs
+        );
+      }
     }
   };
 

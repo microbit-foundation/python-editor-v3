@@ -24,6 +24,11 @@ test.describe("open", () => {
     await app.expectProjectName("Untitled project");
   });
 
+  test("has no Open button, as the home page imports", async ({ app }) => {
+    await expect(app.page.getByTestId("more-save-options")).toBeVisible();
+    await expect(app.page.getByTestId("open")).toBeHidden();
+  });
+
   test("Asks before replacing a file with the same name", async ({ app }) => {
     await app.loadFiles("testData/samplefile.py");
     await app.expectAlertText("Added file samplefile.py");

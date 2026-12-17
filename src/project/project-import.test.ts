@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 import { MAIN_FILE } from "../fs/fs";
-import { filesForNewProject } from "./project-import";
+import { filesForNewProject, scriptAsMain } from "./project-import";
 
 const text = (s: string) => new TextEncoder().encode(s);
 const decode = (b: Uint8Array) => new TextDecoder().decode(b);
@@ -52,5 +52,35 @@ describe("filesForNewProject", () => {
       { name: "data.txt", data: text("1,2,3") },
     ]);
     expect(Object.keys(files).sort()).toEqual(["data.txt", MAIN_FILE]);
+  });
+});
+
+describe("scriptAsMain", () => {
+  const names = (...inputs: Array<[name: string, data: string]>) =>
+    scriptAsMain(
+      inputs.map(([name, data]) => ({ name, data: text(data) }))
+    ).map((f) => f.name);
+
+  it("renames a lone script, leaving the files with it", () => {
+    expect(names(["dice.py", "a"], ["data.txt", "1,2,3"])).toEqual([
+      MAIN_FILE,
+      "data.txt",
+    ]);
+  });
+
+  it("leaves a module alone", () => {
+    expect(names(["module.py", "# microbit-module: a@1.0.0\n"])).toEqual([
+      "module.py",
+    ]);
+  });
+
+  it("does not guess between several scripts", () => {
+    expect(names(["a.py", "a"], ["b.py", "b"])).toEqual(["a.py", "b.py"]);
+  });
+
+  it("prefers a file already called main.py", () => {
+    expect(names(["helper.py", "x = 1"], [MAIN_FILE, "import helper"])).toEqual(
+      ["helper.py", MAIN_FILE]
+    );
   });
 });

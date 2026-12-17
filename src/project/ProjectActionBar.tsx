@@ -8,7 +8,7 @@ import SendButton from "./SendButton";
 import SaveMenuButton from "./SaveMenuButton";
 import OpenButton from "./OpenButton";
 import { widthXl } from "../common/media-queries";
-import { useIframeMode } from "../iframe-mode-hooks";
+import { useProjectsDatabaseActive } from "../fs/storage-status";
 import React from "react";
 import { HStack, styled } from "styled-system/jsx";
 import { SystemStyleObject } from "styled-system/types";
@@ -27,7 +27,7 @@ const ProjectActionBar = ({
   ...props
 }: ProjectActionBarProps) => {
   const isWideScreen = useMediaQuery(widthXl);
-  const iframeMode = useIframeMode();
+  const projectsDatabaseActive = useProjectsDatabaseActive();
   const size = "lg";
   return (
     <styled.section
@@ -40,14 +40,14 @@ const ProjectActionBar = ({
       css={cssProp}
     >
       <SendButton size={size} ref={ref} sendButtonRef={sendButtonRef} />
-      {iframeMode ? (
+      {projectsDatabaseActive ? (
+        <SaveMenuButton size={size} />
+      ) : (
         <HStack gap="2.5">
           <SaveMenuButton size={size} />
           {/* Min-width to avoid collapsing when out of space. Needs some work on responsiveness of the action bar. */}
           <OpenButton mode="button" size={size} css={{ minW: "fit-content" }} />
         </HStack>
-      ) : (
-        <SaveMenuButton size={size} />
       )}
     </styled.section>
   );
