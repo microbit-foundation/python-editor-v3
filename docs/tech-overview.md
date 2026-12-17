@@ -82,7 +82,7 @@ A tab that was open on a version of the editor from before the database has its 
 
 A hex file is always a whole program. Other files are added to the open project from the editor, and make a new project from the pages. [project-import.tsx](../src/project/project-import.tsx) handles both.
 
-"Editor" below is the Files tab's Add files button or a drop on the editor.
+"Editor" below is the Files tab's Add files button or a drop on the editor. In iframe mode and without IndexedDB there is no home page to import from, so the action bar also has an Open button. It differs from the table in one way: if the files include exactly one `.py` script and no `main.py`, the script replaces `main.py`, asking first.
 
 | Input                        | Iframe, editor                             | No IndexedDB, editor | Database, editor                                            | Database, home or projects page                             |
 | ---------------------------- | ------------------------------------------ | -------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |

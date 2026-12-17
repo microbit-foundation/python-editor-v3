@@ -766,9 +766,17 @@
     "defaultMessage": "Open",
     "description": "Open button text"
   },
+  "open-file-action": {
+    "defaultMessage": "Open…",
+    "description": "Open file button text"
+  },
   "open-file-dropped": {
     "defaultMessage": "Open file when dropped",
     "description": "Aria label for file drop target"
+  },
+  "open-hover": {
+    "defaultMessage": "Open a hex or Python file or add other files",
+    "description": "Hover text over load button"
   },
   "parameter-help": {
     "defaultMessage": "Parameter help",

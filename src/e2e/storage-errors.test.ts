@@ -57,6 +57,16 @@ test.describe("storage fallback", () => {
     await app.expectEditorContainText(/PASS1/);
   });
 
+  test("opens a Python script as main.py, asking first", async ({ app }) => {
+    await app.openFile("testData/samplefile.py");
+    await app.expectDialog("Replace existing files?");
+    await app.answerDialog("Replace");
+
+    await app.expectAlertText("Updated file main.py");
+    await app.expectEditorContainText("Hello, World!");
+    await app.expectProjectFiles(["main.py"]);
+  });
+
   test("does not say ideas are moving, as there is no home page", async ({
     app,
   }) => {
