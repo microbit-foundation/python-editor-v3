@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "crwdns331610:0crwdne331610:0"
   },
+  "open-file-action": {
+    "defaultMessage": "crwdns372550:0crwdne372550:0"
+  },
   "open-file-dropped": {
     "defaultMessage": "crwdns331614:0crwdne331614:0"
+  },
+  "open-hover": {
+    "defaultMessage": "crwdns372552:0crwdne372552:0"
   },
   "parameter-help": {
     "defaultMessage": "crwdns331620:0crwdne331620:0"

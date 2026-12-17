@@ -575,8 +575,14 @@
   "open-action": {
     "defaultMessage": "Oscail"
   },
+  "open-file-action": {
+    "defaultMessage": "Oscail…"
+  },
   "open-file-dropped": {
     "defaultMessage": "Oscail comhad nuair a thit sé"
+  },
+  "open-hover": {
+    "defaultMessage": "Oscail comhad heicsidheachúlach nó Python nó cuir comhaid eile leis"
   },
   "parameter-help": {
     "defaultMessage": "Cabhair pharaiméadair"
