@@ -135,6 +135,76 @@ describe("buildReferenceIndex", () => {
   });
 });
 
+describe("buildApiIndex", () => {
+  const reference: Toolkit = {
+    id: "reference",
+    description: "Reference stuff",
+    name: "Reference",
+    contents: [],
+    language: "en",
+  };
+  const api: ApiDocsResponse = {
+    "microbit.display": {
+      id: "microbit.display",
+      name: "display",
+      fullName: "microbit.display",
+      kind: "module",
+      docString: "Control the LED display.",
+      children: [
+        {
+          id: "microbit.display.delay",
+          name: "delay",
+          fullName: "microbit.display.delay",
+          kind: "variable",
+          docString: "A timing value.",
+        },
+        {
+          id: "microbit.display.show",
+          name: "show",
+          fullName: "microbit.display.show",
+          kind: "function",
+          params: [
+            { name: "image", category: "simple" },
+            { name: "loop", category: "simple", defaultValue: "False" },
+          ],
+          docString:
+            "Shows an image.\n\nExample: `display.show(Image.HEART)`\n\n:param image: The image to show.\n:param delay: The time between frames.\nThe animation can happen in the background.",
+        },
+      ],
+    },
+  };
+
+  it("finds API entries by parameter documentation", async () => {
+    const search = await buildIndex(reference, api, undefined, undefined);
+
+    const results = search.search("background").api;
+
+    expect(results).toHaveLength(1);
+    expect(results[0].id).toEqual("microbit.display.show");
+    expect(results[0].extract.content).toContainEqual({
+      extract: "background.",
+      type: "match",
+    });
+  });
+
+  it("finds API entries by parameter name", async () => {
+    const search = await buildIndex(reference, api, undefined, undefined);
+
+    expect(search.search("loop").api.map((result) => result.id)).toContain(
+      "microbit.display.show"
+    );
+  });
+
+  it("ranks an exact API name above a parameter documentation match", async () => {
+    const search = await buildIndex(reference, api, undefined, undefined);
+
+    expect(search.search("delay").api.map((result) => result.id)).toEqual([
+      "microbit.display.delay",
+      "microbit.display.show",
+    ]);
+  });
+});
+
 describe("SearchWorker", () => {
   it("blocks queries on initialization", async () => {
     const postMessage = vi.fn();
