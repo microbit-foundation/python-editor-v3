@@ -582,7 +582,7 @@
     "defaultMessage": "Open bestand wanneer gedropt"
   },
   "open-hover": {
-    "defaultMessage": "Open een hex of Python bestand of voeg andere bestanden toe"
+    "defaultMessage": "Open een hex- of Python-bestand of voeg andere bestanden toe"
   },
   "parameter-help": {
     "defaultMessage": "Hulp parameter"
