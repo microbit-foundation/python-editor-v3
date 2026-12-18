@@ -66,7 +66,7 @@ const IdeasMovingDialog = ({
                       href={supportLink}
                       target="_blank"
                       rel="noopener"
-                      color="brand.500"
+                      color="fg.link"
                       textDecoration="underline"
                     >
                       {chunks}

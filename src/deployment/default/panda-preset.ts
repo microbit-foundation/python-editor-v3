@@ -84,9 +84,8 @@ export const appPreset = definePreset({
           sidebarTablistBg: { value: "black" },
           sidebarTabSelectedText: { value: "black" },
           sidebarTabSelectedBg: { value: "{colors.gray.50}" },
-          // `languageText`/`languageTextHover`: the base preset defaults are
-          // brand.500/600 (since 0.1.0-alpha.6) — exactly this app's values,
-          // so no override; divergence flows through the brand ramp.
+          // No `languageDialog.*` override: the base preset's brand.500/600
+          // are this app's values, so divergence flows through the brand ramp.
         },
       },
       slotRecipes: {
