@@ -44,11 +44,11 @@ export const GenericDialog = ({
       contentCss={{ minWidth: "560px" }}
     >
       <ModalCloseButton />
-      {header && (
+      {header ? (
         <ModalHeader level={2} css={{ fontWeight: "bold" }}>
           {header}
         </ModalHeader>
-      )}
+      ) : null}
       <ModalBody>{body}</ModalBody>
       <ModalFooter>{footer}</ModalFooter>
     </Modal>
@@ -78,7 +78,9 @@ export const GenericDialogFooter = ({
           variant="link"
           size="lg"
           onPress={onCloseDontShowAgain}
-          css={{ color: "fg.link", mr: "auto" }}
+          // The link variant has no padding; inset it to line up with the
+          // dialog title.
+          css={{ color: "fg.link", mr: "auto", px: "6" }}
         >
           <FormattedMessage id="dont-show-again" />
         </Button>

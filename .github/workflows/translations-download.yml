@@ -1,0 +1,44 @@
+name: translations-download
+
+# Pulls the configured languages from Crowdin and opens (or refreshes) a
+# pull request with whatever changed. New languages are added to
+# i18n.config.mjs first; this only updates the ones listed there.
+on:
+  schedule:
+    # Weekday mornings UTC, after crowdin-reports has run at 5am. The repos
+    # share one Crowdin token, so each starts at a different minute.
+    - cron: "30 6 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: translations-download
+  cancel-in-progress: false
+
+env:
+  # renovate: datasource=npm depName=npm
+  NPM_VERSION: "11"
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: "npm"
+          registry-url: "https://npm.pkg.github.com"
+      - run: npm install -g npm@${{ env.NPM_VERSION }} --registry=https://registry.npmjs.org
+      - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: microbit-foundation/translations-sync-action@v1
+        with:
+          download: npm run i18n:download
+          app-id: ${{ secrets.I18N_APP_ID }}
+          private-key: ${{ secrets.I18N_APP_PRIVATE_KEY }}
+        env:
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.MICROBIT_ORG_CROWDIN_PERSONAL_ACCESS_TOKEN }}

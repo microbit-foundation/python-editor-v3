@@ -3,19 +3,20 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { BrowserContext, Frame, Locator, Page, expect } from "@playwright/test";
+import {
+  BrowserContext,
+  Frame,
+  JSHandle,
+  Locator,
+  Page,
+  expect,
+} from "@playwright/test";
 import { Flag } from "../flags";
 import path from "path";
 import { fileURLToPath } from "url";
 import { readFileSync } from "fs";
 import { DeviceErrorCode } from "@microbit/microbit-connection";
-
-export enum LoadDialogType {
-  CONFIRM,
-  REPLACE,
-  CONFIRM_BUT_LOAD_AS_MODULE,
-  NONE,
-}
+import { expectNoNewViolations } from "./axe.js";
 
 export interface BrowserDownload {
   filename: string;
@@ -23,48 +24,22 @@ export interface BrowserDownload {
 }
 
 // E2E_PORT points the suite at a server on another port.
-const baseUrl = `http://localhost:${process.env.E2E_PORT ?? "3000"}`;
+export const baseUrl = `http://localhost:${process.env.E2E_PORT ?? "3000"}`;
 
-interface UrlOptions {
+// We didn't use BASE_URL here as CRA seems to set it to "" before running jest.
+// Maybe can be changed since the Vite upgrade.
+const basePath = process.env.E2E_BASE_URL ?? "/";
+
+export interface UrlOptions {
   flags?: Flag[];
   fragment?: string;
   language?: string;
+  /** Iframe controller mode, as embedded by classroom. */
+  controller?: boolean;
 }
 
 interface SaveOptions {
   waitForDownload: boolean;
-}
-
-class LoadDialog {
-  private confirmButton: Locator;
-  private replaceButton: Locator;
-  private optionsButton: Locator;
-  private type: LoadDialogType;
-
-  constructor(public readonly page: Page, type: LoadDialogType) {
-    this.type = type;
-    this.confirmButton = this.page.getByRole("button", { name: "Confirm" });
-    this.replaceButton = this.page.getByRole("button", { name: "Replace" });
-    this.optionsButton = this.page.getByRole("button", {
-      name: "Options",
-      exact: true,
-    });
-  }
-
-  async submit() {
-    switch (this.type) {
-      case LoadDialogType.CONFIRM:
-        return await this.confirmButton.click();
-      case LoadDialogType.REPLACE:
-        return await this.replaceButton.click();
-      case LoadDialogType.CONFIRM_BUT_LOAD_AS_MODULE:
-        await this.optionsButton.click();
-        await this.page.getByText(/^(Add|Replace) file .+\.py$/).click();
-        return await this.confirmButton.click();
-      default:
-        return;
-    }
-  }
 }
 
 class FileActionsMenu {
@@ -94,8 +69,8 @@ class ProjectTabPanel {
   private openButton: Locator;
   constructor(public readonly page: Page) {
     this.openButton = this.page
-      .getByRole("tabpanel", { name: "Project" })
-      .getByTestId("open");
+      .getByRole("tabpanel", { name: "Files" })
+      .getByTestId("add-files");
   }
 
   async openFileActionsMenu(filename: string) {
@@ -206,7 +181,7 @@ class Simulator {
     const sliderThumb = this.page
       .getByRole("slider", { name: sliderLabel })
       .locator("..");
-    const bounding_box = await sliderThumb!.boundingBox();
+    const bounding_box = await sliderThumb.boundingBox();
     await this.page.mouse.move(
       bounding_box!.x + bounding_box!.width / 2,
       bounding_box!.y + bounding_box!.height / 2
@@ -222,7 +197,7 @@ class Simulator {
     const inputButton = this.page.getByRole("button", {
       name,
     });
-    const bounding_box = await inputButton!.boundingBox();
+    const bounding_box = await inputButton.boundingBox();
     await this.page.mouse.move(
       bounding_box!.x + bounding_box!.width / 2,
       bounding_box!.y + bounding_box!.height / 2
@@ -273,13 +248,17 @@ export class App {
   }
 
   async goto(options: UrlOptions = {}) {
-    await this.page.goto(optionsToURL(options));
+    await this.page.goto(editorUrl(options));
     // Wait for the page to be loaded
     await this.editor.waitFor();
   }
 
+  async expectNoNewAccessibilityViolations(): Promise<void> {
+    await expectNoNewViolations(this.page);
+  }
+
   async setProjectName(projectName: string): Promise<void> {
-    await this.page.getByRole("button", { name: "Edit project name" }).click();
+    await this.page.getByRole("button", { name: /edit project name/i }).click();
     await this.page.getByLabel("Name*").fill(projectName);
     await this.page.getByRole("button", { name: "Confirm" }).click();
   }
@@ -327,23 +306,17 @@ export class App {
     }
   }
 
-  async switchTab(tabName: "Project" | "API" | "Reference" | "Ideas") {
+  async switchTab(tabName: "Files" | "API" | "Reference" | "Ideas") {
     await this.page.getByRole("tab", { name: tabName }).click();
   }
 
   async createNewFile(name: string): Promise<void> {
-    await this.switchTab("Project");
+    await this.switchTab("Files");
     await this.page.getByRole("button", { name: "Create file" }).click();
     await this.page.getByLabel("Name*").fill(name);
     await this.page
       .getByRole("button", { name: "Create", exact: true })
       .click();
-  }
-
-  async resetProject(): Promise<void> {
-    await this.switchTab("Project");
-    await this.page.getByRole("button", { name: "Reset project" }).click();
-    await this.page.getByRole("button", { name: "Replace" }).click();
   }
 
   async expectEditorContainText(match: RegExp | string) {
@@ -354,32 +327,44 @@ export class App {
   }
 
   async expectProjectFiles(expected: string[]): Promise<void> {
-    await this.switchTab("Project");
-    await expect(this.page.getByRole("listitem")).toHaveText(expected);
+    await this.switchTab("Files");
+    await expect(
+      this.page.getByRole("tabpanel", { name: "Files" }).getByRole("listitem")
+    ).toHaveText(expected);
   }
 
-  async loadFiles(
-    filePathFromProjectRoot: string,
-    options: { acceptDialog?: LoadDialogType } = {}
-  ) {
-    await this.switchTab("Project");
+  /** Adds files from the Files tab; a hex opens as a new project. */
+  async loadFiles(filePathFromProjectRoot: string) {
+    await this.switchTab("Files");
     await this.projectTab.chooseFile(filePathFromProjectRoot);
-
-    if (options.acceptDialog !== undefined) {
-      const loadDialog = new LoadDialog(this.page, options.acceptDialog);
-      await loadDialog.submit();
-    }
   }
 
+  /**
+   * Opens a file from the action bar, which only has an Open button without
+   * the projects database.
+   */
+  async openFile(filePathFromProjectRoot: string) {
+    const fileChooserPromise = this.page.waitForEvent("filechooser");
+    await this.page.getByTestId("open").click();
+    const fileChooser = await fileChooserPromise;
+    await fileChooser.setFiles(getAbsoluteFilePath(filePathFromProjectRoot));
+  }
+
+  /**
+   * Drops a file on a drop target. The default is the editor's; the home and
+   * projects pages have their own.
+   */
   async dropFile(
     filePathFromProjectRoot: string,
-    options: { acceptDialog?: LoadDialogType } = {}
+    target: string = "project-drop-target"
   ) {
     const filePath = getAbsoluteFilePath(filePathFromProjectRoot);
     const filename = getFilename(filePathFromProjectRoot);
 
-    // Wait for page to load
-    await this.saveButton.waitFor();
+    if (target === "project-drop-target") {
+      // Wait for page to load
+      await this.saveButton.waitFor();
+    }
 
     // Playwright drag and drop file method taken from
     // https://github.com/microsoft/playwright/issues/10667#issuecomment-998397241
@@ -396,17 +381,25 @@ export class App {
 
     // Drag file over target area to reveal drop zone
     await this.page
-      .getByTestId("project-drop-target")
+      .getByTestId(target)
       .dispatchEvent("dragover", { dataTransfer });
 
-    const dropZone = this.page.getByTestId("project-drop-target-overlay");
+    const dropZone = this.page.getByTestId(`${target}-overlay`);
     await dropZone.waitFor();
     await dropZone.dispatchEvent("drop", { dataTransfer });
+  }
 
-    if (options.acceptDialog !== undefined) {
-      const loadDialog = new LoadDialog(this.page, options.acceptDialog);
-      await loadDialog.submit();
-    }
+  /** No drop overlay left showing after a drop. */
+  async expectNoDropOverlay(): Promise<void> {
+    await expect(this.page.locator('[data-testid$="-overlay"]')).toHaveCount(0);
+  }
+
+  /** Answers the open confirmation dialog. */
+  async answerDialog(buttonName: string): Promise<void> {
+    await this.page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: buttonName })
+      .click();
   }
 
   async expectAlertText(title: string, description?: string): Promise<void> {
@@ -417,19 +410,19 @@ export class App {
   }
 
   async isDeleteFileOptionDisabled(filename: string) {
-    await this.switchTab("Project");
+    await this.switchTab("Files");
     const fileOptionMenu = await this.projectTab.openFileActionsMenu(filename);
     return await fileOptionMenu.deleteButton.isDisabled();
   }
 
   async isEditFileOptionDisabled(filename: string) {
-    await this.switchTab("Project");
+    await this.switchTab("Files");
     const fileOptionMenu = await this.projectTab.openFileActionsMenu(filename);
     return await fileOptionMenu.editButton.isDisabled();
   }
 
   async editFile(filename: string): Promise<void> {
-    await this.switchTab("Project");
+    await this.switchTab("Files");
     const fileOptionMenu = await this.projectTab.openFileActionsMenu(filename);
     await fileOptionMenu.editButton.click();
   }
@@ -438,7 +431,7 @@ export class App {
     expectedName: string,
     expectedVersion: string
   ): Promise<void> {
-    for (const name in [expectedName, expectedVersion]) {
+    for (const name of [expectedName, expectedVersion]) {
       await expect(this.page.getByRole("cell", { name })).toBeVisible();
     }
   }
@@ -474,7 +467,7 @@ export class App {
   }
 
   async deleteFile(filename: string) {
-    await this.switchTab("Project");
+    await this.switchTab("Files");
     const fileOptionMenu = await this.projectTab.openFileActionsMenu(filename);
     await fileOptionMenu.delete();
   }
@@ -488,19 +481,28 @@ export class App {
     await this.page.getByRole("button", { name: "Close" }).click();
   }
 
-  async closeAndExpectBeforeUnloadDialogVisible(
-    visible: boolean
-  ): Promise<void> {
-    if (visible) {
-      this.page.on("dialog", async (dialog) => {
-        expect(dialog.type() === "beforeunload").toEqual(visible);
+  async closeWithoutBeforeUnloadPrompt(): Promise<void> {
+    expect(await this.closeAndCollectDialogs()).not.toContain("beforeunload");
+  }
 
-        // Though https://playwright.dev/docs/api/class-page#page-event-dialog
-        // says that dialog.dismiss() is needed otherwise the page will freeze,
-        // in practice, it appears that the dialog is dismissed automatically.
-      });
-    }
+  async closeAndExpectBeforeUnloadPrompt(): Promise<void> {
+    expect(await this.closeAndCollectDialogs()).toContain("beforeunload");
+  }
+
+  /**
+   * Playwright accepts a beforeunload dialog itself if nobody listens, so
+   * listen to see it. Any dialog is handled before the page can close.
+   */
+  private async closeAndCollectDialogs(): Promise<string[]> {
+    const dialogs: string[] = [];
+    this.page.on("dialog", async (dialog) => {
+      dialogs.push(dialog.type());
+      await dialog.accept();
+    });
+    const closed = this.page.waitForEvent("close");
     await this.page.close({ runBeforeUnload: true });
+    await closed;
+    return dialogs;
   }
 
   async expectDocumentationTopLevelHeading(
@@ -558,6 +560,73 @@ export class App {
       .filter({ hasText: targetLine.toString() });
 
     await codeExample.dragTo(editorLine);
+  }
+
+  private dragDataTransfer: JSHandle<DataTransfer> | undefined;
+  private dragSource: Locator | undefined;
+  private dragTarget: { clientX: number; clientY: number } | undefined;
+
+  /**
+   * Starts dragging a code example and hovers it over the target line
+   * without dropping. Finish with dragCodeEmbedOffEditor and/or endDrag.
+   *
+   * The drag is synthesised with dispatched events as Playwright's mouse
+   * API cannot hold a real HTML5 drag mid-flight for assertions.
+   */
+  async startCodeEmbedDrag(name: string, targetLine: number) {
+    // The draggable element with the drag handlers, unlike getCodeExample
+    // which returns a nested div.
+    this.dragSource = this.page
+      .getByRole("listitem")
+      .filter({ hasText: name })
+      .getByRole("button")
+      .filter({ hasText: "Code example:" })
+      .first();
+    this.dragDataTransfer = await this.page.evaluateHandle(
+      () => new DataTransfer()
+    );
+    await this.dragSource.dispatchEvent("dragstart", {
+      dataTransfer: this.dragDataTransfer,
+    });
+    const editorLine = this.editor
+      .getByRole("textbox")
+      .locator("div")
+      .filter({ hasText: targetLine.toString() });
+    const target = (await editorLine.boundingBox())!;
+    this.dragTarget = {
+      clientX: target.x + target.width / 2,
+      clientY: target.y + target.height / 2,
+    };
+    await this.editorTextArea.dispatchEvent("dragover", {
+      dataTransfer: this.dragDataTransfer,
+      ...this.dragTarget,
+    });
+  }
+
+  async dragCodeEmbedOffEditor() {
+    await this.editorTextArea.dispatchEvent("dragleave", {
+      dataTransfer: this.dragDataTransfer,
+    });
+  }
+
+  /**
+   * Drops a drag started with startCodeEmbedDrag at the same position.
+   */
+  async dropCodeEmbed() {
+    await this.editorTextArea.dispatchEvent("drop", {
+      dataTransfer: this.dragDataTransfer,
+      ...this.dragTarget,
+    });
+    await this.endDrag();
+  }
+
+  async endDrag() {
+    await this.dragSource!.dispatchEvent("dragend", {
+      dataTransfer: this.dragDataTransfer,
+    });
+    this.dragDataTransfer = undefined;
+    this.dragSource = undefined;
+    this.dragTarget = undefined;
   }
 
   async search(searchText: string): Promise<void> {
@@ -691,11 +760,23 @@ export class App {
   }
 
   async expectFocusOnLoad(): Promise<void> {
-    const link = this.page.getByLabel(
-      "visit microbit.org (opens in a new tab)"
-    );
+    // The logo's home link leads the sidebar header.
     await this.page.keyboard.press("Tab");
-    await expect(link).toBeFocused();
+    await expect(this.homeLink).toBeFocused();
+  }
+
+  private get homeLink() {
+    // The logo's, ahead of the sidebar's own home link.
+    return this.page.getByRole("link", { name: "Home" }).first();
+  }
+
+  /**
+   * Follows the sidebar logo to the home page. Only available with the
+   * projects database active outside iframe mode; otherwise the logo links
+   * to microbit.org.
+   */
+  async goHome(): Promise<void> {
+    await this.homeLink.click();
   }
 
   async assertFocusOnSidebar(): Promise<void> {
@@ -744,17 +825,39 @@ export const getFilename = (filePath: string) => {
   return filename;
 };
 
-const getAbsoluteFilePath = (filePathFromProjectRoot: string) => {
+export const getAbsoluteFilePath = (filePathFromProjectRoot: string) => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   return path.join(dir.replace("src/e2e", ""), filePathFromProjectRoot);
 };
 
-const optionsToURL = (options: UrlOptions): string => {
-  const flags = new Set<string>([
-    "none",
-    "noWelcome",
-    ...(options.flags ?? []),
-  ]);
+export const editorUrl = (options: UrlOptions = {}): string =>
+  // In controller mode the editor is the only page and stays at the root.
+  appUrl(options.controller ? "" : "project", options);
+
+export const homeUrl = (options: UrlOptions = {}): string =>
+  appUrl("", options);
+
+export const projectsPageUrl = (options: UrlOptions = {}): string =>
+  appUrl("projects", options);
+
+/**
+ * @param path The page's path within the app, without a leading slash.
+ */
+/**
+ * Matches a page's URL, wherever the app is deployed. The base URL's trailing
+ * slash is optional: the app's own links to the home page are without it.
+ *
+ * @param path The page's path within the app, without a leading slash.
+ */
+export const appUrlPattern = (path: string = ""): RegExp => {
+  const prefix = (baseUrl + basePath + path).replace(/\/$/, "");
+  return new RegExp(
+    `^${prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?([?#]|$)`
+  );
+};
+
+export const appUrl = (path: string, options: UrlOptions = {}): string => {
+  const flags = new Set<string>(["none", ...(options.flags ?? [])]);
   const params: Array<[string, string]> = Array.from(flags).map((f) => [
     "flag",
     f,
@@ -762,13 +865,15 @@ const optionsToURL = (options: UrlOptions): string => {
   if (options.language) {
     params.push(["l", options.language]);
   }
+  if (options.controller) {
+    params.push(["controller", "1"]);
+  }
   return (
     baseUrl +
-    // We didn't use BASE_URL here as CRA seems to set it to "" before running jest.
-    // Maybe can be changed since the Vite upgrade.
-    (process.env.E2E_BASE_URL ?? "/") +
+    basePath +
+    path +
     "?" +
-    new URLSearchParams(params) +
+    new URLSearchParams(params).toString() +
     (options.fragment ?? "")
   );
 };

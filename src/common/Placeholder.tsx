@@ -16,7 +16,9 @@ interface PlaceholderProps extends ComponentProps<typeof Center> {
  */
 const Placeholder = ({ text, ...props }: PlaceholderProps) => (
   <Center height="100%" {...props}>
-    <Text p="8">{text || "Placeholder"}</Text>
+    {/* One string, so a page translator's copy of the text node is updated
+        in place rather than removed. */}
+    <Text p="8">{`${text || "Placeholder"}`}</Text>
   </Center>
 );
 

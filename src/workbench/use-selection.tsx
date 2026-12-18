@@ -7,7 +7,7 @@ import React, {
   Dispatch,
   ReactNode,
   SetStateAction,
-  useContext,
+  use,
   useState,
 } from "react";
 
@@ -42,7 +42,7 @@ export interface FileLocation {
  * Hook exposing the context selection.
  */
 export const useSelection = () => {
-  const value = useContext(Selection);
+  const value = use(Selection);
   if (!value) {
     throw new Error("Missing provider!");
   }
@@ -50,9 +50,10 @@ export const useSelection = () => {
 };
 
 export const SelectionProvider = ({ children }: { children: ReactNode }) => {
+  // eslint-disable-next-line @eslint-react/use-state -- the tuple is handed to context as-is
   const state = useState<WorkbenchSelection>({
     file: MAIN_FILE,
     location: { line: undefined },
   });
-  return <Selection.Provider value={state}>{children}</Selection.Provider>;
+  return <Selection value={state}>{children}</Selection>;
 };

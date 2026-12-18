@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Link } from "@microbit/ui";
+import { Link, TextWrap } from "@microbit/ui";
 import { ComponentProps } from "react";
 
 type MaybeLinkProps = ComponentProps<typeof Link>;
@@ -17,7 +17,7 @@ const MaybeLink = ({ href, children, ...props }: MaybeLinkProps) => {
       {children}
     </Link>
   ) : (
-    <>{children}</>
+    <TextWrap>{children}</TextWrap>
   );
 };
 

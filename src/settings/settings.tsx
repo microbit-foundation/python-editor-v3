@@ -7,7 +7,7 @@ import {
   getDefaultLanguageId,
   type KnownLanguageId,
 } from "@microbit/ui-patterns";
-import { createContext, ReactNode, useContext } from "react";
+import { createContext, ReactNode, use } from "react";
 import { useStorage } from "../common/use-storage";
 import { defaultCodeFontSizePt } from "../deployment/misc";
 import { stage } from "../environment";
@@ -43,10 +43,11 @@ const allLanguages: Language[] = [
   { id: "nl" },
   { id: "fr" },
   { id: "de", preview: true },
-  { id: "ga-IE", preview: true },
+  { id: "ga-IE" },
   { id: "ja" },
   { id: "ko" },
   { id: "pl" },
+  { id: "pt-BR" },
   { id: "es-ES" },
 ];
 export const supportedLanguages: Language[] = allLanguages.filter(
@@ -73,9 +74,9 @@ const findSupportedLanguage = (id: unknown): Language | undefined =>
 const languageHint = (): string | null =>
   new URLSearchParams(window.location.search).get("l");
 
-export const getLanguageFromQuery = (): string => {
-  return findSupportedLanguage(languageHint())?.id || supportedLanguages[0].id;
-};
+/** The ?l= language alone, for the noLang flag; English when absent. */
+export const getLanguageFromQuery = (): string =>
+  findSupportedLanguage(languageHint())?.id ?? fallbackLocale;
 
 /**
  * The first-run language: the ?l= hint, then the browser/OS preferences,
@@ -100,7 +101,7 @@ export const defaultSettings: Settings = {
   warnForApiUnsupportedByDevice: true,
 };
 
-const inContextTranslationLangId = "lol";
+export const inContextTranslationLangId = "lol";
 
 export const isValidSettingsObject = (value: unknown): value is Settings => {
   if (typeof value !== "object") {
@@ -164,7 +165,7 @@ const SettingsContext = createContext<SettingsContextValue | undefined>(
 );
 
 export const useSettings = (): SettingsContextValue => {
-  const settings = useContext(SettingsContext);
+  const settings = use(SettingsContext);
   if (!settings) {
     throw new Error("Missing provider");
   }
@@ -184,9 +185,9 @@ const SettingsProvider = ({ children }: { children: ReactNode }) => {
       : {}
   );
   return (
-    <SettingsContext.Provider value={[settings, setSettings]}>
+    <SettingsContext value={[settings, setSettings]}>
       {children}
-    </SettingsContext.Provider>
+    </SettingsContext>
   );
 };
 

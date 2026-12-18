@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Button, Switch } from "@microbit/ui";
+import { Button, Switch, TextWrap } from "@microbit/ui";
 import { ReactNode, useCallback, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 import { Box, VStack } from "styled-system/jsx";
@@ -141,11 +141,11 @@ const SensorInput = ({
         onMouseLeave={mouseLeaveListener}
       >
         {logo ? (
-          <Box width="5" role="img">
+          <Box width="5" aria-hidden>
             {logo}
           </Box>
         ) : (
-          label
+          <TextWrap>{label}</TextWrap>
         )}
       </Button>
       {!minimised && (

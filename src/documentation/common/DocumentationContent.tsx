@@ -3,9 +3,9 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Collapse, Icon, Link, Text } from "@microbit/ui";
+import { Collapse, Icon, Link, Text, TextWrap } from "@microbit/ui";
 import BlockContent from "@sanity/block-content-to-react";
-import React, { ReactNode, useContext, useMemo } from "react";
+import React, { ReactNode, use, useMemo } from "react";
 import { RiExternalLinkLine } from "react-icons/ri";
 import { Box, Stack } from "styled-system/jsx";
 import { runtimeAspectRatioClass } from "../../common/documentation-styles";
@@ -43,6 +43,11 @@ interface DocumentationContextValue {
   parentSlug?: string;
   toolkitType?: string;
   title?: string;
+  /**
+   * Links to Reference and API, which navigate the editor's sidebar. False
+   * outside the editor, where they show as plain text.
+   */
+  editorLinks?: boolean;
 }
 
 const DocumentationContext = React.createContext<DocumentationContextValue>({});
@@ -51,26 +56,28 @@ export const DocumentationContextProvider = ({
   children,
   ...other
 }: DocumentationContextValue & { children: ReactNode }) => {
-  return (
-    <DocumentationContext.Provider value={other}>
-      {children}
-    </DocumentationContext.Provider>
-  );
+  return <DocumentationContext value={other}>{children}</DocumentationContext>;
 };
 
 const useIsExpanded = () => {
-  return useContext(DocumentationContext).isExpanded;
+  return use(DocumentationContext).isExpanded;
 };
 
 const useCodeEmbedContext = () => {
-  const { parentSlug, toolkitType, title } = useContext(DocumentationContext);
+  const { parentSlug, toolkitType, title } = use(DocumentationContext);
   return { parentSlug, toolkitType, title };
 };
+
+const useEditorLinks = () => use(DocumentationContext).editorLinks !== false;
 
 const DocumentationApiLinkMark = (
   props: SerializerMarkProps<ToolkitApiLink>
 ) => {
   const [, setState] = useRouterState();
+  const editorLinks = useEditorLinks();
+  if (!editorLinks) {
+    return <TextWrap>{props.children}</TextWrap>;
+  }
   return (
     <Link
       color="fg.link"
@@ -91,6 +98,10 @@ const DocumentationInternalLinkMark = (
   props: SerializerMarkProps<ToolkitInternalLink>
 ) => {
   const [state, setState] = useRouterState();
+  const editorLinks = useEditorLinks();
+  if (!editorLinks) {
+    return <TextWrap>{props.children}</TextWrap>;
+  }
   return (
     <Link
       color="fg.link"
@@ -104,7 +115,7 @@ const DocumentationInternalLinkMark = (
               id: props.mark.slug.current,
             },
           },
-          "documentation-user"
+          "user"
         );
       }}
     >
@@ -183,7 +194,7 @@ const serializers = {
   container: ({ children }: HasChildren) => <>{children}</>,
   types: {
     block: (props: { node: { style: string }; children: any }) => {
-      let style = props.node.style;
+      const style = props.node.style;
       if (/^h\d/.test(style)) {
         return (
           // For the moment we only support a h3 in ideas.

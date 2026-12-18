@@ -83,9 +83,9 @@ export class ActionFeedback {
    * @param error the error thrown.
    */
   unexpectedError(error: any) {
-    this.logging.error(error);
+    this.logging.error("Unexpected error", error);
     this.toast({
-      title: this.intl.formatMessage({ id: "unexpected-error-description" }),
+      title: this.intl.formatMessage({ id: "unexpected-error-title" }),
       status: "error",
       description: (
         <>
@@ -97,7 +97,6 @@ export class ActionFeedback {
                   href={deployment.supportLink}
                   target="_blank"
                   rel="noopener"
-                  textDecoration="underline"
                 >
                   {chunks}
                 </MaybeLink>

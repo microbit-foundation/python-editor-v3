@@ -28,8 +28,13 @@ const ImageWithFallback = ({
   if (ignoreFallback || !fallback) {
     return <Image {...props} />;
   }
+  // The fallback is always an element, never text. A wrapper would also
+  // stop runtimeAspectRatioClass positioning it, as that targets the
+  // container's direct children.
   return (
+    // eslint-disable-next-line microbit/translation-safe-text
     <>
+      {/* eslint-disable-next-line microbit/translation-safe-text */}
       {status !== "loaded" && fallback}
       {status !== "error" && (
         <Image

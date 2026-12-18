@@ -17,6 +17,15 @@ export const appPreset = definePreset({
   name: "python-editor-v3",
   theme: {
     extend: {
+      // Documentation panel navigation transitions (HeadedScrollablePanel).
+      keyframes: {
+        slideInForward: {
+          from: { transform: "translateX(100%)" },
+        },
+        slideInBack: {
+          from: { transform: "translateX(-100%)" },
+        },
+      },
       tokens: {
         // This app's stacking contexts, calibrated against third-party
         // layers (xterm.js ~10, the library's overlay scale from 1000).
@@ -69,8 +78,8 @@ export const appPreset = definePreset({
       semanticTokens: {
         colors: {
           // Sidebar chrome: Container `sidebar-header` bg + the Tabs `sidebar`
-          // variant. OSS is flat black; the private preset uses brand colours /
-          // a gradient (see the private panda-preset).
+          // variant. OSS is flat black; the private preset uses brand colours
+          // (see the private panda-preset).
           sidebarHeaderBg: { value: "black" },
           sidebarTablistBg: { value: "black" },
           sidebarTabSelectedText: { value: "black" },
@@ -113,6 +122,14 @@ export const appPreset = definePreset({
           },
         },
       },
+    },
+  },
+  conditions: {
+    extend: {
+      // Short screens (e.g. 1366x768 Chromebooks); reduces card heights and
+      // spacing in the home page projects row. Matches ml-trainer so the
+      // cards are the same size.
+      shortHeight: "@media (max-height: 800px)",
     },
   },
 });

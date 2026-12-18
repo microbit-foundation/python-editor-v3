@@ -12,7 +12,9 @@ import { useProjectActions } from "./project-hooks";
 interface OpenButtonProps extends CollapsibleButtonComposableProps {}
 
 /**
- * Open HEX button, with an associated input field.
+ * Action bar Open button, for when there is no projects database and so no
+ * home page to import from. Unlike Add files in the Files tab, a Python script
+ * replaces main.py.
  */
 const OpenButton = (props: OpenButtonProps) => {
   const actions = useProjectActions();
@@ -23,7 +25,7 @@ const OpenButton = (props: OpenButtonProps) => {
       text={intl.formatMessage({
         id: "open-file-action",
       })}
-      onOpen={actions.load}
+      onOpen={actions.open}
       data-testid="open"
       multiple
       icon={<RiFolderOpenLine />}

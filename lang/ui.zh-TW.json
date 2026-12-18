@@ -1,0 +1,1154 @@
+{
+  "about": {
+    "defaultMessage": "關於"
+  },
+  "about-comic": {
+    "defaultMessage": "由 Mike Rowbit 所製作且標題為「MicroPython Rocks」的三幅漫畫。一條卡通蛇介紹了 Damien，並說「認識 Damien…他創造了 MicroPython。」。兩條蛇討論 MicroPython。黃蛇說：「MicroPython 是設計為運用在非常小型的電腦上工作。」「就像你的 BBC micro:bit 一樣」，紫蛇回覆。黃蛇繼續說，「但是 Python 可以在任何地方運行。」紫蛇表示同意，並且說「就如同在這個運行大型網站的伺服器機架上」。在蛇背後的背景顯示了一個伺服器機架。"
+  },
+  "about-microbit": {
+    "defaultMessage": "<link>Micro:bit Educational Foundation 者用愛製作</link>"
+  },
+  "about-micropython": {
+    "defaultMessage": "編輯器依賴於由 Damien George 和世界各地開發人員社群開發的 <link>MicroPython</link>。"
+  },
+  "about-read-less-micropython": {
+    "defaultMessage": "簡略瞭解 MicroPython"
+  },
+  "about-read-more-micropython": {
+    "defaultMessage": "深入瞭解 MicroPython"
+  },
+  "accessibility": {
+    "defaultMessage": "無障礙設定"
+  },
+  "accessibility-resource-title": {
+    "defaultMessage": "無障礙設定"
+  },
+  "add-files-action": {
+    "defaultMessage": "新增檔案…"
+  },
+  "add-files-hover": {
+    "defaultMessage": "將 Python 或其他檔案新增至您的專案。十六進位檔案會以新專案開啟。"
+  },
+  "add-files-hover-replace": {
+    "defaultMessage": "將 Python 或其他檔案新增至您的專案。hex 檔案會取代專案中的所有檔案。"
+  },
+  "added-change": {
+    "defaultMessage": "已新增檔案 {changeName}"
+  },
+  "all-projects-action": {
+    "defaultMessage": "所有專案"
+  },
+  "api-description": {
+    "defaultMessage": "關於使用方式和範例，請查看<link>參考資料</link>"
+  },
+  "api-tab": {
+    "defaultMessage": "API"
+  },
+  "apidocs-baseclass": {
+    "defaultMessage": "{baseClassCount, plural, other {base classes: }}"
+  },
+  "apidocs-classes": {
+    "defaultMessage": "類別"
+  },
+  "apidocs-fields": {
+    "defaultMessage": "欄位"
+  },
+  "apidocs-functions": {
+    "defaultMessage": "功能"
+  },
+  "apidocs-methods": {
+    "defaultMessage": "方法"
+  },
+  "app-title": {
+    "defaultMessage": "micro:bit Python 編輯程式"
+  },
+  "back-action": {
+    "defaultMessage": "返回"
+  },
+  "breadcrumb-label": {
+    "defaultMessage": "巡覽路徑"
+  },
+  "cancel-action": {
+    "defaultMessage": "取消"
+  },
+  "choose-file-menu": {
+    "defaultMessage": "{filename}，選擇檔案"
+  },
+  "choose-file-tooltip": {
+    "defaultMessage": "選擇檔案"
+  },
+  "clear": {
+    "defaultMessage": "清除"
+  },
+  "close-action": {
+    "defaultMessage": "關閉"
+  },
+  "code-editor": {
+    "defaultMessage": "程式碼編輯器"
+  },
+  "code-example": {
+    "defaultMessage": "程式碼範例："
+  },
+  "confirm-action": {
+    "defaultMessage": "確認"
+  },
+  "confirm-delete": {
+    "defaultMessage": "確認刪除"
+  },
+  "confirm-replace-body": {
+    "defaultMessage": "是否要用 hex 取代所有檔案？"
+  },
+  "confirm-replace-files-body": {
+    "defaultMessage": "{count, plural, other {下列檔案已存在於此專案中，將予以取代：{names}}}"
+  },
+  "confirm-replace-files-title": {
+    "defaultMessage": "要取代現有檔案嗎？"
+  },
+  "confirm-replace-title": {
+    "defaultMessage": "確認取代專案"
+  },
+  "confirm-replace-with-idea": {
+    "defaultMessage": "是否要用 {ideaName} 取代所有檔案？"
+  },
+  "confirm-save-action": {
+    "defaultMessage": "確認並儲存"
+  },
+  "confirm-save-hint": {
+    "defaultMessage": "取消，然後使用「儲存」來保留您的專案副本。"
+  },
+  "connect-action": {
+    "defaultMessage": "連線"
+  },
+  "connect-cable-title": {
+    "defaultMessage": "連接傳輸線"
+  },
+  "connect-help-alt": {
+    "defaultMessage": "WebUSB 連線對話框，帶有標記為 1 的 BBC micro:bit 項目和標記為 2 的「連線」按鈕"
+  },
+  "connect-help-message": {
+    "defaultMessage": "在下一個快顯視窗中："
+  },
+  "connect-help-one": {
+    "defaultMessage": "選擇您的 micro:bit"
+  },
+  "connect-help-title": {
+    "defaultMessage": "選擇 micro:bit"
+  },
+  "connect-help-two": {
+    "defaultMessage": "選擇「連線」"
+  },
+  "connect-hover": {
+    "defaultMessage": "透過 WebUSB 連線至您的 micro:bit"
+  },
+  "connect-microbit": {
+    "defaultMessage": "連線至您的 micro:bit，在這裡查看序列輸出"
+  },
+  "connect-troubleshoot": {
+    "defaultMessage": "疑難排解連線至 micro:bit 的問題"
+  },
+  "content-load-error": {
+    "defaultMessage": "發生錯誤。下載您的 HEX 檔案以便安全儲存，然後重新整理頁面來重新載入。"
+  },
+  "cookies-action": {
+    "defaultMessage": "Cookies"
+  },
+  "copied": {
+    "defaultMessage": "複製的"
+  },
+  "copy-action": {
+    "defaultMessage": "複製"
+  },
+  "copy-code-action": {
+    "defaultMessage": "複製程式碼"
+  },
+  "copy-snippet-advice": {
+    "defaultMessage": "已複製程式碼，請貼上以插入程式碼。"
+  },
+  "create-action": {
+    "defaultMessage": "創造"
+  },
+  "create-file-action": {
+    "defaultMessage": "建立檔案"
+  },
+  "create-project-action": {
+    "defaultMessage": "創造"
+  },
+  "create-python": {
+    "defaultMessage": "在本專案中建立新的 Python 檔案"
+  },
+  "created-file": {
+    "defaultMessage": "已建立 {filename}"
+  },
+  "delete-action": {
+    "defaultMessage": "刪除"
+  },
+  "delete-file-action": {
+    "defaultMessage": "刪除 {name}"
+  },
+  "deleted-file": {
+    "defaultMessage": "已刪除 {filename}"
+  },
+  "disconnect-action": {
+    "defaultMessage": "中斷連線"
+  },
+  "disconnect-hover": {
+    "defaultMessage": "斷開 micro:bit 連線"
+  },
+  "dont-show-again": {
+    "defaultMessage": "不要再顯示"
+  },
+  "drag-hover": {
+    "defaultMessage": "拖放"
+  },
+  "edit-file-action": {
+    "defaultMessage": "編輯 {name}"
+  },
+  "edit-name-project-hover": {
+    "defaultMessage": "編輯您的專案名稱"
+  },
+  "edit-project-name-crumb": {
+    "defaultMessage": "{name}，編輯專案名稱"
+  },
+  "editor-title": {
+    "defaultMessage": "{projectName} – micro:bit Python 編輯程式"
+  },
+  "failed-to-build-hex": {
+    "defaultMessage": "無法組建 HEX 檔案"
+  },
+  "feedback": {
+    "defaultMessage": "回饋"
+  },
+  "file-actions": {
+    "defaultMessage": "{name} 檔案動作"
+  },
+  "file-already-exists": {
+    "defaultMessage": "此檔案已存在"
+  },
+  "file-name-invalid-character": {
+    "defaultMessage": "該名稱包含無效字元：{invalid}"
+  },
+  "file-name-length": {
+    "defaultMessage": "名稱過長"
+  },
+  "file-name-lowercase-only": {
+    "defaultMessage": "名稱應全部使用小寫"
+  },
+  "file-name-not-empty": {
+    "defaultMessage": "名稱不可為空白"
+  },
+  "file-name-start-number": {
+    "defaultMessage": "名稱開頭不能是數字"
+  },
+  "file-name-whitespace": {
+    "defaultMessage": "名稱不能包含空格"
+  },
+  "files-tab": {
+    "defaultMessage": "檔案"
+  },
+  "files-tab-description": {
+    "defaultMessage": "您的程式從 main.py 檔案開始執行。請新增 Python 模組，以支援 micro:bit 配件或統整較大型的專案。"
+  },
+  "firmware-update-link": {
+    "defaultMessage": "在連線至 micro:bit 前，您必須<link>更新您的韌體</link>。"
+  },
+  "firmware-update-message": {
+    "defaultMessage": "您 micro:bit 上的韌體過舊，無法連線至 micro:bit。"
+  },
+  "firmware-update-title": {
+    "defaultMessage": "韌體需要更新"
+  },
+  "first-lessons-with-python-resource-description": {
+    "defaultMessage": "透過六個熟悉的專案，從積木式程式設計進階至文字式程式設計"
+  },
+  "first-lessons-with-python-resource-title": {
+    "defaultMessage": "Python 與 micro:bit 入門課程"
+  },
+  "flash-action": {
+    "defaultMessage": "燒錄"
+  },
+  "flash-hover": {
+    "defaultMessage": "直接將專案燒錄到 micro:bit"
+  },
+  "flashing-code": {
+    "defaultMessage": "正在傳送程式碼 (刷新)"
+  },
+  "flashing-full-flash-detail": {
+    "defaultMessage": "您的程式碼正被傳送 (刷新) 到您的 micro:bit。第一次可能需要一段時間，但之後會更快。"
+  },
+  "flashing-micropython": {
+    "defaultMessage": "正在刷新 MicroPython"
+  },
+  "font-size": {
+    "defaultMessage": "字型大小"
+  },
+  "get-started-action": {
+    "defaultMessage": "開始使用"
+  },
+  "guide-link": {
+    "defaultMessage": "如需更多支援，請查看 <link>Python 編輯器指南</link>"
+  },
+  "help": {
+    "defaultMessage": "幫助"
+  },
+  "help-resources-row-title": {
+    "defaultMessage": "幫助"
+  },
+  "help-support": {
+    "defaultMessage": "說明與支援"
+  },
+  "highlight-code-structure": {
+    "defaultMessage": "強調程式碼結構"
+  },
+  "highlight-code-structure-full": {
+    "defaultMessage": "完整"
+  },
+  "highlight-code-structure-none": {
+    "defaultMessage": "無"
+  },
+  "highlight-code-structure-simple": {
+    "defaultMessage": "簡單"
+  },
+  "home-action": {
+    "defaultMessage": "主頁"
+  },
+  "home-page-tooltip": {
+    "defaultMessage": "前往首頁"
+  },
+  "homepage-banner-heading": {
+    "defaultMessage": "適用於 BBC micro:bit 的 Python"
+  },
+  "homepage-banner-subtitle": {
+    "defaultMessage": "micro:bit 官方文字式程式設計工具"
+  },
+  "idea-activity-picker-title": {
+    "defaultMessage": "活動選擇器"
+  },
+  "idea-clap-lights-title": {
+    "defaultMessage": "拍手聲控燈"
+  },
+  "idea-dice-title": {
+    "defaultMessage": "骰子"
+  },
+  "idea-emotion-badge-title": {
+    "defaultMessage": "情感徽章"
+  },
+  "idea-frere-jacques-title": {
+    "defaultMessage": "賈克修士"
+  },
+  "idea-send-a-smile-title": {
+    "defaultMessage": "發送笑臉"
+  },
+  "idea-step-counter-title": {
+    "defaultMessage": "計步器"
+  },
+  "ideas-moving-notice": {
+    "defaultMessage": "構想將移動至首頁。<link>了解詳情</link>"
+  },
+  "ideas-moving-questions": {
+    "defaultMessage": "請透過我們的<link>支援網站</link>與我們聯絡。"
+  },
+  "ideas-moving-questions-heading": {
+    "defaultMessage": "還有疑問嗎？"
+  },
+  "ideas-moving-title": {
+    "defaultMessage": "構想將移動至首頁"
+  },
+  "ideas-moving-what": {
+    "defaultMessage": "現在也可以在首頁瀏覽構想。從首頁的構想建立專案時，編輯程式會開啟，並在側邊欄顯示該構想。之後，我們將移除側邊欄中瀏覽構想的選項。"
+  },
+  "ideas-moving-what-heading": {
+    "defaultMessage": "有哪些變更？"
+  },
+  "ideas-moving-when": {
+    "defaultMessage": "我們將於 2027 年年中移除側邊欄中瀏覽構想的選項。"
+  },
+  "ideas-moving-when-heading": {
+    "defaultMessage": "何時變更？"
+  },
+  "ideas-moving-why": {
+    "defaultMessage": "在首頁瀏覽構想更加方便。選取構想後，您可以在開始前預覽內容，首頁也提供其他資源和活動。"
+  },
+  "ideas-moving-why-heading": {
+    "defaultMessage": "為什麼呢？"
+  },
+  "ideas-row-title": {
+    "defaultMessage": "靈感"
+  },
+  "ideas-tab": {
+    "defaultMessage": "靈感"
+  },
+  "ideas-tab-description": {
+    "defaultMessage": "嘗試這些專案，進行修改並獲得靈感"
+  },
+  "import-file-action": {
+    "defaultMessage": "匯入"
+  },
+  "insert-code-action": {
+    "defaultMessage": "插入程式碼"
+  },
+  "introducing-python-course-resource-description": {
+    "defaultMessage": "介紹我們的 Python 編輯程式，協助學習者為 BBC micro:bit 寫入程式碼。我們將介紹編輯程式的各項實用功能，協助您和學習者順利使用 Python 為 micro:bit 撰寫程式碼"
+  },
+  "introducing-python-course-resource-title": {
+    "defaultMessage": "Python 與 micro:bit 簡介（15 分鐘）"
+  },
+  "language": {
+    "defaultMessage": "語言"
+  },
+  "learn-more-action": {
+    "defaultMessage": "瞭解詳情"
+  },
+  "less-action": {
+    "defaultMessage": "查看較少"
+  },
+  "level-advanced": {
+    "defaultMessage": "進階"
+  },
+  "level-beginner": {
+    "defaultMessage": "初學者"
+  },
+  "level-intermediate": {
+    "defaultMessage": "中等級數"
+  },
+  "load-error-makecode-info": {
+    "defaultMessage": "此 HEX 檔案無法在 Python 編輯器中載入。Python 編輯器無法開啟使用 Microsoft MakeCode 建立的 HEX 檔案。"
+  },
+  "load-error-makecode-link": {
+    "defaultMessage": "請造訪 <link>https://makecode.microbit.org/</link>，以使用此 HEX 檔案。"
+  },
+  "load-error-mixed": {
+    "defaultMessage": "十六進位檔案只能單獨匯入。"
+  },
+  "load-error-mpy": {
+    "defaultMessage": "這個版本的 Python 編輯器還不支援添加 .mpy 檔案。"
+  },
+  "load-error-title": {
+    "defaultMessage": "無法載入 {fileCount, plural, one {file} other {files}}"
+  },
+  "loaded-file-feedback": {
+    "defaultMessage": "已載入 {filename}"
+  },
+  "loading": {
+    "defaultMessage": "正在載入..."
+  },
+  "manage-project-files-action": {
+    "defaultMessage": "管理專案檔案"
+  },
+  "mici-project-hot-potato-game-description": {
+    "defaultMessage": "使用 micro:bit 玩「燙手山芋」遊戲！"
+  },
+  "mici-project-hot-potato-game-title": {
+    "defaultMessage": "燙手山芋遊戲"
+  },
+  "mici-project-indoor-outdoor-thermometer-description": {
+    "defaultMessage": "感測外面的溫度"
+  },
+  "mici-project-indoor-outdoor-thermometer-title": {
+    "defaultMessage": "室內-室外溫度計"
+  },
+  "mici-project-maxmin-temperature-logger-description": {
+    "defaultMessage": "儲存溫度讀數"
+  },
+  "mici-project-maxmin-temperature-logger-title": {
+    "defaultMessage": "最高-最低溫度記錄器"
+  },
+  "mici-project-sensitive-step-counter-description": {
+    "defaultMessage": "使用micro:bit製作自己的計步器"
+  },
+  "mici-project-sensitive-step-counter-title": {
+    "defaultMessage": "靈敏步數計數器"
+  },
+  "mici-project-teleporting-duck-description": {
+    "defaultMessage": "使用廣播將鴨子在micro:bits之間傳送"
+  },
+  "mici-project-teleporting-duck-title": {
+    "defaultMessage": "隱形鴨"
+  },
+  "mici-project-thermometer-description": {
+    "defaultMessage": "用您的micro:bit製作一個簡單的溫度計"
+  },
+  "mici-project-thermometer-title": {
+    "defaultMessage": "溫度計"
+  },
+  "mici-project-treasure-hunt-description": {
+    "defaultMessage": "多人無線電尋寶遊戲"
+  },
+  "mici-project-treasure-hunt-title": {
+    "defaultMessage": "尋寶遊戲"
+  },
+  "mici-projects-row-subtitle": {
+    "defaultMessage": "快速透過簡短的 Python 專案，充分運用 micro:bit 的功能，享受動手實作的樂趣！"
+  },
+  "mici-projects-row-title": {
+    "defaultMessage": "Make it: code it 專案"
+  },
+  "microbit-classroom-resource-description": {
+    "defaultMessage": "進行全班教學、輕鬆與學生共用程式碼，並儲存進度"
+  },
+  "microbit-classroom-resource-title": {
+    "defaultMessage": "micro:bit classroom"
+  },
+  "microbit-hearts-alt": {
+    "defaultMessage": "用 5 x 5 LED 網格的 micro:bit 開發板顯示一個心形"
+  },
+  "microbit-labelling-worksheet-resource-description": {
+    "defaultMessage": "在這份學習單上標籤 micro:bit 的各項功能"
+  },
+  "microbit-labelling-worksheet-resource-title": {
+    "defaultMessage": "micro:bit標籤學習單"
+  },
+  "micropython-documentation": {
+    "defaultMessage": "MicroPython 文件"
+  },
+  "micropython-history": {
+    "defaultMessage": "瞭解 micro:bit 上的 MicroPython 如何誕生"
+  },
+  "micropython-source-code": {
+    "defaultMessage": "MicroPython <linkV1>micro:bit V1</linkV1> 和 <linkV2>micro:bit V2</linkV2> 的原始程式碼"
+  },
+  "more-action": {
+    "defaultMessage": "查看較多"
+  },
+  "more-connect-options": {
+    "defaultMessage": "更多連線選項"
+  },
+  "more-ideas": {
+    "defaultMessage": "<link>更多構想</link>"
+  },
+  "more-save-options": {
+    "defaultMessage": "更多儲存選項"
+  },
+  "multiple-files-message-one": {
+    "defaultMessage": "本專案包含  {fileCount, plural, other {{fileCount} files}}，但只下載了 <strong>main.py</strong>。"
+  },
+  "multiple-files-message-two": {
+    "defaultMessage": "點按<strong>儲存</strong>按鈕，將整個專案下載為 HEX 檔案。您可以<strong>開啟</strong> HEX 檔案來還原您的專案。如果您想下載個別 Python 檔案，請使用<strong>專案</strong>索引標籤。"
+  },
+  "multiple-files-title": {
+    "defaultMessage": "警告：只下載了 main.py"
+  },
+  "my-projects-row-title": {
+    "defaultMessage": "我的專案"
+  },
+  "name-project": {
+    "defaultMessage": "為您的專案命名"
+  },
+  "name-text": {
+    "defaultMessage": "名稱"
+  },
+  "name-used-when": {
+    "defaultMessage": "儲存 HEX 檔案時，使用該名稱。"
+  },
+  "new-file-hint": {
+    "defaultMessage": "我們將為您新增 <code>.py</code> 副檔名。"
+  },
+  "new-project-action": {
+    "defaultMessage": "新專案"
+  },
+  "next-action": {
+    "defaultMessage": "下一個"
+  },
+  "no-projects": {
+    "defaultMessage": "沒有可顯示的專案"
+  },
+  "not-found-checklist-one": {
+    "defaultMessage": "您的 <strong>micro:bit 是否已插入</strong>？您是否<link>遵循這些步驟</link>？"
+  },
+  "not-found-checklist-two": {
+    "defaultMessage": "如果您有 <strong>micro:bit V1</strong>，您可能需要<link>更新韌體</link>"
+  },
+  "not-found-message": {
+    "defaultMessage": "您並未選擇 micro:bit，或是連線有問題。"
+  },
+  "not-found-save-message": {
+    "defaultMessage": "替代方法：選擇「儲存」，然後按照步驟轉移"
+  },
+  "not-found-title": {
+    "defaultMessage": "找不到 micro:bit"
+  },
+  "not-found-update-link": {
+    "defaultMessage": "您必須<link>更新您的韌體</link>，然後才能連線至此 micro:bit。"
+  },
+  "offline-image-alt": {
+    "defaultMessage": "圖像無法離線使用"
+  },
+  "open-action": {
+    "defaultMessage": "開啟"
+  },
+  "open-file-action": {
+    "defaultMessage": "開啟..."
+  },
+  "open-file-dropped": {
+    "defaultMessage": "放置時開啟檔案"
+  },
+  "open-hover": {
+    "defaultMessage": "開啟 Hex 或 Python 檔案，或是新增其他檔案"
+  },
+  "parameter-help": {
+    "defaultMessage": "參數說明"
+  },
+  "parameter-help-automatic": {
+    "defaultMessage": "自動"
+  },
+  "parameter-help-manual": {
+    "defaultMessage": "手動 ({shortcut})"
+  },
+  "parameter-help-shortcut": {
+    "defaultMessage": "Ctrl+Shift+空格"
+  },
+  "parameter-help-shortcut-mac": {
+    "defaultMessage": "Cmd+Shift+空格"
+  },
+  "permanently-delete": {
+    "defaultMessage": "是否要永久刪除 {filename}？"
+  },
+  "post-save-message-files": {
+    "defaultMessage": "這包含本專案中的所有檔案 (包括任何附加檔案。例如，列在 <strong>專案</strong>索引標籤中的執行附件)。"
+  },
+  "post-save-message-one": {
+    "defaultMessage": "您將在本電腦的<strong>下載</strong>資料夾中，找到您的 HEX 檔案。"
+  },
+  "post-save-message-two": {
+    "defaultMessage": "您可以將其移動到另一個資料夾進行存儲，稍後使用<strong>開啟</strong>繼續編輯。"
+  },
+  "post-save-title": {
+    "defaultMessage": "專案已儲存"
+  },
+  "post-save-transfer-hex": {
+    "defaultMessage": "若要在您的 micro:bit 執行這個 HEX 檔案，請<link>遵循這些步驟</link>。"
+  },
+  "privacy-policy": {
+    "defaultMessage": "隱私權政策"
+  },
+  "project-actions": {
+    "defaultMessage": "專案動作"
+  },
+  "project-deleted-elsewhere-description": {
+    "defaultMessage": "您原先開啟的專案已在其他索引標籤或視窗中遭到刪除。"
+  },
+  "project-deleted-elsewhere-title": {
+    "defaultMessage": "專案已刪除"
+  },
+  "project-files-heading": {
+    "defaultMessage": "專案檔案"
+  },
+  "project-header": {
+    "defaultMessage": "專案標頭"
+  },
+  "project-name-not-empty": {
+    "defaultMessage": "專案名稱不可為空白"
+  },
+  "project-storage-tooltip": {
+    "defaultMessage": "您的資料會儲存在此裝置上的瀏覽器中。清除瀏覽器的 Cookie 或網站資料將會刪除這些資料。若您的裝置儲存空間不足，瀏覽器也可能會自動將其移除。"
+  },
+  "python-editor-poster-creativity-resource-description": {
+    "defaultMessage": "運用構想、參考程式碼和模擬器發揮創意"
+  },
+  "python-editor-poster-creativity-resource-title": {
+    "defaultMessage": "Python 創意海報"
+  },
+  "python-editor-poster-debugging-resource-description": {
+    "defaultMessage": "撰寫程式碼時找出錯誤並避免打字錯誤"
+  },
+  "python-editor-poster-debugging-resource-title": {
+    "defaultMessage": "Python 偵錯海報"
+  },
+  "python-powered": {
+    "defaultMessage": "已啟動 Python"
+  },
+  "python-tab": {
+    "defaultMessage": "Python"
+  },
+  "quit-anyway": {
+    "defaultMessage": "有些內容變更後未儲存，確定要離開嗎？"
+  },
+  "read-less": {
+    "defaultMessage": "較少資訊"
+  },
+  "read-more": {
+    "defaultMessage": "閱讀更多"
+  },
+  "redo": {
+    "defaultMessage": "重做"
+  },
+  "reference-tab": {
+    "defaultMessage": "參考資料"
+  },
+  "replace-action-label": {
+    "defaultMessage": "取代"
+  },
+  "resource-type-classroom-resource": {
+    "defaultMessage": "課程資源"
+  },
+  "resource-type-professional-development": {
+    "defaultMessage": "專業發展"
+  },
+  "resource-type-teaching-tool": {
+    "defaultMessage": "教學工具"
+  },
+  "resource-type-unit-of-work": {
+    "defaultMessage": "工作單位"
+  },
+  "results-count": {
+    "defaultMessage": "{count, plural, =0 {沒有結果} one {# 個結果} other {# 個結果}}"
+  },
+  "save-action": {
+    "defaultMessage": "儲存"
+  },
+  "save-file-action": {
+    "defaultMessage": "儲存 {name}"
+  },
+  "save-hex-action": {
+    "defaultMessage": "儲存專案 hex"
+  },
+  "save-hover": {
+    "defaultMessage": "將專案 HEX 檔案儲存至您的電腦"
+  },
+  "save-python-action": {
+    "defaultMessage": "儲存 Python 指令碼"
+  },
+  "search": {
+    "defaultMessage": "搜尋"
+  },
+  "send-action": {
+    "defaultMessage": "傳送至 micro:bit"
+  },
+  "send-hover": {
+    "defaultMessage": "透過 WebUSB 連線，然後將程式碼刷新到 micro:bit"
+  },
+  "serial-collapse": {
+    "defaultMessage": "隱藏序列"
+  },
+  "serial-ctrl-c-action": {
+    "defaultMessage": "傳送 Ctrl+C 進行 REPL"
+  },
+  "serial-ctrl-d-action": {
+    "defaultMessage": "傳送 Ctrl+D 重設"
+  },
+  "serial-expand": {
+    "defaultMessage": "顯示序列"
+  },
+  "serial-flashed": {
+    "defaultMessage": "micro:bit 已刷新"
+  },
+  "serial-help-ctrl-c": {
+    "defaultMessage": "使用鍵盤快捷鍵 <kbd>Ctrl</kbd> + <kbd>C</kbd> 來中斷您的程式。然後，您可以輸入 Python 指令，讓 MicroPython 執行。這是嘗試新事物的好方法。"
+  },
+  "serial-help-ctrl-d": {
+    "defaultMessage": "若要再次啟動程式執行，請使用 <kbd>Ctrl</kbd> + <kbd>D</kbd>。"
+  },
+  "serial-help-intro": {
+    "defaultMessage": "序列終端會顯示 micro:bit 上執行的程式錯誤和其他輸出。預設情況下，它會顯示程式的最新錯誤。展開它以查看所有輸出。"
+  },
+  "serial-help-print": {
+    "defaultMessage": "您的程式可以使用<code>輸出</code>函式來輸出訊息。嘗試將<code>輸出 ('micro:bit is awesome')</code> 新增至您的程式。"
+  },
+  "serial-help-title": {
+    "defaultMessage": "序列提示和訣竅"
+  },
+  "serial-hints-and-tips": {
+    "defaultMessage": "序列提示和訣竅"
+  },
+  "serial-menu": {
+    "defaultMessage": "序列選單"
+  },
+  "serial-ready-to-flash": {
+    "defaultMessage": "micro:bit 準備刷新"
+  },
+  "serial-running": {
+    "defaultMessage": "正在執行…"
+  },
+  "serial-terminal": {
+    "defaultMessage": "序列終端"
+  },
+  "serial-terminal-resize": {
+    "defaultMessage": "調整序列終端機大小"
+  },
+  "setting-allow-editing-third-party": {
+    "defaultMessage": "允許編輯第三方模組"
+  },
+  "setting-allow-editing-third-party-info": {
+    "defaultMessage": "變更第三方模組，可能代表它們無法按預期運作。"
+  },
+  "setting-warn-on-v2-only-features": {
+    "defaultMessage": "顯示僅 V2 功能的警告"
+  },
+  "setting-warn-on-v2-only-features-info": {
+    "defaultMessage": "連線 micro:bit V1 時，編輯程式中會顯示警告"
+  },
+  "settings": {
+    "defaultMessage": "設置"
+  },
+  "show-api-documentation": {
+    "defaultMessage": "顯示 API 文件"
+  },
+  "show-less": {
+    "defaultMessage": "簡略顯示"
+  },
+  "show-less-for": {
+    "defaultMessage": "簡略顯示 {item}"
+  },
+  "show-more": {
+    "defaultMessage": "顯示更多"
+  },
+  "show-more-for": {
+    "defaultMessage": "詳細顯示 {item}"
+  },
+  "sidebar": {
+    "defaultMessage": "側邊欄"
+  },
+  "sidebar-collapse": {
+    "defaultMessage": "摺疊側邊欄"
+  },
+  "sidebar-expand": {
+    "defaultMessage": "展開側邊欄"
+  },
+  "sidebar-resize": {
+    "defaultMessage": "調整側邊欄大小"
+  },
+  "simulator-accelerometer": {
+    "defaultMessage": "加速度感測器（Accelerometer）"
+  },
+  "simulator-actions": {
+    "defaultMessage": "模擬器動作"
+  },
+  "simulator-button-a": {
+    "defaultMessage": "按鈕 A"
+  },
+  "simulator-button-b": {
+    "defaultMessage": "按鈕 B"
+  },
+  "simulator-button-hold-label": {
+    "defaultMessage": "按住按鍵 {button}"
+  },
+  "simulator-button-press-label": {
+    "defaultMessage": "按下按鍵 {button}"
+  },
+  "simulator-buttons": {
+    "defaultMessage": "按鈕"
+  },
+  "simulator-collapse": {
+    "defaultMessage": "折疊模擬器"
+  },
+  "simulator-collapse-module": {
+    "defaultMessage": "折疊 {title} 模組"
+  },
+  "simulator-compass": {
+    "defaultMessage": "羅盤（Compass）"
+  },
+  "simulator-compass-heading-one": {
+    "defaultMessage": "指向"
+  },
+  "simulator-compass-heading-two": {
+    "defaultMessage": "磁場強度"
+  },
+  "simulator-data-logging-empty": {
+    "defaultMessage": "沒有日誌條目。"
+  },
+  "simulator-data-logging-full": {
+    "defaultMessage": "日誌已滿"
+  },
+  "simulator-data-logging-rows": {
+    "defaultMessage": "{count, plural, =0 {沒有列已記錄} one {# 列已記錄} other {# 列已記錄}}"
+  },
+  "simulator-data-logging-save-log": {
+    "defaultMessage": "儲存日誌"
+  },
+  "simulator-data-logging-truncated": {
+    "defaultMessage": "較舊的列未顯示"
+  },
+  "simulator-expand": {
+    "defaultMessage": "擴展模擬器"
+  },
+  "simulator-expand-module": {
+    "defaultMessage": "展開 {title} 模組"
+  },
+  "simulator-gesture-3g": {
+    "defaultMessage": "3g"
+  },
+  "simulator-gesture-6g": {
+    "defaultMessage": "6g"
+  },
+  "simulator-gesture-8g": {
+    "defaultMessage": "8g"
+  },
+  "simulator-gesture-down": {
+    "defaultMessage": "標誌向下"
+  },
+  "simulator-gesture-face-down": {
+    "defaultMessage": "面朝下"
+  },
+  "simulator-gesture-face-up": {
+    "defaultMessage": "面朝上"
+  },
+  "simulator-gesture-freefall": {
+    "defaultMessage": "自由落體"
+  },
+  "simulator-gesture-left": {
+    "defaultMessage": "左側"
+  },
+  "simulator-gesture-right": {
+    "defaultMessage": "右側"
+  },
+  "simulator-gesture-select": {
+    "defaultMessage": "選擇手勢"
+  },
+  "simulator-gesture-send": {
+    "defaultMessage": "傳送手勢"
+  },
+  "simulator-gesture-shake": {
+    "defaultMessage": "搖晃"
+  },
+  "simulator-gesture-up": {
+    "defaultMessage": "標誌向上"
+  },
+  "simulator-hide": {
+    "defaultMessage": "隱藏模擬器"
+  },
+  "simulator-input-hold": {
+    "defaultMessage": "按住"
+  },
+  "simulator-input-press": {
+    "defaultMessage": "按"
+  },
+  "simulator-light-level": {
+    "defaultMessage": "光度"
+  },
+  "simulator-log": {
+    "defaultMessage": "數據日誌"
+  },
+  "simulator-loud": {
+    "defaultMessage": "大聲"
+  },
+  "simulator-mute": {
+    "defaultMessage": "靜音"
+  },
+  "simulator-pin-hold-label": {
+    "defaultMessage": "按住引腳 {pin}"
+  },
+  "simulator-pin-press-label": {
+    "defaultMessage": "按引腳 {pin}"
+  },
+  "simulator-pins": {
+    "defaultMessage": "引腳（Pin）"
+  },
+  "simulator-quiet": {
+    "defaultMessage": "安靜的"
+  },
+  "simulator-radio": {
+    "defaultMessage": "無線電"
+  },
+  "simulator-radio-code": {
+    "defaultMessage": "micro:bit 發送："
+  },
+  "simulator-radio-group-notice": {
+    "defaultMessage": "無線電組設定為 {groupNumber}"
+  },
+  "simulator-radio-message": {
+    "defaultMessage": "無線電訊息"
+  },
+  "simulator-radio-message-limit-notice": {
+    "defaultMessage": "不顯示舊的訊息"
+  },
+  "simulator-radio-no-messages": {
+    "defaultMessage": "沒有訊息顯示"
+  },
+  "simulator-radio-off": {
+    "defaultMessage": "無線電是關閉的"
+  },
+  "simulator-radio-send": {
+    "defaultMessage": "傳送訊息"
+  },
+  "simulator-radio-user": {
+    "defaultMessage": "你發送："
+  },
+  "simulator-reference-link": {
+    "defaultMessage": "參考區的連結"
+  },
+  "simulator-reset": {
+    "defaultMessage": "重設"
+  },
+  "simulator-resize": {
+    "defaultMessage": "調整模擬器大小"
+  },
+  "simulator-serial-terminal": {
+    "defaultMessage": "模擬器串列終端"
+  },
+  "simulator-sound-level": {
+    "defaultMessage": "聲音大小"
+  },
+  "simulator-start-simulator": {
+    "defaultMessage": "啟動模擬器"
+  },
+  "simulator-stop": {
+    "defaultMessage": "停止模擬器"
+  },
+  "simulator-temperature": {
+    "defaultMessage": "溫度"
+  },
+  "simulator-title": {
+    "defaultMessage": "模擬器"
+  },
+  "simulator-touch-logo": {
+    "defaultMessage": " 觸控標誌"
+  },
+  "simulator-unit-celsius": {
+    "defaultMessage": "攝氏度"
+  },
+  "simulator-unit-degrees": {
+    "defaultMessage": "度"
+  },
+  "simulator-unit-milli-g": {
+    "defaultMessage": "毫 g"
+  },
+  "simulator-unit-nanotesla": {
+    "defaultMessage": "奈特斯拉"
+  },
+  "simulator-unmute": {
+    "defaultMessage": "取消靜音"
+  },
+  "software-versions": {
+    "defaultMessage": "軟體版本"
+  },
+  "start-coding-action": {
+    "defaultMessage": "開始編碼"
+  },
+  "storage-error-other": {
+    "defaultMessage": "無法將專案儲存至瀏覽器儲存空間"
+  },
+  "storage-error-quota-description": {
+    "defaultMessage": "您對專案所做的編輯可能未儲存。"
+  },
+  "storage-error-quota-title": {
+    "defaultMessage": "瀏覽器儲存空間已滿"
+  },
+  "support": {
+    "defaultMessage": "支援"
+  },
+  "teacher-resources-row-title": {
+    "defaultMessage": "教師資源"
+  },
+  "terms-of-use": {
+    "defaultMessage": "網站使用條款"
+  },
+  "third-party-module-explanation": {
+    "defaultMessage": "此檔案是第三方模組，無法編輯。"
+  },
+  "third-party-module-how-to": {
+    "defaultMessage": "允許在<link>設定</link>中編輯第三方模組，以修改此模組。"
+  },
+  "timeout-error-description": {
+    "defaultMessage": "無法連接到 micro:bit"
+  },
+  "timeout-error-title": {
+    "defaultMessage": "連線逾時"
+  },
+  "toolkit-error-loading": {
+    "defaultMessage": "載入工具包時，發生錯誤。"
+  },
+  "toolkit-view-documentation": {
+    "defaultMessage": "檢視 {name} 文件"
+  },
+  "transfer-hex-message-one": {
+    "defaultMessage": "將 HEX 檔案從<strong>下載</strong>資料夾拖曳至 <strong>MICROBIT 磁碟</strong>。"
+  },
+  "transfer-hex-message-two": {
+    "defaultMessage": "您可以稍後<strong>開啟</strong> HEX 檔案，以繼續編輯。"
+  },
+  "transfer-hex-title": {
+    "defaultMessage": "將儲存的 HEX 檔案傳輸至 micro:bit"
+  },
+  "troubleshooting-resource-title": {
+    "defaultMessage": "疑難排解"
+  },
+  "try-again-action": {
+    "defaultMessage": "重試一次"
+  },
+  "undo": {
+    "defaultMessage": "復原"
+  },
+  "unexpected-error-description": {
+    "defaultMessage": "請重試或<link>提出支援要求</link>"
+  },
+  "unexpected-error-title": {
+    "defaultMessage": "發生非預期錯誤"
+  },
+  "untitled-project": {
+    "defaultMessage": "未命名的專案"
+  },
+  "update-firmware-action": {
+    "defaultMessage": "更新韌體"
+  },
+  "updated-change": {
+    "defaultMessage": "已更新檔案 {changeName}"
+  },
+  "user-guide": {
+    "defaultMessage": "用戶指南 "
+  },
+  "view-all-projects": {
+    "defaultMessage": "檢視全部"
+  },
+  "visit-dot-org": {
+    "defaultMessage": "造訪 microbit.org (在新索引標籤中開啟)"
+  },
+  "warn-on-v2-only-features-action": {
+    "defaultMessage": "停用有關僅 V2 功能的警告"
+  },
+  "webusb-error-clear-connect-description-1": {
+    "defaultMessage": "其他程序連線至此裝置。"
+  },
+  "webusb-error-clear-connect-description-2": {
+    "defaultMessage": "關閉任何其他可能正在使用 WebUSB 的索引標籤 (例如 MakeCode、Python 編輯器)，或者在重試之前拔下並重新插入 micro:bit。"
+  },
+  "webusb-error-clear-connect-title": {
+    "defaultMessage": "另一個頁面或瀏覽器索引標籤已連線到此 micro:bit"
+  },
+  "webusb-error-default-title": {
+    "defaultMessage": "WebUSB 錯誤"
+  },
+  "webusb-error-reconnect-microbit-description": {
+    "defaultMessage": "<p>請依照以下步驟操作，然後重試：</p><ul><li>拔下USB 電纜</li><li>拔下電池組（如果已安裝）</li><li>重新連接USB 線</li><li>重新連接電池組（如果已安裝）</li></ul>"
+  },
+  "webusb-not-supported": {
+    "defaultMessage": "很抱歉，此瀏覽器不支援 WebUSB，您的程式將儲存至您的電腦。請依照下一個畫面上的步驟，將其傳輸至您的 micro:bit。我們建議您使用 Google Chrome 或 Microsoft Edge，以便能直接連線至您的 micro:bit。"
+  },
+  "webusb-not-supported-title": {
+    "defaultMessage": "此瀏覽器不支援 WebUSB"
+  },
+  "webusb-why-use": {
+    "defaultMessage": "使用 WebUSB，您可以對 micro:bit 進行編程，並直接從線上編輯器連線至序列主控台。"
+  },
+  "welcome-message": {
+    "defaultMessage": "觀看我們一些關鍵功能簡短指南，或立即開始編碼。"
+  },
+  "welcome-title": {
+    "defaultMessage": "歡迎使用 micro:bit Python 編輯器"
+  },
+  "welcome-video-alt": {
+    "defaultMessage": "介紹 Python 編輯程式的影片"
+  },
+  "whats-new-copy": {
+    "defaultMessage": "將 hex 檔案儲存至電腦，是保留專案副本最可靠的方法。"
+  },
+  "whats-new-copy-heading": {
+    "defaultMessage": "保留複本"
+  },
+  "whats-new-home": {
+    "defaultMessage": "集中管理您的專案、構想和幫助資源。"
+  },
+  "whats-new-home-heading": {
+    "defaultMessage": "全新首頁"
+  },
+  "whats-new-projects": {
+    "defaultMessage": "現在，即使離開後再次造訪，您的專案仍會保留在此瀏覽器中。選擇「{viewAll}」即可尋找、重新命名及刪除專案。"
+  },
+  "whats-new-title": {
+    "defaultMessage": "Python 編輯程式新功能"
+  },
+  "zoom-in-action": {
+    "defaultMessage": "放大"
+  },
+  "zoom-out-action": {
+    "defaultMessage": "縮小"
+  }
+}

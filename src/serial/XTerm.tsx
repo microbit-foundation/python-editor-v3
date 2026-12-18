@@ -51,7 +51,7 @@ const ptToPixelRatio = 96 / 72;
  * one instance is permitted without changing that design.
  */
 const useManagedTermimal = (
-  ref: React.RefObject<HTMLDivElement>,
+  ref: React.RefObject<HTMLDivElement | null>,
   tabOutRef: HTMLElement,
   fontSizePt: number
 ): void => {
@@ -140,7 +140,7 @@ const useManagedTermimal = (
         );
         (xtermAccessibilityEl as HTMLElement).style.width =
           (xtermScreenEl as HTMLElement).offsetWidth + "px";
-      } catch (e) {
+      } catch {
         // It throws if you resize it when not visible but it does no harm.
       }
     });
@@ -177,7 +177,9 @@ const useManagedTermimal = (
     };
     coreTerminal._initGlobal = () => {
       // We don't need to remove these as we share a lifetime with this DOM.
+      // eslint-disable-next-line @eslint-react/web-api-no-leaked-event-listener -- shares its lifetime with the terminal DOM, as the note above says
       terminal.element!.addEventListener("paste", customPasteEventHandler);
+      // eslint-disable-next-line @eslint-react/web-api-no-leaked-event-listener -- shares its lifetime with the terminal DOM, as the note above says
       terminal.textarea!.addEventListener("paste", customPasteEventHandler);
       initGlobal();
     };
@@ -211,7 +213,7 @@ const useManagedTermimal = (
     );
     try {
       fitAddon.fit();
-    } catch (e) {
+    } catch {
       // It throws if you resize it when not visible but it does no harm.
     }
   }, [currentTerminalRef, fitAddon, fontSizePt]);

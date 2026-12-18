@@ -3,10 +3,11 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Link, Text } from "@microbit/ui";
-import { CSSProperties, ReactNode, useCallback, useRef } from "react";
+import { Button, Icon, Link, Text } from "@microbit/ui";
+import { CSSProperties, ReactNode, useCallback, useRef, useState } from "react";
+import { RiInformationLine } from "react-icons/ri";
 import { FormattedMessage, useIntl } from "react-intl";
-import { Box, Grid, Stack } from "styled-system/jsx";
+import { Box, Grid, HStack, Stack } from "styled-system/jsx";
 import AreaHeading from "../../common/AreaHeading";
 import {
   docStylesClass,
@@ -26,7 +27,11 @@ import DocumentationContent, {
 } from "../common/DocumentationContent";
 import ImageWithFallback from "../common/ImageWithFallback";
 import { isV2Only } from "../common/model";
+import { useProjectsDatabaseActive } from "../../fs/storage-status";
+import { useIframeMode } from "../../iframe-mode-hooks";
+import { useLogging } from "../../logging/logging-hooks";
 import IdeaCard from "./IdeaCard";
+import IdeasMovingDialog from "./IdeasMovingDialog";
 import { Idea } from "./model";
 import OfflineImageFallback from "../OfflineImageFallback";
 import { microbitOrgMiciProjectsUrl } from "../../external-links";
@@ -42,7 +47,7 @@ const IdeasDocumentation = ({ ideas }: IdeasDocumentationProps) => {
   const ideaId = anchor?.id;
   const handleNavigate = useCallback(
     (ideaId: string | undefined) => {
-      setAnchor(ideaId ? { id: ideaId } : undefined, "documentation-user");
+      setAnchor(ideaId ? { id: ideaId } : undefined, "user");
     },
     [setAnchor]
   );
@@ -78,8 +83,6 @@ const ActiveLevel = ({
   const ref = useRef<HTMLDivElement>(null);
   const contentRect = useResizeObserverContentRect(ref);
   const contentWidth = contentRect?.width ?? 0;
-  const numCols =
-    !contentWidth || contentWidth > 1100 ? 3 : contentWidth > 550 ? 2 : 1;
   if (activeIdea) {
     // Runtime value derived from the image reference.
     const imagePadding = activeIdea.image
@@ -151,11 +154,18 @@ const ActiveLevel = ({
         <AreaHeading
           name={headingString}
           description={intl.formatMessage({ id: "ideas-tab-description" })}
-        />
+        >
+          <IdeasMovingNotice />
+        </AreaHeading>
       }
     >
       <Grid
-        columns={numCols === 3 ? 3 : numCols === 2 ? 2 : 1}
+        // Inline rather than via a variable: Panda can't see both values of
+        // a variable initialised with a ternary, so it would only emit one
+        // column count (chakra-ui/panda#4056).
+        columns={
+          !contentWidth || contentWidth > 1100 ? 3 : contentWidth > 550 ? 2 : 1
+        }
         gap="5"
         p="5"
         ref={ref}
@@ -176,6 +186,7 @@ const ActiveLevel = ({
           values={{
             link: (chunks: ReactNode) => (
               <Link
+                variant="standalone"
                 color="fg.link"
                 href={microbitOrgMiciProjectsUrl(languageId)}
                 target="_blank"
@@ -188,6 +199,53 @@ const ActiveLevel = ({
         />
       </Text>
     </HeadedScrollablePanel>
+  );
+};
+
+const IdeasMovingNotice = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const learnMoreRef = useRef<HTMLButtonElement>(null);
+  const logging = useLogging();
+  const iframeMode = useIframeMode();
+  const projectsDatabaseActive = useProjectsDatabaseActive();
+  if (iframeMode || !projectsDatabaseActive) {
+    // There is no home page for the ideas to move to.
+    return null;
+  }
+  return (
+    // Top-aligned so the icon stays on the first line when the text wraps.
+    <HStack gap="1.5" mt="2" alignItems="flex-start" fontSize="md">
+      {/* One line of the text high, to centre the icon on the first line. */}
+      <Box display="flex" alignItems="center" h="1lh" flexShrink={0}>
+        <Icon as={RiInformationLine} />
+      </Box>
+      <Text fontSize="md">
+        <FormattedMessage
+          id="ideas-moving-notice"
+          values={{
+            link: (chunks: ReactNode) => (
+              <Button
+                ref={learnMoreRef}
+                variant="link"
+                // In prose, so marked by more than colour.
+                css={{ color: "fg.link", textDecoration: "underline" }}
+                onPress={() => {
+                  logging.event({ type: "ideas_notice_open" });
+                  setIsOpen(true);
+                }}
+              >
+                {chunks}
+              </Button>
+            ),
+          }}
+        />
+      </Text>
+      <IdeasMovingDialog
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        finalFocusRef={learnMoreRef}
+      />
+    </HStack>
   );
 };
 

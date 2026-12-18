@@ -4,9 +4,16 @@
  * SPDX-License-Identifier: MIT
  */
 import React from "react";
+import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { SystemStyleObject } from "styled-system/types";
 import { renderMarkdown } from "../../editor/codemirror/language-server/documentation";
+
+// Docstring links (autolinked URLs in the type stubs) must be marked by more
+// than colour. Scoped here so the CodeMirror popups' anchors stay bare.
+const underlineLinksClass = css({
+  "& a": { textDecoration: "underline" },
+});
 
 export interface DocStringProps {
   value: string;
@@ -21,7 +28,8 @@ const DocString = React.memo(
     const Component = as === "span" ? styled.span : styled.div;
     return (
       <Component
-        className="docs-spacing docs-code"
+        className={cx("docs-spacing docs-code", underlineLinksClass)}
+        // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml -- documentation HTML from our own content pipeline
         dangerouslySetInnerHTML={html}
         css={cssProp}
       />

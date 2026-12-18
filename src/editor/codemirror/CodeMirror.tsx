@@ -40,6 +40,7 @@ import { languageServer } from "./language-server/view";
 import { lintGutter } from "./lint/lint";
 import { codeStructure } from "./structure-highlighting";
 import themeExtensions from "./themeExtensions";
+import { ViewErrorReporting } from "./view-error-reporting";
 import { useDevice } from "../../device/device-hooks";
 
 interface CodeMirrorProps {
@@ -120,11 +121,16 @@ const CodeMirror = ({
           logPastedLineCount(logging, update);
         }
       });
+      const errorReporting = new ViewErrorReporting(logging);
       const state = EditorState.create({
         doc: defaultValue,
         extensions: [
           notify,
+          errorReporting.extension(),
           editorConfig,
+          // The enclosing section is labelled "Code editor", so this names the
+          // file.
+          EditorView.contentAttributes.of({ "aria-label": selection.file }),
           // Extension requires external state.
           dndSupport({ sessionSettings, setSessionSettings }),
           // Extensions only relevant for editing:
@@ -164,6 +170,7 @@ const CodeMirror = ({
       const view = new EditorView({
         state,
         parent: elementRef.current!,
+        dispatchTransactions: errorReporting.dispatchTransactions,
       });
 
       viewRef.current = view;
@@ -186,6 +193,7 @@ const CodeMirror = ({
     apiReferenceMap,
     device,
     disableV2OnlyFeaturesWarning,
+    selection.file,
   ]);
   useEffect(() => {
     // Do this separately as we don't want to destroy the view whenever options needed for initialization change.
@@ -246,7 +254,7 @@ const CodeMirror = ({
       let line;
       try {
         line = view.state.doc.line(location.line);
-      } catch (e) {
+      } catch {
         // Document doesn't have that line, e.g. link from stale error
         // after a code edit.
         return;
@@ -268,7 +276,7 @@ const CodeMirror = ({
           tab,
           slug: { id },
         },
-        "documentation-from-code"
+        "code"
       );
       const view = viewRef.current!;
       // Put the focus back in the text editor so the docs are immediately useful.
@@ -306,8 +314,8 @@ const logPastedLineCount = (logging: Logging, update: ViewUpdate) => {
             new TextEncoder().encode(inserted.toString().trim())
           );
           logging.event({
-            type: "paste",
-            value: lineCount,
+            type: "editor_paste",
+            detail: { count: lineCount },
           });
         }
       )

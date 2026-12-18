@@ -14,6 +14,7 @@ import {
   default as React,
   ReactNode,
   useCallback,
+  useId,
   useMemo,
   useState,
 } from "react";
@@ -57,11 +58,17 @@ const kindToFontSize: Record<string, any> = {
   class: "lg",
 };
 
-const kindToHeading: Record<string, any> = {
-  module: "h2",
-  class: "h3",
-  variable: "h4",
-  function: "h4",
+type ApiHeading = "h2" | "h3" | "h4";
+
+// The module's name is the panel's h2 heading.
+const headingFor = (
+  kind: string,
+  parentType: string | undefined
+): ApiHeading => {
+  if (kind === "module") {
+    return "h2";
+  }
+  return parentType === "class" ? "h4" : "h3";
 };
 
 const kindToSpacing: Record<string, string> = {
@@ -148,6 +155,7 @@ const ApiNode = ({
       >
         <ApiNodeSelf
           docs={docs}
+          heading={headingFor(kind, parentType)}
           showMore={disclosure.isOpen}
           onToggleShowMore={disclosure.onToggle}
         />
@@ -159,6 +167,7 @@ const ApiNode = ({
 
 interface ApiNodeSelfProps {
   docs: ApiDocsEntry;
+  heading: ApiHeading;
   showMore: boolean;
   onToggleShowMore: () => void;
 }
@@ -168,6 +177,7 @@ interface ApiNodeSelfProps {
  */
 const ApiNodeSelf = ({
   docs,
+  heading,
   showMore,
   onToggleShowMore,
 }: ApiNodeSelfProps) => {
@@ -177,9 +187,8 @@ const ApiNodeSelf = ({
     params,
     showMore
   );
-  const docParts = useMemo(
-    () =>
-      docString ? splitDocString(docString) : ({} as Partial<DocSectionsSplit>),
+  const docParts = useMemo<Partial<DocSectionsSplit>>(
+    () => (docString ? splitDocString(docString) : {}),
     [docString]
   );
   const hasExample = docParts.example && docParts.example.length > 0;
@@ -192,13 +201,14 @@ const ApiNodeSelf = ({
         <DraggableSignature
           signature={signature}
           docs={docs}
+          heading={heading}
           css={{ alignSelf: "flex-start" }}
         />
       ) : (
         <Text
           fontFamily="code"
           fontSize={kindToFontSize[kind] || "md"}
-          as={kindToHeading[kind]}
+          as={heading}
         >
           <Text as="span">{formatName(kind, fullName, name)}</Text>
           {signature}
@@ -416,7 +426,8 @@ const getDragPasteData = (fullName: string, kind: string): PasteContext => {
     code,
     codeWithImports: full,
     type: kind === "function" ? "call" : "example",
-    id: `api-${fullName}`,
+    tab: "api",
+    id: fullName,
   };
 };
 
@@ -436,22 +447,24 @@ export const getDragContext = (fullName: string, kind: string): DragContext => {
 interface DraggableSignatureProps {
   signature: ReactNode;
   docs: ApiDocsEntry;
+  heading: ApiHeading;
   css?: SystemStyleObject;
 }
 
 const DraggableSignature = ({
   signature,
   docs,
+  heading,
   css: cssProp,
 }: DraggableSignatureProps) => {
-  const { fullName, kind, name, id } = docs;
+  const { fullName, kind, name } = docs;
   const logging = useLogging();
   const dragImage = useCodeDragImage();
   const handleDragStart = useCallback(
     (event: React.DragEvent) => {
       logging.event({
-        type: "code-drag",
-        message: `api-${id}`,
+        type: "code_drag",
+        detail: { surface: "api", id: fullName },
       });
       dndDebug("dragstart");
       event.dataTransfer.dropEffect = "copy";
@@ -462,7 +475,7 @@ const DraggableSignature = ({
         event.dataTransfer.setDragImage(dragImage.current, 0, 0);
       }
     },
-    [fullName, kind, id, dragImage, logging]
+    [fullName, kind, dragImage, logging]
   );
 
   const handleDragEnd = useCallback((_event: React.DragEvent) => {
@@ -478,13 +491,14 @@ const DraggableSignature = ({
   const { onCopy } = useClipboard(code);
   const handleCopyCode = useCallback(async () => {
     onCopy();
-    await actions?.copyCode(code, codeWithImports, type, id);
-  }, [actions, code, codeWithImports, onCopy, type, id]);
+    await actions?.copyCode(code, codeWithImports, type, fullName, "api");
+  }, [actions, code, codeWithImports, onCopy, type, fullName]);
   const hotKeysRef = useHotkeys(keyboardShortcuts.copyCode, handleCopyCode, {
     preventDefault: true,
   });
   const intl = useIntl();
   const [{ dragDropSuccess }] = useSessionSettings();
+  const signatureId = useId();
   const signatureContent = (
     <HStack
       // Interactive: click toggles the action button, drag inserts code
@@ -529,26 +543,33 @@ const DraggableSignature = ({
         p="2"
         fontFamily="code"
         fontSize={kindToFontSize[kind] || "md"}
-        as={kindToHeading[kind]}
+        as="span"
+        id={signatureId}
       >
         <Text as="span">{formatName(kind, fullName, name)}</Text>
         {signature}
       </Text>
     </HStack>
   );
+  // Outside the button: a button's content is presentational, so a heading
+  // inside it isn't exposed as one. Named by the signature alone so that
+  // heading lists don't repeat the button's "Code example" prefix.
+  const Heading = heading;
   return (
     <Box position="relative">
-      {dragDropSuccess ? (
-        signatureContent
-      ) : (
-        <Tooltip
-          hasArrow
-          placement="top start"
-          label={intl.formatMessage({ id: "drag-hover" })}
-        >
-          <Focusable>{signatureContent}</Focusable>
-        </Tooltip>
-      )}
+      <Heading aria-labelledby={signatureId}>
+        {dragDropSuccess ? (
+          signatureContent
+        ) : (
+          <Tooltip
+            hasArrow
+            placement="top start"
+            label={intl.formatMessage({ id: "drag-hover" })}
+          >
+            <Focusable>{signatureContent}</Focusable>
+          </Tooltip>
+        )}
+      </Heading>
       <CodeActionButton
         isOpen={copyCodeOpen}
         toHighlighted={() => setHighlighted(true)}

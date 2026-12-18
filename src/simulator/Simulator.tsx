@@ -7,7 +7,7 @@ import { usePrevious } from "@microbit/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IntlShape, useIntl } from "react-intl";
 import { token } from "styled-system/tokens";
-import { AspectRatio, Box, Flex, VStack } from "styled-system/jsx";
+import { AspectRatio, Box, Flex, styled, VStack } from "styled-system/jsx";
 import HideSplitViewButton from "../common/SplitView/HideSplitViewButton";
 import { topBarHeight } from "../deployment/misc";
 import { DeviceContextProvider } from "../device/device-hooks";
@@ -17,6 +17,7 @@ import SimulatorActionBar from "./SimulatorActionBar";
 import SimulatorSplitView from "./SimulatorSplitView";
 import SimSerialTabControlProvider from "./tab-control-hooks";
 import { stage } from "../environment";
+import { flags } from "../flags";
 
 export enum RunningStatus {
   RUNNING,
@@ -26,7 +27,7 @@ export enum RunningStatus {
 interface SimulatorProps {
   shown: boolean;
   onSimulatorHide: () => void;
-  showSimulatorButtonRef: React.RefObject<HTMLButtonElement>;
+  showSimulatorButtonRef: React.RefObject<HTMLButtonElement | null>;
   minWidth: number;
   simFocus: boolean;
 }
@@ -41,7 +42,7 @@ const Simulator = ({
   const brand500 = token("colors.brand.500");
   const url = useMemo(() => {
     const production =
-      "https://python-simulator.usermbit.org/v/0.1/simulator.html?flag=sw";
+      "https://python-simulator.usermbit.org/v/0.2/simulator.html?flag=sw";
     const staging =
       "https://python-simulator.usermbit.org/staging/simulator.html?flag=sw";
 
@@ -50,6 +51,9 @@ const Simulator = ({
     //const url = new URL(`https://review-python-simulator.usermbit.org/${branch}/simulator.html`);
     const url = new URL(stage === "PRODUCTION" ? production : staging);
     url.searchParams.append("color", brand500);
+    if (flags.simDebugWasm) {
+      url.searchParams.append("flag", "debugWasm");
+    }
     return url.toString();
   }, [brand500]);
 
@@ -91,11 +95,14 @@ const Simulator = ({
 
   return (
     <DeviceContextProvider value={simulator.current}>
-      <Flex
+      <styled.section
+        aria-label={simulatorTitle}
+        display="flex"
         flex="1 1 100%"
         flexDirection="column"
         height="100%"
         position="relative"
+        data-testid="simulator"
       >
         <Flex
           position="absolute"
@@ -131,6 +138,7 @@ const Simulator = ({
                 frameBorder="no"
                 scrolling="no"
                 allow="autoplay;microphone"
+                // eslint-disable-next-line @eslint-react/dom-no-unsafe-iframe-sandbox -- the simulator is served from a separate origin
                 sandbox="allow-scripts allow-same-origin"
               />
             </AspectRatio>
@@ -145,7 +153,7 @@ const Simulator = ({
         <SimSerialTabControlProvider>
           <SimulatorSplitView simRunning={running} />
         </SimSerialTabControlProvider>
-      </Flex>
+      </styled.section>
     </DeviceContextProvider>
   );
 };

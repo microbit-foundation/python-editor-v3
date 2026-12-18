@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
+import { expect } from "@playwright/test";
 import { test } from "./app-test-fixtures.js";
 
 test.describe("documentation", () => {
@@ -12,6 +13,7 @@ test.describe("documentation", () => {
       "API",
       "For usage and examples, see"
     );
+    await app.expectNoNewAccessibilityViolations();
   });
 
   test("Copy code and paste in editor", async ({ app }) => {
@@ -67,6 +69,7 @@ test.describe("documentation", () => {
       "Loops",
       "Count and repeat sets of instructions"
     );
+    await app.expectNoNewAccessibilityViolations();
   });
 
   test("Ideas tab navigation", async ({ app }) => {
@@ -77,10 +80,33 @@ test.describe("documentation", () => {
     );
   });
 
+  test("Ideas tab explains that ideas are moving to the home page", async ({
+    app,
+  }) => {
+    await app.switchTab("Ideas");
+    await expect(
+      app.page.getByText("Ideas are moving to the Home page.")
+    ).toBeVisible();
+    await app.expectNoNewAccessibilityViolations();
+
+    const learnMore = app.page.getByRole("button", { name: "Learn more" });
+    await learnMore.click();
+    const dialog = app.page.getByRole("dialog");
+    await expect(
+      dialog.getByRole("heading", { name: "Ideas are moving to the Home page" })
+    ).toBeVisible();
+    await app.expectNoNewAccessibilityViolations();
+
+    await app.page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(learnMore).toBeFocused();
+  });
+
   test("Select an idea", async ({ app }) => {
     const ideaName = "Emotion badge";
     await app.switchTab("Ideas");
     await app.selectDocumentationIdea(ideaName);
     await app.expectDocumentationTopLevelHeading(ideaName);
+    await app.expectNoNewAccessibilityViolations();
   });
 });

@@ -10,10 +10,11 @@ import {
 } from "vscode-jsonrpc/browser";
 import { baseUrl } from "../base";
 import { createUri, LanguageServerClient } from "./client";
+import { supportedLanguages } from "../settings/settings";
 import { ToastFn } from "@microbit/ui";
 
 // This is modified by bin/update-pyright.sh
-const workerScriptName = "pyright-main-d88c47e1d8506418b899.worker.js";
+const workerScriptName = "pyright-main-3b23940fec1360f4ae85.worker.js";
 
 // Very simple cache to avoid React re-creating pointlessly in development.
 let counter = 0;
@@ -33,23 +34,27 @@ export const pyright = async (
   language: string,
   toast: ToastFn
 ): Promise<LanguageServerClient | undefined> => {
-  // The typeshed.<locale>.json imports and the server's locale are
-  // lowercase; language ids use canonical BCP 47 casing.
-  language = language.toLowerCase();
+  // Stored settings and ?l= links predate canonical id casing, so resolve
+  // the canonical id; the typeshed.<locale>.json files are named by it.
+  language =
+    supportedLanguages.find(
+      (l) => l.id.toLowerCase() === language.toLowerCase()
+    )?.id ?? language;
   // For jsdom.
   if (!window.Worker) {
     return undefined;
   }
   if (cache) {
-    // This is safe to call if already initialized.
-    await cache.client.initialize();
+    const { client } = cache;
     if (cache.language === language) {
-      return cache.client;
-    } else {
-      // Dispose it, we'll create a new one.
-      cache?.client.dispose();
-      cache = undefined;
+      // This is safe to call if already initialized.
+      await client.initialize();
+      return client;
     }
+    // Dispose without waiting for it to initialize, which could be a long
+    // wait on retries for a language we no longer want.
+    client.dispose();
+    cache = undefined;
   }
 
   const idSuffix = counter++;

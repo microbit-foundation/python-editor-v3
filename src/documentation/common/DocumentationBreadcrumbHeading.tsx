@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { Button, Collapse, Text } from "@microbit/ui";
+import { Button, Collapse, Text, TextWrap } from "@microbit/ui";
 import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { RiArrowLeftSFill } from "react-icons/ri";
 import { Box, HStack, Stack, VStack } from "styled-system/jsx";
@@ -105,7 +105,7 @@ const DocumentationBreadcrumbHeading = ({
           startIcon={<RiArrowLeftSFill />}
         >
           <Text as="span">
-            {grandparent && grandparent + " / "}
+            {grandparent && <TextWrap>{grandparent + " / "}</TextWrap>}
             <Text as="span" fontFamily={parentFontFamily}>
               {parent}
             </Text>
@@ -130,7 +130,7 @@ const DocumentationBreadcrumbHeading = ({
             >
               {title} {isV2Only && <V2Tag ml="2.5" />}
             </Text>
-            {subtitle && (
+            {subtitle ? (
               <Collapse
                 isOpen={!reduced}
                 unmountOnExit={true}
@@ -140,7 +140,7 @@ const DocumentationBreadcrumbHeading = ({
                   {subtitle}
                 </Text>
               </Collapse>
-            )}
+            ) : null}
           </VStack>
         </HStack>
       </Stack>

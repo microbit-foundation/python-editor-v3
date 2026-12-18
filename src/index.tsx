@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: MIT
  */
+// Before everything else so the shims are in place for module initialisation.
+import "./polyfills";
+import "@microbit/ui/polyfills";
 // The CSS entry point: declares the cascade-layer order Panda's PostCSS
 // plugin fills, and the vendor-layer imports. First so app styles cascade
 // after it.
@@ -10,7 +13,6 @@ import "./layers.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import reportWebVitals from "./reportWebVitals";
 import { registerSW } from "virtual:pwa-register";
 import { flags } from "./flags";
 import { baseUrl } from "./base";
@@ -70,8 +72,3 @@ root.render(
     <App />
   </StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
