@@ -316,12 +316,10 @@ export class ProjectActions {
     }
 
     const task: AnalyticsTask = "download";
-    const stats = await this.projectStats();
     this.logging.event({
       type: "device_step",
       detail: { task, step: "flashing", transport },
     });
-    const flashStart = Date.now();
     const flashingCode = this.intl.formatMessage({ id: "flashing-code" });
     try {
       const firstFlashNotice = (
@@ -342,6 +340,11 @@ export class ProjectActions {
           });
         }
       };
+      const stats = await this.projectStats().catch((e) => {
+        // The file system is unusable, so building the hex would fail too.
+        throw new FlashDataError(e.message);
+      });
+      const flashStart = Date.now();
       await this.device.flash(this.fs.asFlashDataSource(), {
         partial: true,
         progress,
@@ -367,11 +370,7 @@ export class ProjectActions {
         },
       });
       if (e instanceof FlashDataError) {
-        this.actionFeedback.expectedError({
-          title: this.intl.formatMessage({ id: "failed-to-build-hex" }),
-          // Not translated, see https://github.com/microbit-foundation/python-editor-v3/issues/159
-          description: e.message,
-        });
+        this.hexBuildError(e);
       } else {
         this.handleWebUSBError(e, ConnectionAction.FLASH, finalFocusRef);
       }
@@ -387,10 +386,16 @@ export class ProjectActions {
     finalFocusRef: FinalFocusRef,
     saveViaWebUsbNotSupported?: boolean
   ) => {
-    this.logging.event({
-      type: "project_save",
-      detail: { format: "hex", ...statsParams(await this.projectStats()) },
-    });
+    try {
+      this.logging.event({
+        type: "project_save",
+        detail: { format: "hex", ...statsParams(await this.projectStats()) },
+      });
+    } catch (e: any) {
+      // The file system is unusable, so building the hex would fail too.
+      this.hexBuildError(e);
+      return;
+    }
 
     if (!(await this.ensureProjectName(finalFocusRef))) {
       return;
@@ -400,11 +405,7 @@ export class ProjectActions {
     try {
       download = await this.fs.toHexForSave();
     } catch (e: any) {
-      this.actionFeedback.expectedError({
-        title: this.intl.formatMessage({ id: "failed-to-build-hex" }),
-        // Not translated, see https://github.com/microbit-foundation/python-editor-v3/issues/159
-        description: e.message,
-      });
+      this.hexBuildError(e);
       return;
     }
     const blob = new Blob([download], {
@@ -799,6 +800,14 @@ export class ProjectActions {
         showTransferHexHelp: false,
       });
     }
+  }
+
+  private hexBuildError(e: Error): void {
+    this.actionFeedback.expectedError({
+      title: this.intl.formatMessage({ id: "failed-to-build-hex" }),
+      // Not translated, see https://github.com/microbit-foundation/python-editor-v3/issues/159
+      description: e.message,
+    });
   }
 
   private async projectStats(): Promise<ProjectStatistics> {
