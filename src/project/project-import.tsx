@@ -14,7 +14,12 @@ import { ConfirmDialog } from "../common/ConfirmDialog";
 import { ActionFeedback } from "../common/use-action-feedback";
 import { Dialogs } from "../common/use-dialogs";
 import { defaultProjectFiles } from "../fs/current-project";
-import { FileSystem, MAIN_FILE, VersionAction } from "../fs/fs";
+import {
+  FileSystem,
+  isNameLengthValid,
+  MAIN_FILE,
+  VersionAction,
+} from "../fs/fs";
 import {
   getLowercaseFileExtension,
   isPythonMicrobitModule,
@@ -148,10 +153,17 @@ export class ProjectImporter {
         await this.newProjectFromHex(kind.file);
         return;
       case "files": {
-        const inputs = await this.readAll(files);
-        return this.addToProject(
-          scriptReplacesMain ? scriptAsMain(inputs) : inputs
-        );
+        const read = await this.readAll(files);
+        const inputs = scriptReplacesMain ? scriptAsMain(read) : read;
+        if (
+          this.rejectLongNames(
+            files,
+            inputs.map((f) => f.name)
+          )
+        ) {
+          return;
+        }
+        return this.addToProject(inputs);
       }
     }
   };
@@ -176,6 +188,9 @@ export class ProjectImporter {
       case "files": {
         const inputs = await this.readAll(files);
         const project = filesForNewProject(inputs);
+        if (this.rejectLongNames(files, Object.keys(project.files))) {
+          return false;
+        }
         try {
           if (!(await this.newProject(project.name, project.files))) {
             return false;
@@ -362,6 +377,21 @@ export class ProjectImporter {
       title: this.loadErrorTitle(files),
       description: this.intl.formatMessage({ id: messageId }),
     });
+  }
+
+  /**
+   * The file system would only reject these later, when building a hex.
+   *
+   * @param names The names the files will have in the project. A script that
+   * becomes main.py can have had any name.
+   * @returns True if there was a name that is too long.
+   */
+  private rejectLongNames(files: File[], names: string[]): boolean {
+    if (names.every(isNameLengthValid)) {
+      return false;
+    }
+    this.loadError(files, "file-name-length");
+    return true;
   }
 
   private hexError(file: File, hex: string, e: any): void {
