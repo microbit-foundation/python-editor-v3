@@ -164,9 +164,11 @@ export const isNameLengthValid = (filename: string): boolean =>
 /**
  * The MicroPython file system adapted for convienient use from the UI.
  *
- * Contents are held in memory and mirrored to the host's persistent storage:
- * the current project in the IndexedDB projects database, or session storage where
- * that is unavailable.
+ * The record is the storage: the current project in the IndexedDB projects
+ * database, session storage where that is unavailable, or memory for an
+ * embedding page. A MicroPython hex file system is filled from it only when
+ * hex output is needed, so switching project never waits for MicroPython to
+ * download.
  *
  * We version files in a way that's designed to make UI updates simple.
  * If a UI action updates a file (e.g. load from disk) then we bump its version.
@@ -176,9 +178,9 @@ export const isNameLengthValid = (filename: string): boolean =>
  */
 export class FileSystem extends TypedEventTarget<EventMap> {
   private initializing: Promise<void> | undefined;
+  private initialized = false;
   private storage: FSStorage;
   private fileVersions: Map<string, number> = new Map();
-  private fs: undefined | MicropythonFsHex;
   private _dirty: boolean = false;
   project: Project;
 
@@ -207,16 +209,15 @@ export class FileSystem extends TypedEventTarget<EventMap> {
   }
 
   /**
-   * Run an initialization asynchronously.
+   * Set up the project and start loading MicroPython, so the first flash or
+   * save doesn't wait for it.
    *
-   * If it fails, we'll handle the error and attempt reinitialization on demand.
+   * Failures are retried by whatever next needs them.
    */
   async initializeInBackground() {
-    // It's been observed that this can be slow after the fetch on low-end devices,
-    // so it might be good to move the FS work to a worker if we can't make it fast.
-    this.initialize().catch(() => {
-      // Whatever next needs the file system tries again.
-    });
+    this.initialize().catch(() => undefined);
+    // Parsing the hexes is slow on low-end devices, so do it ahead of need.
+    this.hexFileSystem().catch(() => undefined);
   }
 
   /**
@@ -226,9 +227,13 @@ export class FileSystem extends TypedEventTarget<EventMap> {
    */
   private cachedInitialProject: PythonProject | undefined;
 
-  async initialize(): Promise<MicropythonFsHex> {
-    if (this.fs) {
-      return this.fs;
+  /**
+   * Set up the project in storage, from the host if it supplies one. Needs no
+   * network, so a project switch can wait for it.
+   */
+  async initialize(): Promise<void> {
+    if (this.initialized) {
+      return;
     }
     if (!this.initializing) {
       this.initializing = (async () => {
@@ -245,24 +250,17 @@ export class FileSystem extends TypedEventTarget<EventMap> {
               await this.write(key, content, VersionAction.INCREMENT);
             }
             this.host.notifyReady(this);
-          } else {
-            await this.notify();
           }
-
-          const fs = await this.createInternalFileSystem();
-          await this.initializeFsFromStorage(fs);
-          this.fs = fs;
+          this.initialized = true;
         } finally {
           // On failure too, or every later call would be handed this
-          // attempt's failure rather than trying again, for instance once
-          // the network is back.
+          // attempt's failure rather than trying again.
           this.initializing = undefined;
         }
         await this.notify();
       })();
     }
     await this.initializing;
-    return this.fs!;
   }
 
   /**
@@ -276,6 +274,8 @@ export class FileSystem extends TypedEventTarget<EventMap> {
     // A failed initialisation is retried later, from the new storage.
     await this.initializing?.catch(() => undefined);
     this.project = { ...this.project, id: generateId() };
+    // Before any other await, so edits from here on go to the new storage.
+    this.storage = storage;
     return this.adoptStorage(storage, await storage.ls());
   }
 
@@ -296,6 +296,7 @@ export class FileSystem extends TypedEventTarget<EventMap> {
         changed.push(name);
       }
     }
+    this.storage = storage;
     return this.adoptStorage(storage, changed);
   }
 
@@ -303,11 +304,12 @@ export class FileSystem extends TypedEventTarget<EventMap> {
     storage: FSStorage,
     changed: string[]
   ): Promise<void> {
-    this.storage = storage;
-    this._dirty = await storage.isDirty();
-    if (this.fs) {
-      await this.initializeFsFromStorage(this.fs);
+    const dirty = await storage.isDirty();
+    if (this.storage !== storage) {
+      // A later switch has taken over and will report its own storage.
+      return;
     }
+    this._dirty = dirty;
     for (const name of changed) {
       this.incrementFileVersion(name);
     }
@@ -373,9 +375,6 @@ export class FileSystem extends TypedEventTarget<EventMap> {
       content = new TextEncoder().encode(content);
     }
     await this.storage.write(filename, content);
-    if (this.fs) {
-      this.fs.write(filename, content);
-    }
     if (versionAction === VersionAction.INCREMENT) {
       this.incrementFileVersion(filename);
       return this.notify();
@@ -433,12 +432,24 @@ export class FileSystem extends TypedEventTarget<EventMap> {
     projectName: string | undefined,
     files: Record<string, Uint8Array>
   ): Promise<void> {
-    const fs = await this.initialize();
-    fs.ls().forEach((f) => fs.remove(f));
-    for (const [name, content] of Object.entries(files)) {
-      fs.write(name, content);
+    await this.initialize();
+    this.project = {
+      ...this.project,
+      id: generateId(),
+    };
+    const storage = this.storage;
+    await storage.setProjectName(projectName);
+    for (const name of await storage.ls()) {
+      if (!(name in files)) {
+        await storage.remove(name);
+      }
     }
-    await this.replaceCommon(projectName);
+    for (const [name, content] of Object.entries(files)) {
+      await storage.write(name, content);
+      this.incrementFileVersion(name);
+    }
+    await this.clearDirty();
+    return this.notify();
   }
 
   /**
@@ -461,46 +472,33 @@ export class FileSystem extends TypedEventTarget<EventMap> {
     return Object.fromEntries(fs.ls().map((f) => [f, fs.readBytes(f)]));
   }
 
-  async replaceCommon(projectName?: string): Promise<void> {
-    this.project = {
-      ...this.project,
-      id: generateId(),
-    };
-    await this.storage.setProjectName(projectName);
-    await this.overwriteStorageWithFs();
-    await this.clearDirty();
-    return this.notify();
-  }
-
   async remove(filename: string): Promise<void> {
     await this.storage.remove(filename);
-    if (this.fs) {
-      this.fs.remove(filename);
-    }
     return this.notify();
   }
 
   async statistics(): Promise<Statistics> {
-    const fs = await this.initialize();
-    const currentMainFile = fs.readBytes(MAIN_FILE);
-    const files = fs.ls();
-    let numMagicModules = 0;
-    for (const file of files) {
-      const text = fs.read(file);
-      if (extractModuleData(text)) {
-        numMagicModules++;
+    return this.withHexFileSystem((fs) => {
+      const currentMainFile = fs.readBytes(MAIN_FILE);
+      const files = fs.ls();
+      let numMagicModules = 0;
+      for (const file of files) {
+        const text = fs.read(file);
+        if (extractModuleData(text)) {
+          numMagicModules++;
+        }
       }
-    }
-    return {
-      files: files.length,
-      storageUsed: fs.getStorageUsed(),
-      lines: lineNumFromUint8Array(currentMainFile),
-      defaultMain:
-        (this.cachedInitialProject ?? defaultInitialProject).files[
-          MAIN_FILE
-        ] === fromByteArray(currentMainFile),
-      magicModules: numMagicModules,
-    };
+      return {
+        files: files.length,
+        storageUsed: fs.getStorageUsed(),
+        lines: lineNumFromUint8Array(currentMainFile),
+        defaultMain:
+          (this.cachedInitialProject ?? defaultInitialProject).files[
+            MAIN_FILE
+          ] === fromByteArray(currentMainFile),
+        magicModules: numMagicModules,
+      };
+    });
   }
 
   private async notify() {
@@ -526,8 +524,7 @@ export class FileSystem extends TypedEventTarget<EventMap> {
   }
 
   async toHexForSave(): Promise<string> {
-    const fs = await this.initialize();
-    return fs.getUniversalHex();
+    return this.withHexFileSystem((fs) => fs.getUniversalHex());
   }
 
   async clearDirty(): Promise<void> {
@@ -538,9 +535,8 @@ export class FileSystem extends TypedEventTarget<EventMap> {
   asFlashDataSource() {
     return async (boardVersion: BoardVersion) => {
       try {
-        const fs = await this.initialize();
         const boardId = microbitBoardId[boardVersion];
-        return fs.getIntelHex(boardId);
+        return await this.withHexFileSystem((fs) => fs.getIntelHex(boardId));
       } catch (e: any) {
         throw new FlashDataError(e.message);
       }
@@ -548,41 +544,37 @@ export class FileSystem extends TypedEventTarget<EventMap> {
   }
 
   async files(): Promise<Record<string, Uint8Array>> {
-    const names = await this.storage.ls();
-    return Object.fromEntries(
-      await Promise.all(
-        names.map(async (name) => [name, (await this.read(name)).data])
-      )
-    );
+    return filesOf(this.storage);
   }
 
-  private assertInitialized(): MicropythonFsHex {
-    if (!this.fs) {
-      throw new Error("Must be initialized");
+  /**
+   * Fills the shared hex file system with the current project and uses it.
+   *
+   * The fill and the use are synchronous, so another use can't refill it in
+   * between, and the files are read from one storage, so a project switch
+   * meanwhile can't mix two projects.
+   */
+  private async withHexFileSystem<T>(
+    build: (fs: MicropythonFsHex) => T
+  ): Promise<T> {
+    await this.initialize();
+    const fs = await this.hexFileSystem();
+    const files = await filesOf(this.storage);
+    fs.ls().forEach((f) => fs.remove(f));
+    for (const [name, data] of Object.entries(files)) {
+      fs.write(name, data);
     }
-    return this.fs;
+    return build(fs);
   }
 
-  private async initializeFsFromStorage(fs: MicropythonFsHex) {
-    fs.ls().forEach(fs.remove.bind(fs));
-    for (const file of await this.storage.ls()) {
-      const data = await this.storage.read(file);
-      fs.write(file, data);
-    }
-  }
+  private hexFs: Promise<MicropythonFsHex> | undefined;
 
-  private async overwriteStorageWithFs() {
-    const fs = this.assertInitialized();
-    const keep = new Set(fs.ls());
-    await Promise.all(
-      (await this.storage.ls())
-        .filter((f) => !keep.has(f))
-        .map((f) => this.storage.remove(f))
-    );
-    for (const filename of Array.from(keep)) {
-      await this.storage.write(filename, fs.readBytes(filename));
-      this.incrementFileVersion(filename);
-    }
+  private hexFileSystem(): Promise<MicropythonFsHex> {
+    this.hexFs ??= this.createInternalFileSystem().catch((e) => {
+      this.hexFs = undefined;
+      throw e;
+    });
+    return this.hexFs;
   }
 
   private microPython: Promise<IntelHexWithId[]> | undefined;
@@ -599,3 +591,13 @@ export class FileSystem extends TypedEventTarget<EventMap> {
     });
   };
 }
+
+const filesOf = async (
+  storage: FSStorage
+): Promise<Record<string, Uint8Array>> => {
+  const files: Record<string, Uint8Array> = {};
+  for (const name of await storage.ls()) {
+    files[name] = await storage.read(name);
+  }
+  return files;
+};

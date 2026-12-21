@@ -8,7 +8,9 @@
 
 import * as fs from "fs";
 import * as fsp from "fs/promises";
+import { deferred } from "../common/deferred";
 import { ConsoleLogging } from "../deployment/default/logging";
+import { IntelHexWithId } from "@microbit/microbit-fs";
 import { MicroPythonSource } from "../micropython/micropython";
 import {
   diff,
@@ -410,7 +412,7 @@ describe("Filesystem switchStorage", () => {
     expect((await ufs.statistics()).files).toEqual(2);
   });
 
-  it("tries initialisation again after each failure, not only the first", async () => {
+  it("tries loading MicroPython again after each failure, not only the first", async () => {
     let failures = 2;
     let attempts = 0;
     const ufs = new FileSystem(logging, host, async () => {
@@ -420,13 +422,86 @@ describe("Filesystem switchStorage", () => {
       }
       return fsMicroPythonSource();
     });
-    // Fails in the background, then again when something needs it.
-    await ufs.initializeInBackground();
     await expect(ufs.toHexForSave()).rejects.toThrow(/Simulated/);
     await expect(ufs.toHexForSave()).rejects.toThrow(/Simulated/);
 
     expect(typeof (await ufs.toHexForSave())).toEqual("string");
     expect(attempts).toEqual(3);
+  });
+
+  it("loads MicroPython in the background ahead of need", async () => {
+    let attempts = 0;
+    const ufs = new FileSystem(logging, host, async () => {
+      attempts++;
+      return fsMicroPythonSource();
+    });
+    await ufs.initializeInBackground();
+    await ufs.toHexForSave();
+    await ufs.statistics();
+
+    expect(attempts).toEqual(1);
+  });
+
+  const pendingMicroPython = () => {
+    const microPython = deferred<IntelHexWithId[]>();
+    return {
+      source: () => microPython.promise,
+      arrive: async () => microPython.resolve(await fsMicroPythonSource()),
+    };
+  };
+
+  it("switches without waiting for MicroPython, and edits go to the new storage", async () => {
+    const microPython = pendingMicroPython();
+    const original = new InMemoryFSStorage(undefined);
+    const ufs = new FileSystem(
+      logging,
+      new DefaultHost(undefined, Promise.resolve(original)),
+      microPython.source
+    );
+    await ufs.initializeInBackground();
+    await ufs.initialize();
+    const storage = await otherProject();
+
+    await ufs.switchStorage(storage);
+    await ufs.write(MAIN_FILE, "# typed", VersionAction.MAINTAIN);
+
+    expect(new TextDecoder().decode(await storage.read(MAIN_FILE))).toEqual(
+      "# typed"
+    );
+    expect(new TextDecoder().decode(await original.read(MAIN_FILE))).toEqual(
+      defaultMainText
+    );
+    await microPython.arrive();
+    expect((await ufs.statistics()).files).toEqual(2);
+  });
+
+  it("builds hex output from the project open when MicroPython arrives", async () => {
+    const microPython = pendingMicroPython();
+    const ufs = new FileSystem(logging, host, microPython.source);
+    await ufs.initialize();
+    const statistics = ufs.statistics();
+
+    await ufs.switchStorage(await otherProject());
+    await microPython.arrive();
+
+    expect((await statistics).files).toEqual(2);
+  });
+
+  it("ends up on the last of overlapping switches", async () => {
+    const ufs = new FileSystem(logging, host, fsMicroPythonSource);
+    await ufs.initialize();
+    const first = await otherProject();
+    const last = new InMemoryFSStorage("Last project");
+    await last.write(MAIN_FILE, encode("# last main"));
+
+    await Promise.all([ufs.switchStorage(first), ufs.switchStorage(last)]);
+    await ufs.write("new.py", "# new", VersionAction.INCREMENT);
+
+    expect(ufs.project.name).toEqual("Last project");
+    expect(ufs.dirty).toEqual(false);
+    expect(await last.ls()).toEqual([MAIN_FILE, "new.py"]);
+    expect(await first.ls()).not.toContain("new.py");
+    expect((await ufs.statistics()).files).toEqual(2);
   });
 
   it("switches after a failed initialisation, which a retry builds from the new storage", async () => {
@@ -502,6 +577,12 @@ describe("Filesystem reloadStorage", () => {
     expect((await ufs.statistics()).files).toEqual(1);
   });
 });
+
+const defaultMainText = new TextDecoder().decode(
+  Uint8Array.from(atob(defaultInitialProject.files[MAIN_FILE]), (c) =>
+    c.charCodeAt(0)
+  )
+);
 
 const asString = async (f: Promise<VersionedData>) =>
   new TextDecoder().decode((await f).data);
