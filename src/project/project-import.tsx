@@ -155,13 +155,9 @@ export class ProjectImporter {
       case "files": {
         const read = await this.readAll(files);
         const inputs = scriptReplacesMain ? scriptAsMain(read) : read;
-        if (
-          this.rejectLongNames(
-            files,
-            inputs.map((f) => f.name)
-          )
-        ) {
-          return;
+        // Checked once renamed: a script that becomes main.py can have any name.
+        if (!inputs.every((f) => isNameLengthValid(f.name))) {
+          return this.loadError(files, "file-name-length");
         }
         return this.addToProject(inputs);
       }
@@ -188,7 +184,8 @@ export class ProjectImporter {
       case "files": {
         const inputs = await this.readAll(files);
         const project = filesForNewProject(inputs);
-        if (this.rejectLongNames(files, Object.keys(project.files))) {
+        if (!Object.keys(project.files).every(isNameLengthValid)) {
+          this.loadError(files, "file-name-length");
           return false;
         }
         try {
@@ -377,21 +374,6 @@ export class ProjectImporter {
       title: this.loadErrorTitle(files),
       description: this.intl.formatMessage({ id: messageId }),
     });
-  }
-
-  /**
-   * The file system would only reject these later, when building a hex.
-   *
-   * @param names The names the files will have in the project. A script that
-   * becomes main.py can have had any name.
-   * @returns True if there was a name that is too long.
-   */
-  private rejectLongNames(files: File[], names: string[]): boolean {
-    if (names.every(isNameLengthValid)) {
-      return false;
-    }
-    this.loadError(files, "file-name-length");
-    return true;
   }
 
   private hexError(file: File, hex: string, e: any): void {
