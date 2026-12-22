@@ -15,6 +15,7 @@ import {
   VStack,
 } from "@microbit/ui";
 import { css } from "styled-system/css";
+import { styled } from "styled-system/jsx";
 import { CarouselRow } from "@microbit/ui-carousel";
 import { NameProjectDialog, ProjectCard } from "@microbit/ui-patterns";
 import { ChangeEvent, useCallback, useRef, useState } from "react";
@@ -26,7 +27,6 @@ import {
 } from "react-icons/ri";
 import { FormattedMessage, useIntl } from "react-intl";
 import { Link as RouterLink, useNavigate } from "react-router";
-import FileDropTarget from "../common/FileDropTarget";
 import { useDeployment } from "../deployment";
 import { microbitOrgMiciProjectsUrl } from "../external-links";
 import { useSettings } from "../settings/settings";
@@ -77,7 +77,7 @@ const HomePage = () => {
   useReportOpenFailure();
   const [whatsNewOpen, closeWhatsNew] = useWhatsNewDialog();
   return (
-    <DefaultPageLayout>
+    <>
       <WhatsNewDialog isOpen={whatsNewOpen} onClose={closeWhatsNew} />
       {selectedIdea && (
         <IdeaDialog
@@ -85,49 +85,49 @@ const HomePage = () => {
           onClose={() => setSelectedIdea(undefined)}
         />
       )}
-      <FileDropTarget
-        as="main"
-        data-testid="home-drop-target"
+      <DefaultPageLayout
         onFileDrop={handleDrop}
-        flexGrow={1}
+        dropTargetTestId="home-drop-target"
       >
-        <VisuallyHidden as="h1">
-          {intl.formatMessage({ id: "app-title" })}
-        </VisuallyHidden>
-        <HomepageBanner />
-        <ProjectsRow />
-        <CarouselRow
-          carouselItems={createIdeaCards(intl, selectIdea)}
-          title={<FormattedMessage id="ideas-row-title" />}
-          navigation
-        />
-        <CarouselRow
-          carouselItems={createLessonCards(intl)}
-          title={<FormattedMessage id="teacher-resources-row-title" />}
-          navigation
-        />
-        <CarouselRow
-          carouselItems={createMiciProjectCards(intl, languageId)}
-          title={<FormattedMessage id="mici-projects-row-title" />}
-          subtitle={<FormattedMessage id="mici-projects-row-subtitle" />}
-          actions={
-            <a
-              href={microbitOrgMiciProjectsUrl(languageId)}
-              className={rowLinkClassName}
-            >
-              <FormattedMessage id="all-projects-action" />
-            </a>
-          }
-          navigation
-        />
-        <CarouselRow
-          carouselItems={createHelpCards(intl, brand)}
-          title={<FormattedMessage id="help-resources-row-title" />}
-          navigation
-        />
-      </FileDropTarget>
-      <HomepageFooter />
-    </DefaultPageLayout>
+        <styled.main flexGrow={1}>
+          <VisuallyHidden as="h1">
+            {intl.formatMessage({ id: "app-title" })}
+          </VisuallyHidden>
+          <HomepageBanner />
+          <ProjectsRow />
+          <CarouselRow
+            carouselItems={createIdeaCards(intl, selectIdea)}
+            title={<FormattedMessage id="ideas-row-title" />}
+            navigation
+          />
+          <CarouselRow
+            carouselItems={createLessonCards(intl)}
+            title={<FormattedMessage id="teacher-resources-row-title" />}
+            navigation
+          />
+          <CarouselRow
+            carouselItems={createMiciProjectCards(intl, languageId)}
+            title={<FormattedMessage id="mici-projects-row-title" />}
+            subtitle={<FormattedMessage id="mici-projects-row-subtitle" />}
+            actions={
+              <a
+                href={microbitOrgMiciProjectsUrl(languageId)}
+                className={rowLinkClassName}
+              >
+                <FormattedMessage id="all-projects-action" />
+              </a>
+            }
+            navigation
+          />
+          <CarouselRow
+            carouselItems={createHelpCards(intl, brand)}
+            title={<FormattedMessage id="help-resources-row-title" />}
+            navigation
+          />
+        </styled.main>
+        <HomepageFooter />
+      </DefaultPageLayout>
+    </>
   );
 };
 

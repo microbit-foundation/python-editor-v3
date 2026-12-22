@@ -18,8 +18,8 @@ interface FileDropTargetProps extends BoxProps {
 /**
  * An area that handles multiple dropped files.
  *
- * The drop overlay covers this element's box, so size it to the content it
- * wraps: the editor fills its parent, the pages grow with their content.
+ * The drop overlay covers this element's box, so put it around any scrolling
+ * element rather than inside it.
  */
 const FileDropTarget = ({
   children,

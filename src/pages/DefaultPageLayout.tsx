@@ -9,6 +9,7 @@ import { ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { styled } from "styled-system/jsx";
+import FileDropTarget from "../common/FileDropTarget";
 import { useDeployment } from "../deployment";
 import { flags } from "../flags";
 import SettingsMenu from "../settings/SettingsMenu";
@@ -21,6 +22,8 @@ interface DefaultPageLayoutProps {
   children: ReactNode;
   /** A back-to-home button in place of the branding. */
   backToHome?: boolean;
+  onFileDrop: (files: File[]) => void;
+  dropTargetTestId: string;
 }
 
 /**
@@ -88,6 +91,8 @@ const BackToHomeButton = () => {
 const DefaultPageLayout = ({
   children,
   backToHome = false,
+  onFileDrop,
+  dropTargetTestId,
 }: DefaultPageLayoutProps) => (
   <VStack
     h="100vh"
@@ -118,9 +123,27 @@ const DefaultPageLayout = ({
       </HStack>
     </styled.header>
     {flags.betaNotice && <PageReleaseNotice />}
-    <Box flexGrow={1} display="flex" flexDir="column" overflow="auto">
-      {children}
-    </Box>
+    {/* Outside the scrolling element so the overlay covers the visible area
+        rather than the full height of the content. */}
+    <FileDropTarget
+      data-testid={dropTargetTestId}
+      onFileDrop={onFileDrop}
+      display="flex"
+      flexDirection="column"
+      flexGrow={1}
+      minH={0}
+    >
+      <Box
+        position="relative"
+        flexGrow={1}
+        minH={0}
+        display="flex"
+        flexDir="column"
+        overflow="auto"
+      >
+        {children}
+      </Box>
+    </FileDropTarget>
   </VStack>
 );
 
