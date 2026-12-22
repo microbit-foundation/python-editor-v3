@@ -164,3 +164,40 @@ test.describe("projects across tabs", () => {
     ).toBeHidden();
   });
 });
+
+test.describe("projects while MicroPython is still downloading", () => {
+  // Otherwise a service worker fetches the hexes, out of the routes' sight.
+  test.use({ autoGoto: false, serviceWorkers: "block" });
+
+  test("switching keeps each project's edits in that project", async ({
+    app,
+    context,
+    homePage,
+  }) => {
+    await context.route(/microbit-micropython-v\d[^/]*\.hex/, (route) => {
+      // Left unanswered, like a stalled first visit. In development the
+      // hex is also imported as a module, which has to load.
+      if (route.request().resourceType() !== "fetch") {
+        return route.continue();
+      }
+    });
+    await homePage.goto();
+    await homePage.newProject("Alpha");
+    await app.expectProjectName("Alpha");
+    await app.typeInEditor("# alpha edit");
+    await app.goHome();
+
+    await homePage.newProject("Beta");
+    await app.expectProjectName("Beta");
+    await app.typeInEditor("# beta edit");
+    await app.goHome();
+
+    await homePage.cards.open("Alpha");
+    await app.expectProjectName("Alpha");
+    await app.expectEditorContainText("# alpha edit");
+    await app.goHome();
+    await homePage.cards.open("Beta");
+    await app.expectProjectName("Beta");
+    await app.expectEditorContainText("# beta edit");
+  });
+});
