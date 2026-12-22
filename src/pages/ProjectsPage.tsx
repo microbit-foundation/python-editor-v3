@@ -32,7 +32,6 @@ import {
 } from "@microbit/ui-patterns";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import FileDropTarget from "../common/FileDropTarget";
 import { useLogging } from "../logging/logging-hooks";
 import DefaultPageLayout from "./DefaultPageLayout";
 import ProjectIcon from "./ProjectIcon";
@@ -122,110 +121,106 @@ const ProjectsPage = () => {
   return (
     <>
       <TextWrap>{actions.dialogs}</TextWrap>
-      <DefaultPageLayout backToHome>
-        <FileDropTarget
-          data-testid="projects-drop-target"
-          onFileDrop={handleDrop}
-          display="flex"
-          flexDirection="column"
-          flexGrow={1}
-        >
-          <VStack as="main" alignItems="center" flexGrow={1}>
-            <Box
-              w="100%"
-              maxW="1180px"
-              p={4}
-              mt={4}
-              display="flex"
-              flexDir="column"
-              flexGrow={1}
-            >
-              <Heading as="h1" size="lg" mb={4}>
-                <FormattedMessage id="my-projects-row-title" />
-              </Heading>
-              <HStack mb={4} justifyContent="space-between" alignItems="center">
-                <ProjectSearchInput
-                  value={query}
-                  onChange={handleQueryChange}
-                  className={css({ maxW: "30ch", my: "1px" })}
-                />
-                {selection.hasSelection && (
-                  <Box
-                    display={{ base: "none", lg: "block" }}
-                    bg="white"
-                    borderWidth="1px"
-                    borderColor="gray.200"
-                    borderRadius="lg"
-                    ml="auto"
-                  >
-                    <ProjectsToolbar
-                      ref={desktopToolbarRef}
-                      selectedCount={selectedIds.length}
+      <DefaultPageLayout
+        backToHome
+        onFileDrop={handleDrop}
+        dropTargetTestId="projects-drop-target"
+      >
+        <VStack as="main" alignItems="center" flexGrow={1}>
+          <Box
+            w="100%"
+            maxW="1180px"
+            p={4}
+            mt={4}
+            display="flex"
+            flexDir="column"
+            flexGrow={1}
+          >
+            <Heading as="h1" size="lg" mb={4}>
+              <FormattedMessage id="my-projects-row-title" />
+            </Heading>
+            <HStack mb={4} justifyContent="space-between" alignItems="center">
+              <ProjectSearchInput
+                value={query}
+                onChange={handleQueryChange}
+                className={css({ maxW: "30ch", my: "1px" })}
+              />
+              {selection.hasSelection && (
+                <Box
+                  display={{ base: "none", lg: "block" }}
+                  bg="white"
+                  borderWidth="1px"
+                  borderColor="gray.200"
+                  borderRadius="lg"
+                  ml="auto"
+                >
+                  <ProjectsToolbar
+                    ref={desktopToolbarRef}
+                    selectedCount={selectedIds.length}
+                    onRename={actions.rename}
+                    onDuplicate={actions.duplicate}
+                    onDelete={actions.delete}
+                    onClearSelection={selection.clear}
+                  />
+                </Box>
+              )}
+              <ProjectSortInput
+                className={cx(
+                  css({ ml: "auto" }),
+                  selection.hasSelection
+                    ? css({ display: { base: "flex", lg: "none" } })
+                    : undefined
+                )}
+                field={field}
+                onFieldChange={handleFieldChange}
+                direction={direction}
+                onToggleDirection={toggleDirection}
+                hasSearchQuery={!!query.trim()}
+              />
+            </HStack>
+            {shown.length > 0 ? (
+              <Grid
+                mt={3}
+                gap={3}
+                gridTemplateColumns={{
+                  base: "repeat(1, minmax(0, 1fr))",
+                  sm: "repeat(2, minmax(0, 1fr))",
+                  md: "repeat(3, minmax(0, 1fr))",
+                  lg: "repeat(4, minmax(0, 1fr))",
+                }}
+                pb={selection.hasSelection ? { base: 16, lg: 0 } : 0}
+              >
+                {shown.map((project) => (
+                  <Box key={project.id} minH="233px">
+                    <ProjectCard
+                      project={project}
+                      isSelected={selection.isSelected(project.id)}
+                      onToggleSelected={selection.toggle}
+                      onSkipToToolbar={handleSkipToToolbar}
+                      onOpen={open}
+                      onDelete={actions.delete}
                       onRename={actions.rename}
                       onDuplicate={actions.duplicate}
-                      onDelete={actions.delete}
-                      onClearSelection={selection.clear}
-                    />
+                    >
+                      <ProjectIcon hasCheckbox />
+                    </ProjectCard>
                   </Box>
-                )}
-                <ProjectSortInput
-                  className={cx(
-                    css({ ml: "auto" }),
-                    selection.hasSelection
-                      ? css({ display: { base: "flex", lg: "none" } })
-                      : undefined
-                  )}
-                  field={field}
-                  onFieldChange={handleFieldChange}
-                  direction={direction}
-                  onToggleDirection={toggleDirection}
-                  hasSearchQuery={!!query.trim()}
-                />
-              </HStack>
-              {shown.length > 0 ? (
-                <Grid
-                  mt={3}
-                  gap={3}
-                  gridTemplateColumns={{
-                    base: "repeat(1, minmax(0, 1fr))",
-                    sm: "repeat(2, minmax(0, 1fr))",
-                    md: "repeat(3, minmax(0, 1fr))",
-                    lg: "repeat(4, minmax(0, 1fr))",
-                  }}
-                  pb={selection.hasSelection ? { base: 16, lg: 0 } : 0}
-                >
-                  {shown.map((project) => (
-                    <Box key={project.id} minH="233px">
-                      <ProjectCard
-                        project={project}
-                        isSelected={selection.isSelected(project.id)}
-                        onToggleSelected={selection.toggle}
-                        onSkipToToolbar={handleSkipToToolbar}
-                        onOpen={open}
-                        onDelete={actions.delete}
-                        onRename={actions.rename}
-                        onDuplicate={actions.duplicate}
-                      >
-                        <ProjectIcon hasCheckbox />
-                      </ProjectCard>
-                    </Box>
-                  ))}
-                </Grid>
-              ) : (
-                <Stack
-                  justifyContent="center"
-                  alignItems="center"
-                  flexGrow={1}
-                  p={12}
-                >
-                  <Text>
-                    <FormattedMessage id="no-projects" />
-                  </Text>
-                </Stack>
-              )}
-            </Box>
-          </VStack>
-        </FileDropTarget>
+                ))}
+              </Grid>
+            ) : (
+              <Stack
+                justifyContent="center"
+                alignItems="center"
+                flexGrow={1}
+                p={12}
+              >
+                <Text>
+                  <FormattedMessage id="no-projects" />
+                </Text>
+              </Stack>
+            )}
+          </Box>
+        </VStack>
       </DefaultPageLayout>
       <Slide isOpen={selection.hasSelection} css={{ zIndex: 10 }}>
         <Flex
