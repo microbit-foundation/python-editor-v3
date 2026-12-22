@@ -22,7 +22,12 @@
     />
     <meta property="og:image" content="%VITE_FULL_URL%social.png" />
     <% if (typeof VITE_FOUNDATION_BUILD !== 'undefined' && VITE_FOUNDATION_BUILD
-    === 'true') { %>
+    === 'true') { %> <% if (typeof VITE_CANONICAL_URL !== 'undefined') { %>
+    <link rel="canonical" href="<%= VITE_CANONICAL_URL %>" />
+    <meta property="og:url" content="<%= VITE_CANONICAL_URL %>" />
+    <% } else { %>
+    <meta name="robots" content="noindex" />
+    <% } %>
     <script
       src="https://shared-assets.microbit.org/common/v3/common.js"
       async
