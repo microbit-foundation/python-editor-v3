@@ -18,11 +18,11 @@ describe("validateNewFilename", () => {
     });
   });
   it("length", () => {
-    expect(validateNewFilename("a".repeat(121), exists, intl)).toEqual({
+    expect(validateNewFilename("a".repeat(118), exists, intl)).toEqual({
       ok: false,
       message: "file-name-length",
     });
-    expect(validateNewFilename("a".repeat(120), exists, intl)).toEqual({
+    expect(validateNewFilename("a".repeat(117), exists, intl)).toEqual({
       ok: true,
     });
   });

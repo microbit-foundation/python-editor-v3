@@ -44,7 +44,7 @@ export const validateNewFilename = (
       message: intl.formatMessage({ id: "file-name-not-empty" }),
     };
   }
-  if (!isNameLengthValid(filename)) {
+  if (!isNameLengthValid(ensurePythonExtension(filename))) {
     return {
       ok: false,
       message: intl.formatMessage({ id: "file-name-length" }),

@@ -14,7 +14,12 @@ import { ConfirmDialog } from "../common/ConfirmDialog";
 import { ActionFeedback } from "../common/use-action-feedback";
 import { Dialogs } from "../common/use-dialogs";
 import { defaultProjectFiles } from "../fs/current-project";
-import { FileSystem, MAIN_FILE, VersionAction } from "../fs/fs";
+import {
+  FileSystem,
+  isNameLengthValid,
+  MAIN_FILE,
+  VersionAction,
+} from "../fs/fs";
 import {
   getLowercaseFileExtension,
   isPythonMicrobitModule,
@@ -148,10 +153,13 @@ export class ProjectImporter {
         await this.newProjectFromHex(kind.file);
         return;
       case "files": {
-        const inputs = await this.readAll(files);
-        return this.addToProject(
-          scriptReplacesMain ? scriptAsMain(inputs) : inputs
-        );
+        const read = await this.readAll(files);
+        const inputs = scriptReplacesMain ? scriptAsMain(read) : read;
+        // Checked once renamed: a script that becomes main.py can have any name.
+        if (!inputs.every((f) => isNameLengthValid(f.name))) {
+          return this.loadError(files, "file-name-length");
+        }
+        return this.addToProject(inputs);
       }
     }
   };
@@ -176,6 +184,10 @@ export class ProjectImporter {
       case "files": {
         const inputs = await this.readAll(files);
         const project = filesForNewProject(inputs);
+        if (!Object.keys(project.files).every(isNameLengthValid)) {
+          this.loadError(files, "file-name-length");
+          return false;
+        }
         try {
           if (!(await this.newProject(project.name, project.files))) {
             return false;
