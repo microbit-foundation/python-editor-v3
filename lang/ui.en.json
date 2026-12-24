@@ -1298,6 +1298,10 @@
     "defaultMessage": "Simulator serial terminal",
     "description": "Aria label for the simulator serial terminal"
   },
+  "simulator-sound-clap": {
+    "defaultMessage": "Clap",
+    "description": "Simulator sound level panel button that simulates a clap"
+  },
   "simulator-sound-level": {
     "defaultMessage": "Sound level",
     "description": "Sound level simulator panel title"

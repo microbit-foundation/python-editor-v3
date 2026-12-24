@@ -1,4 +1,4 @@
-import { Icon, IconButton, Text } from "@microbit/ui";
+import { Button, Icon, IconButton, Text } from "@microbit/ui";
 import { useCallback, useEffect, useState } from "react";
 import { Box, Flex, HStack, Stack } from "styled-system/jsx";
 import { SystemStyleObject } from "styled-system/types";
@@ -8,7 +8,7 @@ import RangeSensor from "./RangeSensor";
 
 import { IconType } from "react-icons";
 import { RiInformationLine, RiSunFill, RiTempHotFill } from "react-icons/ri";
-import { useIntl } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import ExpandCollapseIcon from "../common/ExpandCollapseIcon";
 import useRafState from "../common/use-raf-state";
 import {
@@ -259,9 +259,24 @@ const ModuleForId = ({
   minimised,
 }: ModuleForIdProps) => {
   switch (id) {
+    case "soundLevel":
+      return (
+        <Stack key={id} gap="3">
+          <RangeSensor
+            id={id}
+            icon={<ModuleIcon id={id} />}
+            title={title}
+            sensor={state[id]}
+            onSensorChange={onValueChange}
+            minimised={minimised}
+          />
+          {!minimised && (
+            <ClapButton enabled={running === RunningStatus.RUNNING} />
+          )}
+        </Stack>
+      );
     case "lightLevel":
     case "temperature":
-    case "soundLevel":
       return (
         <RangeSensor
           id={id}
@@ -338,6 +353,17 @@ const ModuleForId = ({
     default:
       return null;
   }
+};
+
+const ClapButton = ({ enabled }: { enabled: boolean }) => {
+  const device = useSimulator();
+  return (
+    <HStack>
+      <Button isDisabled={!enabled} onPress={() => device.clap()}>
+        <FormattedMessage id="simulator-sound-clap" />
+      </Button>
+    </HStack>
+  );
 };
 
 export default SimulatorModules;
