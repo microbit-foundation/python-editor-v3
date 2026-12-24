@@ -25,7 +25,11 @@
     "types": ["vitest/globals", "node", "vite-plugin-pwa/client"]
   },
   "include": ["src"],
-  // Build-time config, owned by tsconfig.node.json; a file cannot be in both.
-  "exclude": ["src/deployment/default/panda-preset.ts"],
+  // Build-time config and its test, owned by tsconfig.node.json; a file
+  // cannot be in both.
+  "exclude": [
+    "src/deployment/default/panda-preset.ts",
+    "src/deployment/default/panda-preset.test.ts"
+  ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

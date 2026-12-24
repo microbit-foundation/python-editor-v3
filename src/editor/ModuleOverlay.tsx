@@ -94,7 +94,7 @@ const ModuleOverlay = ({ moduleData }: ModuleOverlayProps) => {
                 <Button
                   variant="link"
                   // In prose, so marked by more than colour.
-                  css={{ color: "brand.500", textDecoration: "underline" }}
+                  css={{ color: "fg.link", textDecoration: "underline" }}
                   onPress={handleShowSettings}
                 >
                   {chunks}
