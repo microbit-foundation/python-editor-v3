@@ -123,6 +123,7 @@ const getExtracts = (
   content: SearchableContent
 ): Extracts => {
   const allContentPositions: Position[] = [];
+  const allDetailPositions: Position[] = [];
   const allTitlePositions: Position[] = [];
 
   for (const match of Object.values(matchMetadata)) {
@@ -136,11 +137,21 @@ const getExtracts = (
         allContentPositions.push(p);
       });
     }
+    if (match.detail) {
+      match.detail.position.forEach((p) => {
+        allDetailPositions.push(p);
+      });
+    }
   }
+
+  const detailOnlyMatch =
+    allContentPositions.length === 0 && allDetailPositions.length > 0;
 
   return {
     title: fullStringExtracts(allTitlePositions, content.title),
-    content: contextExtracts(allContentPositions, content.content),
+    content: detailOnlyMatch
+      ? contextExtracts(allDetailPositions, content.detail ?? "")
+      : contextExtracts(allContentPositions, content.content),
   };
 };
 
@@ -163,6 +174,12 @@ export interface SearchableContent {
   containerTitle: string;
   title: string;
   content: string;
+  /**
+   * Lower-priority content that should be searchable but not outrank names or
+   * summaries. For API entries this contains parameter names and the detailed
+   * part of the docstring.
+   */
+  detail?: string;
 }
 
 const defaultString = (string: string | undefined): string => {
@@ -203,27 +220,43 @@ const apiSearchableContent = (
   toolkit: ApiDocsResponse
 ): SearchableContent[] => {
   const content: SearchableContent[] = [];
+  const searchableEntry = (
+    entry: ApiDocsEntry,
+    title: string,
+    containerTitle: string
+  ): SearchableContent => {
+    const { summary, remainder } = splitDocString(
+      defaultString(entry.docString)
+    );
+    const parameterNames = entry.params
+      ?.filter((parameter) => parameter.name && parameter.name !== "self")
+      .map((parameter) => parameter.name)
+      .join(" ");
+    return {
+      id: entry.id,
+      title,
+      containerTitle,
+      content: summary,
+      detail: [parameterNames, remainder].filter(Boolean).join("\n\n"),
+    };
+  };
   const addNestedDocs = (
     moduleName: string,
     entries: ApiDocsEntry[] | undefined
   ): void => {
     entries?.forEach((c) => {
-      content.push({
-        id: c.id,
-        title: c.fullName.substring(moduleName.length + 1),
-        containerTitle: moduleName,
-        content: splitDocString(defaultString(c.docString)).summary,
-      });
+      content.push(
+        searchableEntry(
+          c,
+          c.fullName.substring(moduleName.length + 1),
+          moduleName
+        )
+      );
       addNestedDocs(moduleName, c.children);
     });
   };
   for (const module of Object.values(toolkit)) {
-    content.push({
-      id: module.id,
-      title: module.fullName,
-      containerTitle: module.fullName,
-      content: splitDocString(defaultString(module.docString)).summary,
-    });
+    content.push(searchableEntry(module, module.fullName, module.fullName));
     addNestedDocs(module.fullName, module.children);
   }
   return content;
@@ -256,6 +289,7 @@ export const buildSearchIndex = (
     });
     this.field("title", { boost: 10 });
     this.field("content");
+    this.field("detail", { boost: 0.25 });
     this.use(languagePlugin);
     plugins.forEach((p) => this.use(p));
 
