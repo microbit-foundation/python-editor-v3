@@ -92,7 +92,7 @@ jobs:
       # Review deploys even when tests fail. The buckets, distributions and
       # roles are in microbit-foundation/microbit-org's apps/python. Only main
       # and release tags can assume the role for staging, beta and production.
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         if: github.repository_owner == 'microbit-foundation' && (env.STAGE == 'REVIEW' && !cancelled() || success())
         with:
           role-to-assume: arn:aws:iam::700731169244:role/github-actions-deploy-python-content${{ env.STAGE != 'REVIEW' && '-release' || '' }}
