@@ -86,32 +86,11 @@ export const setDragContext = (context: DragContext | undefined) => {
   }
 };
 
-// We add the class to the parent element that we own as otherwise CM
-// will remove it when it re-renders. Might be worth replacing this
-// with a CM compartment with the style.
-const findWrappingSection = (view: EditorView) => {
-  let e: HTMLElement | null = view.contentDOM;
-  while (e && e.localName !== "section") {
-    e = e.parentElement;
-  }
-  if (!e) {
-    throw new Error("Unexpected DOM structure");
-  }
-  return e;
-};
-
-const suppressChildDragEnterLeave = (view: EditorView) => {
-  findWrappingSection(view).classList.add("cm-drag-in-progress");
-};
-
-const clearSuppressChildDragEnterLeave = (view: EditorView) => {
-  findWrappingSection(view).classList.remove("cm-drag-in-progress");
-};
-
 const dndHandlers = ({ sessionSettings, setSessionSettings }: DragTracker) =>
   ViewPlugin.fromClass(
     class {
       private lastDragPos: LastDragPos | undefined;
+      private dragSection: HTMLElement | null = null;
 
       constructor(private view: EditorView) {}
 
@@ -130,18 +109,27 @@ const dndHandlers = ({ sessionSettings, setSessionSettings }: DragTracker) =>
       }
 
       destroy() {
+        this.clearDragSection();
         if (endDragInEditor === this.endDrag) {
           endDragInEditor = undefined;
         }
       }
 
       private startDrag() {
-        suppressChildDragEnterLeave(this.view);
+        // CodeMirror may redraw its own DOM. Keep the section we styled
+        // because the editor can be detached before dragleave.
+        this.dragSection ??= this.view.contentDOM.closest("section");
+        this.dragSection?.classList.add("cm-drag-in-progress");
         endDragInEditor = this.endDrag;
       }
 
+      private clearDragSection() {
+        this.dragSection?.classList.remove("cm-drag-in-progress");
+        this.dragSection = null;
+      }
+
       private endDrag = () => {
-        clearSuppressChildDragEnterLeave(this.view);
+        this.clearDragSection();
         this.revertPreview();
       };
 
