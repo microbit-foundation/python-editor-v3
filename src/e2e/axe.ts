@@ -35,13 +35,6 @@ interface KnownViolation {
  */
 const knownViolations: KnownViolation[] = [
   {
-    rule: "color-contrast",
-    level: "AA",
-    criterion: "1.4.3 Contrast (Minimum)",
-    selector: ".cm-gutterElement",
-    reason: "Editor line numbers are 2.02:1 against the gutter.",
-  },
-  {
     rule: "label-title-only",
     level: "best-practice",
     selector: 'input[type="range"][aria-describedby]',
