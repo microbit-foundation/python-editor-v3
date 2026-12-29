@@ -104,7 +104,7 @@ const ConnectDialogFooter = ({
           onPress={onNextDontShowAgain}
           // The link variant has no padding; inset it to line up with the
           // dialog title.
-          css={{ color: "brand.500", mr: "auto", px: "6" }}
+          css={{ color: "fg.link", mr: "auto", px: "6" }}
         >
           <FormattedMessage id="dont-show-again" />
         </Button>

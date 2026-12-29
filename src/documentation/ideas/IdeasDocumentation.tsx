@@ -187,7 +187,7 @@ const ActiveLevel = ({
             link: (chunks: ReactNode) => (
               <Link
                 variant="standalone"
-                color="brand.500"
+                color="fg.link"
                 href={microbitOrgMiciProjectsUrl(languageId)}
                 target="_blank"
                 rel="noopener"
@@ -228,7 +228,7 @@ const IdeasMovingNotice = () => {
                 ref={learnMoreRef}
                 variant="link"
                 // In prose, so marked by more than colour.
-                css={{ color: "brand.500", textDecoration: "underline" }}
+                css={{ color: "fg.link", textDecoration: "underline" }}
                 onPress={() => {
                   logging.event({ type: "ideas_notice_open" });
                   setIsOpen(true);

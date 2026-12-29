@@ -11,6 +11,7 @@
   "include": [
     "vite.config.ts",
     "panda.config.ts",
-    "src/deployment/default/panda-preset.ts"
+    "src/deployment/default/panda-preset.ts",
+    "src/deployment/default/panda-preset.test.ts"
   ]
 }
