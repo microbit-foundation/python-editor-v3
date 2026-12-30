@@ -191,8 +191,15 @@ const referenceSearchableContent = (
           blocksToText(e.content),
           blocksToText(e.detailContent),
           defaultString(e.alternativesLabel),
-          defaultString(e.alternatives?.map((a) => a.name).join(", ")),
         ].join(" "),
+      });
+      e.alternatives?.forEach((alternative) => {
+        content.push({
+          id: `${e.slug.current}/${alternative.slug.current}`,
+          title: alternative.name,
+          containerTitle: e.name,
+          content: blocksToText(alternative.content),
+        });
       });
     });
   });
