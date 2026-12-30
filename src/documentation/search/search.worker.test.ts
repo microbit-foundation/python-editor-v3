@@ -5,7 +5,7 @@
  */
 import lunr from "lunr";
 import { ApiDocsResponse } from "../../language-server/apidocs";
-import { Toolkit } from "../reference/model";
+import { Toolkit, ToolkitTopic } from "../reference/model";
 import { IndexMessage } from "./common";
 import lunrJa from "lunr-languages/lunr.ja";
 import {
@@ -101,6 +101,57 @@ describe("Search", () => {
 });
 
 describe("buildReferenceIndex", () => {
+  it("opens the matching alternative when searching its explanation", async () => {
+    const topic: ToolkitTopic = {
+      name: "Variables",
+      subtitle: "Variables",
+      slug: { _type: "slug", current: "variables" },
+      compatibility: ["microbitV2"],
+    };
+    topic.contents = [
+      {
+        parent: topic,
+        compatibility: topic.compatibility,
+        name: "Changing number variables",
+        slug: { _type: "slug", current: "change" },
+        alternatives: [
+          {
+            name: "Subtract",
+            slug: { _type: "slug", current: "subtract" },
+            content: [{ _type: "python", main: "hiddenCode" }],
+          },
+          {
+            name: "Add",
+            slug: { _type: "slug", current: "add" },
+            content: [
+              { _type: "block", children: [{ text: "Increase the value" }] },
+            ],
+          },
+        ],
+      },
+    ];
+    const index = await buildIndex(
+      {
+        id: "reference",
+        name: "Reference",
+        description: "",
+        language: "en",
+        contents: [topic],
+      },
+      {},
+      undefined,
+      undefined
+    );
+    expect(index.search("increase").reference).toMatchObject([
+      { navigation: { tab: "reference", slug: { id: "change/add" } } },
+    ]);
+    expect(index.search("subtract").reference).toMatchObject([
+      { navigation: { slug: { id: "change/subtract" } } },
+    ]);
+    expect(index.search("hiddenCode").reference).toEqual([]);
+    expect(index.search("changing").reference).toHaveLength(1);
+  });
+
   it("uses language support provided", async () => {
     // We used to derive this from the index and dynamically load the right language support
     // inside the worker, but switched to a worker per language when movign to Vite
